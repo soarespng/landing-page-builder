@@ -1,0 +1,65 @@
+:root {
+  --primitive-ink-950: #101817;
+  --primitive-ink-800: #26312f;
+  --primitive-stone-50: #faf9f6;
+  --primitive-stone-100: #f2f0ea;
+  --primitive-stone-300: #d8d4ca;
+  --primitive-copper-500: #a95835;
+  --primitive-moss-600: #315f50;
+  --primitive-blue-700: #174e68;
+  --primitive-white: #fff;
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+  --radius-sm: .35rem;
+  --radius-md: .8rem;
+  --radius-lg: 1.4rem;
+  --shadow-soft: 0 20px 60px rgb(16 24 23 / .12);
+  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-serif: Iowan Old Style, Baskerville, Georgia, serif;
+
+  --color-background: var(--primitive-stone-50);
+  --color-surface: var(--primitive-white);
+  --color-surface-alt: var(--primitive-stone-100);
+  --color-foreground: var(--primitive-ink-950);
+  --color-muted: #66706d;
+  --color-accent: var(--primitive-copper-500);
+  --color-accent-contrast: var(--primitive-white);
+  --color-border: var(--primitive-stone-300);
+  --font-heading: var(--font-serif);
+  --font-body: var(--font-sans);
+  --section-space: clamp(4.5rem, 9vw, 9rem);
+  --content-width: 76rem;
+  --button-bg: var(--color-foreground);
+  --button-fg: var(--color-background);
+  --button-radius: 0;
+}
+
+[data-direction="human"] {
+  --color-background: #f7f1e8;
+  --color-surface: #fffaf2;
+  --color-surface-alt: #e8ded0;
+  --color-foreground: #18372f;
+  --color-muted: #61716a;
+  --color-accent: #a65738;
+  --color-border: #d6c8b8;
+  --button-radius: 999px;
+}
+
+[data-direction="precision"] {
+  --color-background: #f5f7f5;
+  --color-surface: #fff;
+  --color-surface-alt: #dfe9e5;
+  --color-foreground: #102f2d;
+  --color-muted: #586966;
+  --color-accent: #176b67;
+  --color-border: #c9d7d3;
+  --font-heading: var(--font-sans);
+  --button-radius: .25rem;
+}

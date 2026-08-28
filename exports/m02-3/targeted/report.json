@@ -1,0 +1,200 @@
+[
+  {
+    "case": "m-mourao",
+    "business": "M. Mourão Advocacia",
+    "family": "jonatas",
+    "viewport": "mobile",
+    "file": "exports/m02-3/targeted/m-mourao/jonatas/mobile-390x844.png",
+    "consoleErrors": [],
+    "navbar": {
+      "mode": "mobile",
+      "triggerVisible": true,
+      "closed": true,
+      "opened": true,
+      "escaped": true,
+      "bodyUnlocked": true,
+      "panelInViewport": true
+    },
+    "pageHeight": 8315,
+    "horizontalOverflow": 0,
+    "emptyLinks": 0,
+    "brokenImages": 0,
+    "h1Count": 1
+  },
+  {
+    "case": "m-mourao",
+    "business": "M. Mourão Advocacia",
+    "family": "jonatas",
+    "viewport": "tablet",
+    "file": "exports/m02-3/targeted/m-mourao/jonatas/tablet-820x1180.png",
+    "consoleErrors": [],
+    "navbar": {
+      "mode": "mobile",
+      "triggerVisible": true,
+      "closed": true,
+      "opened": true,
+      "escaped": true,
+      "bodyUnlocked": true,
+      "panelInViewport": true
+    },
+    "pageHeight": 10010,
+    "horizontalOverflow": 0,
+    "emptyLinks": 0,
+    "brokenImages": 0,
+    "h1Count": 1
+  },
+  {
+    "case": "m-mourao",
+    "business": "M. Mourão Advocacia",
+    "family": "jonatas",
+    "viewport": "desktop",
+    "file": "exports/m02-3/targeted/m-mourao/jonatas/desktop-1440x1000.png",
+    "consoleErrors": [],
+    "navbar": {
+      "mode": "desktop",
+      "triggerVisible": false,
+      "closed": true,
+      "opened": false,
+      "escaped": false,
+      "bodyUnlocked": true,
+      "panelInViewport": true
+    },
+    "pageHeight": 10271,
+    "horizontalOverflow": 0,
+    "emptyLinks": 0,
+    "brokenImages": 0,
+    "h1Count": 1
+  },
+  {
+    "case": "m-mourao",
+    "business": "M. Mourão Advocacia",
+    "family": "erica",
+    "viewport": "mobile",
+    "file": "exports/m02-3/targeted/m-mourao/erica/mobile-390x844.png",
+    "consoleErrors": [],
+    "navbar": {
+      "mode": "mobile",
+      "triggerVisible": true,
+      "closed": true,
+      "opened": true,
+      "escaped": true,
+      "bodyUnlocked": true,
+      "panelInViewport": true
+    },
+    "pageHeight": 6150,
+    "horizontalOverflow": 0,
+    "emptyLinks": 0,
+    "brokenImages": 0,
+    "h1Count": 1
+  },
+  {
+    "case": "m-mourao",
+    "business": "M. Mourão Advocacia",
+    "family": "erica",
+    "viewport": "tablet",
+    "file": "exports/m02-3/targeted/m-mourao/erica/tablet-820x1180.png",
+    "consoleErrors": [],
+    "navbar": {
+      "mode": "mobile",
+      "triggerVisible": true,
+      "closed": true,
+      "opened": true,
+      "escaped": true,
+      "bodyUnlocked": true,
+      "panelInViewport": true
+    },
+    "pageHeight": 5267,
+    "horizontalOverflow": 0,
+    "emptyLinks": 0,
+    "brokenImages": 0,
+    "h1Count": 1
+  },
+  {
+    "case": "m-mourao",
+    "business": "M. Mourão Advocacia",
+    "family": "erica",
+    "viewport": "desktop",
+    "file": "exports/m02-3/targeted/m-mourao/erica/desktop-1440x1000.png",
+    "consoleErrors": [],
+    "navbar": {
+      "mode": "desktop",
+      "triggerVisible": false,
+      "closed": true,
+      "opened": false,
+      "escaped": false,
+      "bodyUnlocked": true,
+      "panelInViewport": true
+    },
+    "pageHeight": 4707,
+    "horizontalOverflow": 0,
+    "emptyLinks": 0,
+    "brokenImages": 0,
+    "h1Count": 1
+  },
+  {
+    "case": "m-mourao",
+    "business": "M. Mourão Advocacia",
+    "family": "leticia",
+    "viewport": "mobile",
+    "file": "exports/m02-3/targeted/m-mourao/leticia/mobile-390x844.png",
+    "consoleErrors": [],
+    "navbar": {
+      "mode": "mobile",
+      "triggerVisible": true,
+      "closed": true,
+      "opened": true,
+      "escaped": true,
+      "bodyUnlocked": true,
+      "panelInViewport": true
+    },
+    "pageHeight": 8272,
+    "horizontalOverflow": 0,
+    "emptyLinks": 0,
+    "brokenImages": 0,
+    "h1Count": 1
+  },
+  {
+    "case": "m-mourao",
+    "business": "M. Mourão Advocacia",
+    "family": "leticia",
+    "viewport": "tablet",
+    "file": "exports/m02-3/targeted/m-mourao/leticia/tablet-820x1180.png",
+    "consoleErrors": [],
+    "navbar": {
+      "mode": "mobile",
+      "triggerVisible": true,
+      "closed": true,
+      "opened": true,
+      "escaped": true,
+      "bodyUnlocked": true,
+      "panelInViewport": true
+    },
+    "pageHeight": 6843,
+    "horizontalOverflow": 0,
+    "emptyLinks": 0,
+    "brokenImages": 0,
+    "h1Count": 1
+  },
+  {
+    "case": "m-mourao",
+    "business": "M. Mourão Advocacia",
+    "family": "leticia",
+    "viewport": "desktop",
+    "file": "exports/m02-3/targeted/m-mourao/leticia/desktop-1440x1000.png",
+    "consoleErrors": [],
+    "navbar": {
+      "mode": "desktop",
+      "triggerVisible": false,
+      "closed": true,
+      "opened": false,
+      "escaped": false,
+      "bodyUnlocked": true,
+      "panelInViewport": true
+    },
+    "pageHeight": 7420,
+    "horizontalOverflow": 0,
+    "emptyLinks": 0,
+    "brokenImages": 0,
+    "h1Count": 1
+  }
+]

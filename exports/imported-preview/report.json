@@ -1,0 +1,200 @@
+[
+  {
+    "case": "rich",
+    "business": "Advogado Josué Louzeiro I Direito Trabalhista I Direito Cível I Direito de Família",
+    "family": "jonatas",
+    "viewport": "mobile",
+    "file": "exports/imported-preview/rich/jonatas/mobile-390x844.png",
+    "consoleErrors": [],
+    "navbar": {
+      "mode": "mobile",
+      "triggerVisible": true,
+      "closed": true,
+      "opened": true,
+      "escaped": true,
+      "bodyUnlocked": true,
+      "panelInViewport": true
+    },
+    "pageHeight": 4692,
+    "horizontalOverflow": 0,
+    "emptyLinks": 0,
+    "brokenImages": 0,
+    "h1Count": 1
+  },
+  {
+    "case": "rich",
+    "business": "Advogado Josué Louzeiro I Direito Trabalhista I Direito Cível I Direito de Família",
+    "family": "jonatas",
+    "viewport": "tablet",
+    "file": "exports/imported-preview/rich/jonatas/tablet-820x1180.png",
+    "consoleErrors": [],
+    "navbar": {
+      "mode": "mobile",
+      "triggerVisible": true,
+      "closed": true,
+      "opened": true,
+      "escaped": true,
+      "bodyUnlocked": true,
+      "panelInViewport": true
+    },
+    "pageHeight": 3505,
+    "horizontalOverflow": 0,
+    "emptyLinks": 0,
+    "brokenImages": 0,
+    "h1Count": 1
+  },
+  {
+    "case": "rich",
+    "business": "Advogado Josué Louzeiro I Direito Trabalhista I Direito Cível I Direito de Família",
+    "family": "jonatas",
+    "viewport": "desktop",
+    "file": "exports/imported-preview/rich/jonatas/desktop-1440x1000.png",
+    "consoleErrors": [],
+    "navbar": {
+      "mode": "desktop",
+      "triggerVisible": false,
+      "closed": true,
+      "opened": false,
+      "escaped": false,
+      "bodyUnlocked": true,
+      "panelInViewport": true
+    },
+    "pageHeight": 3697,
+    "horizontalOverflow": 0,
+    "emptyLinks": 0,
+    "brokenImages": 0,
+    "h1Count": 1
+  },
+  {
+    "case": "rich",
+    "business": "Advogado Josué Louzeiro I Direito Trabalhista I Direito Cível I Direito de Família",
+    "family": "erica",
+    "viewport": "mobile",
+    "file": "exports/imported-preview/rich/erica/mobile-390x844.png",
+    "consoleErrors": [],
+    "navbar": {
+      "mode": "mobile",
+      "triggerVisible": true,
+      "closed": true,
+      "opened": true,
+      "escaped": true,
+      "bodyUnlocked": true,
+      "panelInViewport": true
+    },
+    "pageHeight": 4071,
+    "horizontalOverflow": 0,
+    "emptyLinks": 0,
+    "brokenImages": 0,
+    "h1Count": 1
+  },
+  {
+    "case": "rich",
+    "business": "Advogado Josué Louzeiro I Direito Trabalhista I Direito Cível I Direito de Família",
+    "family": "erica",
+    "viewport": "tablet",
+    "file": "exports/imported-preview/rich/erica/tablet-820x1180.png",
+    "consoleErrors": [],
+    "navbar": {
+      "mode": "mobile",
+      "triggerVisible": true,
+      "closed": true,
+      "opened": true,
+      "escaped": true,
+      "bodyUnlocked": true,
+      "panelInViewport": true
+    },
+    "pageHeight": 3809,
+    "horizontalOverflow": 0,
+    "emptyLinks": 0,
+    "brokenImages": 0,
+    "h1Count": 1
+  },
+  {
+    "case": "rich",
+    "business": "Advogado Josué Louzeiro I Direito Trabalhista I Direito Cível I Direito de Família",
+    "family": "erica",
+    "viewport": "desktop",
+    "file": "exports/imported-preview/rich/erica/desktop-1440x1000.png",
+    "consoleErrors": [],
+    "navbar": {
+      "mode": "desktop",
+      "triggerVisible": false,
+      "closed": true,
+      "opened": false,
+      "escaped": false,
+      "bodyUnlocked": true,
+      "panelInViewport": true
+    },
+    "pageHeight": 3130,
+    "horizontalOverflow": 0,
+    "emptyLinks": 0,
+    "brokenImages": 0,
+    "h1Count": 1
+  },
+  {
+    "case": "rich",
+    "business": "Advogado Josué Louzeiro I Direito Trabalhista I Direito Cível I Direito de Família",
+    "family": "leticia",
+    "viewport": "mobile",
+    "file": "exports/imported-preview/rich/leticia/mobile-390x844.png",
+    "consoleErrors": [],
+    "navbar": {
+      "mode": "mobile",
+      "triggerVisible": true,
+      "closed": true,
+      "opened": true,
+      "escaped": true,
+      "bodyUnlocked": true,
+      "panelInViewport": true
+    },
+    "pageHeight": 7209,
+    "horizontalOverflow": 0,
+    "emptyLinks": 0,
+    "brokenImages": 0,
+    "h1Count": 1
+  },
+  {
+    "case": "rich",
+    "business": "Advogado Josué Louzeiro I Direito Trabalhista I Direito Cível I Direito de Família",
+    "family": "leticia",
+    "viewport": "tablet",
+    "file": "exports/imported-preview/rich/leticia/tablet-820x1180.png",
+    "consoleErrors": [],
+    "navbar": {
+      "mode": "mobile",
+      "triggerVisible": true,
+      "closed": true,
+      "opened": true,
+      "escaped": true,
+      "bodyUnlocked": true,
+      "panelInViewport": true
+    },
+    "pageHeight": 5470,
+    "horizontalOverflow": 0,
+    "emptyLinks": 0,
+    "brokenImages": 0,
+    "h1Count": 1
+  },
+  {
+    "case": "rich",
+    "business": "Advogado Josué Louzeiro I Direito Trabalhista I Direito Cível I Direito de Família",
+    "family": "leticia",
+    "viewport": "desktop",
+    "file": "exports/imported-preview/rich/leticia/desktop-1440x1000.png",
+    "consoleErrors": [],
+    "navbar": {
+      "mode": "desktop",
+      "triggerVisible": false,
+      "closed": true,
+      "opened": false,
+      "escaped": false,
+      "bodyUnlocked": true,
+      "panelInViewport": true
+    },
+    "pageHeight": 5891,
+    "horizontalOverflow": 0,
+    "emptyLinks": 0,
+    "brokenImages": 0,
+    "h1Count": 1
+  }
+]

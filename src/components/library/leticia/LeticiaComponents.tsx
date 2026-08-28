@@ -1,0 +1,9 @@
+import { ArrowRight, FileText, MessageCircle, ShieldCheck, Star } from 'lucide-react'
+import type { LeticiaPathStep, LeticiaReviewData, LeticiaService } from './types'
+
+export function LeticiaServiceList({services,whatsapp}:{services:LeticiaService[];whatsapp:string}){return <div>{services.map(s=><article key={s.n}><span>{s.n}</span><div><h3>{s.title}</h3><p>{s.text}</p></div>{whatsapp&&<a href={whatsapp} target="_blank" rel="noreferrer" aria-label={`Conversar sobre ${s.title}`}><ArrowRight/></a>}</article>)}</div>}
+
+const icons={message:MessageCircle,document:FileText,shield:ShieldCheck}
+export function LeticiaPath({steps}:{steps:LeticiaPathStep[]}){return <ol>{steps.map(step=>{const Icon=icons[step.icon];return <li key={step.eyebrow}><span><Icon/></span><div><small>{step.eyebrow}</small><h3>{step.title}</h3><p>{step.text}</p></div></li>})}</ol>}
+
+export function LeticiaReputation({data}:{data:LeticiaReviewData}){return <section className="los-reputation" id="avaliacoes"><div className="los-rating"><p>Avaliações no Google</p><div><strong>{data.rating.toFixed(1).replace('.',',')}</strong><span>{[1,2,3,4,5].map(i=><Star key={i} fill="currentColor"/>)}</span></div><small>{data.count} avaliações publicadas</small></div>{data.termsVerified&&data.terms.length>0&&<div className="los-review-summary"><p>Termos recorrentes nas avaliações</p><h2>Assuntos destacados por quem publicou uma avaliação.</h2><div>{data.terms.map(word=><span key={word}>{word}</span>)}</div><small>Termos agregados a partir das avaliações públicas.</small></div>}<div className="los-review-actions"><p>Consulte as avaliações públicas antes de iniciar uma conversa.</p>{data.googleUrl&&<a href={data.googleUrl} target="_blank" rel="noreferrer">Ler avaliações <ArrowRight/></a>}{data.reviewUrl&&<a href={data.reviewUrl} target="_blank" rel="noreferrer">Avaliar no Google</a>}</div></section>}

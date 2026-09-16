@@ -1,0 +1,38 @@
+/* Component system tokens: primitive values stay in each identity; components consume roles. */
+.mixed-approved{
+ --identity-color-page:var(--mix-bg);
+ --identity-color-text:var(--mix-text);
+ --identity-color-primary:var(--mix-primary);
+ --identity-color-accent:var(--mix-secondary);
+ --identity-color-surface:var(--mix-soft);
+ --identity-container-main:var(--site-container,82rem);
+ --identity-container-reading:var(--site-content,68rem);
+ --identity-space-section-compact:var(--section-compact,4rem);
+ --identity-space-section-normal:var(--section-normal,6rem);
+ --identity-space-section-statement:var(--section-statement,8rem);
+ --identity-shape-component:var(--mix-radius,.75rem);
+ --component-surface:var(--identity-color-page);
+ --component-foreground:var(--identity-color-text);
+ --component-accent:var(--identity-color-accent);
+ --component-section-space:var(--identity-space-section-normal);
+ --component-radius:var(--identity-shape-component);
+}
+.mixed-approved[data-identity=warm-burgundy]{--identity-shape-component:1rem;--component-divider-weight:1px}
+.mixed-approved[data-identity=editorial-forest]{--identity-shape-component:0;--component-divider-weight:1px}
+.mixed-approved[data-identity=navy-mint]{--identity-shape-component:.25rem;--component-divider-weight:1px}
+.mixed-approved-slot[data-density=compact]{--component-section-space:var(--identity-space-section-compact)}
+.mixed-approved-slot[data-density=spacious]{--component-section-space:var(--identity-space-section-statement)}
+.mixed-approved-slot[data-surface=soft]{--component-surface:var(--identity-color-surface)}
+.mixed-approved-slot[data-surface=strong]{--component-surface:var(--identity-color-primary);--component-foreground:var(--identity-color-page)}
+
+/* Legacy structure adapters: markup may come from another family, visual roles come from the active identity. */
+.mixed-approved .mixed-component-scope .ja-site{
+ --navy:var(--identity-color-primary);--navy-2:color-mix(in srgb,var(--identity-color-primary) 86%,var(--identity-color-text));--blue:var(--identity-color-accent);--gold:var(--identity-color-accent);--paper:var(--identity-color-page);--cream:var(--identity-color-page);--ink:var(--identity-color-text);--line:color-mix(in srgb,var(--identity-color-text) 18%,transparent);
+}
+.mixed-approved .mixed-component-scope .eb-page{
+ --berry:var(--identity-color-primary);--rose:var(--identity-color-accent);--blush:var(--identity-color-surface);--sun:var(--identity-color-accent);--plum:var(--identity-color-primary);--paper:var(--identity-color-page);--ink:var(--identity-color-text);--muted:color-mix(in srgb,var(--identity-color-text) 68%,transparent);--line:color-mix(in srgb,var(--identity-color-text) 16%,transparent);
+}
+.mixed-approved .mixed-component-scope[data-family=leticia]{
+ --r1-navy:var(--identity-color-primary);--r1-navy-deep:color-mix(in srgb,var(--identity-color-primary) 88%,black);--r1-mint:var(--identity-color-surface);--r1-mint-strong:color-mix(in srgb,var(--identity-color-surface) 78%,var(--identity-color-accent));--r1-paper:var(--identity-color-page);--r1-coral:var(--identity-color-accent);--r1-ink:var(--identity-color-text);--r1-muted:color-mix(in srgb,var(--identity-color-text) 65%,transparent);--r1-line:color-mix(in srgb,var(--identity-color-text) 16%,transparent);
+}
+.mixed-approved .mixed-component-scope :is(.ja-site,.eb-page,.los-page){background:var(--identity-color-page);color:var(--identity-color-text)}

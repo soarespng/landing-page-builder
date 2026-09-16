@@ -1,0 +1,22 @@
+import { mkdir } from 'node:fs/promises'
+import { resolve } from 'node:path'
+import { chromium } from 'playwright'
+
+const baseUrl=process.env.PUCK_PHASE_3_URL||'http://127.0.0.1:5198'
+const output=resolve(process.env.PUCK_PHASE_3_SCREENSHOTS||'exports/puck-phase-3/batch-3')
+const selectors={practice:'.eb-situation',process:'.eb-journey',reviews:'.eb-reviews-v2',location:'.eb-contact'}
+const raw={title:'M. Mourão Advocacia',categoryName:'Advogado empresarial',categories:['Advogado empresarial','Advogado civil'],phone:'(11) 99999-0000',address:'Av. Paulista, 1000',city:'São Paulo',state:'SP',location:{lat:-23.5614,lng:-46.6559},url:'https://www.google.com/maps/search/?api=1&query=-23.5614,-46.6559',placeId:'place-proof-phase-3',imageUrl:`${baseUrl}/images/generated/jonatas-hero-office-v1.png`,totalScore:4.9,reviewsCount:49,reviewsDistribution:{fiveStar:45,fourStar:4},reviewsTags:[{title:'atendimento',count:12},{title:'clareza',count:8}],reviews:[{name:'Cliente A',text:'Atendimento claro e cuidadoso em todas as etapas, com explicações objetivas sobre os próximos passos.',stars:5},{name:'Cliente B',text:'Orientação muito atenciosa, comunicação acessível e retorno consistente durante o atendimento.',stars:5},{name:'Cliente C',text:'Equipe disponível e explicações fáceis de compreender desde a primeira conversa.',stars:5}],openingHours:[{day:'Segunda',hours:'09:00 às 18:00'}]}
+
+await mkdir(output,{recursive:true})
+const browser=await chromium.launch({headless:true})
+const context=await browser.newContext({viewport:{width:1440,height:1100},deviceScaleFactor:1})
+try{
+ const studio=await context.newPage();await studio.goto(`${baseUrl}/?studio=1`,{waitUntil:'domcontentloaded'});await studio.locator('.builder-import textarea').first().fill(JSON.stringify(raw));await studio.getByRole('button',{name:'Usar JSON colado'}).click();await studio.getByRole('button',{name:'Warm Burgundy Warm'}).click();await studio.waitForTimeout(400);await studio.evaluate(()=>{const key='advocacia-builder-preview';const saved=JSON.parse(localStorage.getItem(key));saved.document.sections=saved.document.sections.map(section=>section.kind==='practice'?{...section,visible:true}:section);localStorage.setItem(key,JSON.stringify(saved))})
+ const inspect=async(path,label)=>{const page=await context.newPage();const errors=[];page.on('console',message=>{if(message.type()==='error')errors.push(message.text())});page.on('pageerror',error=>errors.push(error.message));await page.goto(`${baseUrl}/${path}`,{waitUntil:'networkidle'});await page.waitForTimeout(900);const counts={};for(const [name,selector] of Object.entries(selectors)){await page.locator(selector).first().waitFor();counts[name]=await page.locator(selector).count();await page.locator(selector).first().screenshot({path:resolve(output,`${label}-${name}.png`)})}const initialTitle=(await page.locator('.eb-answer h3').innerText()).trim();const choices=page.locator('.eb-choice-wheel button');if(await choices.count()>1)await choices.nth(1).click();const changedTitle=(await page.locator('.eb-answer h3').innerText()).trim();const result={counts,identity:await page.locator('.mixed-approved').getAttribute('data-identity'),engine:await page.locator('main[data-engine]').count()?await page.locator('main[data-engine]').getAttribute('data-engine'):null,errors,map:await page.locator('.eb-contact iframe[src*="maps.google.com/maps"]').count(),reviews:await page.locator('.eb-review-cards blockquote').count(),steps:await page.locator('.eb-path article').count(),choices:await choices.count(),interaction:{initialTitle,changedTitle}};await page.close();return result}
+ const legacy=await inspect('?generatedPreview=1&capture=1','legacy')
+ const puck=await inspect('?engine=puck&identity=warm-burgundy&proof=warm','puck')
+ await studio.close()
+ for(const [name,result] of Object.entries({legacy,puck}))if(!Object.values(result.counts).every(count=>count===1)||result.errors.length||result.map!==1||result.reviews!==3||result.choices<1)throw new Error(`${name}: ${JSON.stringify(result)}`)
+ if(puck.identity!=='warm-burgundy'||puck.engine!=='puck'||puck.steps!==4||puck.choices<2||puck.interaction.initialTitle===puck.interaction.changedTitle)throw new Error(`Puck warm inválido: ${JSON.stringify(puck)}`)
+ console.log(JSON.stringify({result:'PASS',batch:['practice.interactive-topic-selector','process.horizontal-timeline','social-proof.rating-summary','location.warm-map'],legacy,puck,screenshots:output},null,2))
+}finally{await browser.close()}

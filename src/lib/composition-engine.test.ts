@@ -22,6 +22,12 @@ const normalized=normalizeComposition(cards,artDirectionFor('jonatas'))
 assert(!normalized.every(section=>section.surface==='card'),'normalização deve quebrar sequência de cards')
 assert(normalized[1].align!=='center','normalização deve quebrar alinhamentos centrais consecutivos')
 
+const cardSection={...createSection('leticia','practice','surface-recalculation'),surface:'card' as const}
+const lowSurfaceDirection={...artDirectionFor('leticia'),surfaceUsage:'low' as const}
+const [lowSurfaceSection]=normalizeComposition([cardSection],lowSurfaceDirection)
+assert(lowSurfaceSection.surface!=='card','surfaceUsage deve substituir uma superfície anterior não explícita')
+assert(['none','line','full-bleed'].includes(lowSurfaceSection.surface),'surfaceUsage low deve produzir somente superfícies compatíveis')
+
 const oneReview=importGooglePlacesJson(JSON.stringify({title:'João Silva',categoryName:'Advogado civil',totalScore:5,reviewsCount:1})).leads[0]
 const fiftyReviews=importGooglePlacesJson(JSON.stringify({title:'João Silva',categoryName:'Advogado civil',totalScore:5,reviewsCount:50})).leads[0]
 assert(evidencePolicyFor(oneReview).reputation==='hidden','uma avaliação não deve gerar prova social')

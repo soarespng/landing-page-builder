@@ -16,9 +16,11 @@ const personal=analyzeVisualProfile(personalLead)
 assert(personal.profile.personal>personal.profile.institutional,'marca pessoal de família deve favorecer proximidade')
 
 const migrated=migrateBuilderDocument({family:'erica',sections:[{id:'hero-old',kind:'hero',variant:'jonatas',visible:true,spacingAfter:24}]})
-assert(migrated.version===3,'documento migrado deve receber versão atual')
+assert(migrated.version===4&&migrated.identityId==='warm-burgundy','documento migrado deve receber versão e identidade atuais')
 assert(migrated.artDirection.id.length>0&&migrated.sections[0].mobile.headingScale==='compact','migração deve preencher direção artística e composição mobile')
 assert(migrated.sections[0].align==='left'&&migrated.sections[0].density==='spacious','migração deve preencher layout e densidade semântica')
 assert(migrated.theme.primary.length>0,'migração deve preencher tema')
+const migratedCustom=migrateBuilderDocument({family:'jonatas',identityId:'editorial-forest',sections:[{id:'practice-custom',kind:'practice',variant:'leticia',componentId:'practice.catalog-cross-identity',componentVersion:3,visible:true}]})
+assert(migratedCustom.sections[0].componentId==='practice.catalog-cross-identity'&&migratedCustom.sections[0].componentVersion===3,'migração deve preservar componente importado e sua versão')
 
 console.log('visual-decision: testes concluídos')

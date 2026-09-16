@@ -9,7 +9,7 @@
 
 .mixed-approved[data-family=leticia] .los-r1-nav{height:4.75rem;padding:0 1rem;display:flex;align-items:center;gap:1rem;border-bottom:1px solid color-mix(in srgb,var(--r1-ink) 13%,transparent);background:color-mix(in srgb,var(--r1-paper) 92%,transparent);position:relative;z-index:30}
 .mixed-approved[data-family=leticia] .los-r1-nav .los-r1-logo{min-width:0;max-width:calc(100vw - 5rem)}
-.mixed-approved[data-family=leticia] .los-r1-logo>span{width:2.4rem;height:2.4rem;background:var(--r1-navy);color:white;border-radius:.2rem 1rem 1rem 1rem;font-size:1rem}
+.mixed-approved[data-family=leticia] .los-r1-logo>span{width:2.4rem;height:2.4rem;background:var(--r1-navy);color:white;border-radius:var(--radius-component);font-size:1rem}
 .mixed-approved[data-family=leticia] .los-r1-logo strong{font-size:.76rem}.mixed-approved[data-family=leticia] .los-r1-logo small{font-size:.48rem;color:var(--r1-coral)}
 .mixed-approved[data-family=leticia] .los-r1-nav>nav,.mixed-approved[data-family=leticia] .los-r1-nav-cta{display:none}
 .mixed-approved[data-family=leticia] .los-r1-nav .los-menu-btn{margin-left:auto;display:grid}
@@ -21,7 +21,7 @@
 .mixed-approved[data-family=leticia] .los-r1-lead{max-width:40ch!important;margin-bottom:1.75rem;color:var(--r1-muted);font-size:1rem;line-height:1.65}
 .mixed-approved[data-family=leticia] .los-r1-actions{display:grid;gap:.7rem;align-items:center}
 .mixed-approved[data-family=leticia] .los-r1-actions a{min-height:3rem;display:inline-flex;align-items:center;justify-content:center;gap:.65rem;text-decoration:none;font-size:.72rem;font-weight:700}
-.mixed-approved[data-family=leticia] .los-r1-actions .los-r1-primary{padding:.8rem 1rem;background:var(--r1-navy);color:white;border-radius:.2rem}
+.mixed-approved[data-family=leticia] .los-r1-actions .los-r1-primary{padding:.8rem 1rem;background:var(--r1-navy);color:white;border-radius:var(--radius-component,.2rem)}
 .mixed-approved[data-family=leticia] .los-r1-actions a:last-child{text-decoration:underline;text-underline-offset:.35rem}
 .mixed-approved[data-family=leticia] .los-r1-actions svg{width:1rem}
 .mixed-approved[data-family=leticia] .los-r1-portrait{margin:0;display:grid;background:var(--r1-mint);position:relative}

@@ -2,6 +2,7 @@ import { normalizeBusiness, parseRawBusinesses } from './data/normalize-business
 import { getContentAvailability, getReputationStrength } from './data/content-availability.ts'
 import { getBestReviews, getSupportedPracticeAreas, resolvePrimaryCta } from './data/business-selectors.ts'
 import { resolveStudioPage } from './runtime/resolve-studio-page.ts'
+import { resolveComponent } from '../lib/component-resolver.ts'
 
 function assert(condition:unknown,label:string){if(!condition)throw new Error(label)}
 const empty=normalizeBusiness({title:null,categories:null,location:null,reviews:null,imageUrls:['','']})
@@ -42,4 +43,18 @@ const minimal=resolveStudioPage({title:'Mínimo',categoryName:'Advogado',city:'R
 assert(minimal.document.sections.filter(section=>section.visible).length<=6,'dados mínimos não devem fabricar página extensa')
 const closed=resolveStudioPage({title:'Fechado',categoryName:'Advogado',phone:'11999990000',permanentlyClosed:true},'erica')
 assert(resolvePrimaryCta(closed.business)===undefined&&closed.plan.warnings.some(warning=>warning.code==='BUSINESS_PERMANENTLY_CLOSED'),'negócio fechado deve bloquear CTA comercial')
+
+// Dupla validação do catálogo: o conteúdo canônico é o mesmo nas três identidades,
+// enquanto cada uma pode resolver uma estrutura visual diferente para a mesma função.
+const sharedRaw={title:'M. Mourão Advocacia',categoryName:'Advogado empresarial',categories:['Advogado empresarial','Advogado civil'],phone:'11999990000',address:'Av. Paulista, 1000',city:'São Paulo',totalScore:5,reviewsCount:49,reviews:[{name:'Cliente A',text:'Atendimento claro e cuidadoso em todas as etapas.',stars:5},{name:'Cliente B',text:'Orientação objetiva e comunicação muito atenciosa.',stars:5},{name:'Cliente C',text:'Equipe acessível e explicações fáceis de compreender.',stars:5}]}
+const sharedPages=(['erica','jonatas','leticia'] as const).map(family=>resolveStudioPage(sharedRaw,family))
+assert(sharedPages.every(page=>page.content.practiceAreas.length>0),'o mesmo JSON deve manter áreas canônicas renderizáveis nas três identidades')
+assert(new Set(sharedPages.map(page=>JSON.stringify(page.content.practiceAreas))).size===1,'identidades diferentes não podem derivar conteúdos de atuação diferentes do mesmo JSON')
+assert(new Set(sharedPages.map(page=>page.business.identity.name)).size===1,'trocar identidade não pode trocar o negócio normalizado')
+assert(new Set(sharedPages.map(page=>page.document.sections.find(section=>section.kind==='practice')?.componentId)).size===3,'cada identidade deve poder usar componente próprio para as mesmas áreas')
+const crossIdentitySection={...sharedPages[2].document.sections.find(section=>section.kind==='practice')!,variant:'jonatas' as const,componentId:'practice.editorial-accordion',componentVersion:1}
+const crossIdentityResolution=resolveComponent(crossIdentitySection,'navy-mint')
+assert(!crossIdentityResolution.fallbackUsed&&crossIdentityResolution.manifest.renderer==='practice.editorial-accordion','estrutura de outra variante deve resolver sem perder a identidade ativa')
+const missingResolution=resolveComponent({...crossIdentitySection,componentId:'practice.imported-missing'},'navy-mint')
+assert(missingResolution.fallbackUsed&&missingResolution.manifest.id==='practice.editorial-list','componente ausente deve cair no renderer da identidade ativa em vez de renderizar vazio')
 console.log('studio-core: testes concluídos')

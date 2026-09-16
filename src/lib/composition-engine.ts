@@ -43,7 +43,7 @@ export function normalizeComposition(sections:BuilderSection[],direction:ArtDire
  const pool=surfacePool(direction);let consecutiveCards=0;let previousAlign:BuilderSection['align']|undefined
  return sections.map((section,index)=>{
   if(structuralKinds.has(section.kind))return{...section,density:'compact',surface:'none'}
-  let surface=section.surface==='none'?pool[index%pool.length]:section.surface
+  let surface=pool[index%pool.length]
   if(surface==='card'||surface==='floating')consecutiveCards+=1;else consecutiveCards=0
   if(consecutiveCards>2){surface='line';consecutiveCards=0}
   let align=section.align

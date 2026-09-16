@@ -1,0 +1,187 @@
+{
+  "identifier": "qa-preview-1787324242016",
+  "createdAt": "2026-08-21T14:57:43.290Z",
+  "failures": 0,
+  "captures": [
+    {
+      "family": "jonatas",
+      "viewport": "mobile",
+      "file": "exports/preview-captures/qa-preview-1787324242016/2026-08-21T14-57-25-440Z/jonatas/mobile-390x844.png",
+      "metrics": {
+        "overflow": 0,
+        "brokenImages": 0,
+        "h1": 1
+      },
+      "navbar": {
+        "mode": "mobile",
+        "triggerVisible": true,
+        "closed": true,
+        "opened": true,
+        "escaped": true,
+        "bodyUnlocked": true,
+        "panelFits": true
+      },
+      "consoleErrors": []
+    },
+    {
+      "family": "jonatas",
+      "viewport": "tablet",
+      "file": "exports/preview-captures/qa-preview-1787324242016/2026-08-21T14-57-25-440Z/jonatas/tablet-820x1180.png",
+      "metrics": {
+        "overflow": 0,
+        "brokenImages": 0,
+        "h1": 1
+      },
+      "navbar": {
+        "mode": "mobile",
+        "triggerVisible": true,
+        "closed": true,
+        "opened": true,
+        "escaped": true,
+        "bodyUnlocked": true,
+        "panelFits": true
+      },
+      "consoleErrors": []
+    },
+    {
+      "family": "jonatas",
+      "viewport": "desktop",
+      "file": "exports/preview-captures/qa-preview-1787324242016/2026-08-21T14-57-25-440Z/jonatas/desktop-1440x1000.png",
+      "metrics": {
+        "overflow": 0,
+        "brokenImages": 0,
+        "h1": 1
+      },
+      "navbar": {
+        "mode": "desktop",
+        "triggerVisible": false,
+        "closed": true,
+        "opened": false,
+        "escaped": false,
+        "bodyUnlocked": true,
+        "panelFits": true
+      },
+      "consoleErrors": []
+    },
+    {
+      "family": "erica",
+      "viewport": "mobile",
+      "file": "exports/preview-captures/qa-preview-1787324242016/2026-08-21T14-57-25-440Z/erica/mobile-390x844.png",
+      "metrics": {
+        "overflow": 0,
+        "brokenImages": 0,
+        "h1": 1
+      },
+      "navbar": {
+        "mode": "mobile",
+        "triggerVisible": true,
+        "closed": true,
+        "opened": true,
+        "escaped": true,
+        "bodyUnlocked": true,
+        "panelFits": true
+      },
+      "consoleErrors": []
+    },
+    {
+      "family": "erica",
+      "viewport": "tablet",
+      "file": "exports/preview-captures/qa-preview-1787324242016/2026-08-21T14-57-25-440Z/erica/tablet-820x1180.png",
+      "metrics": {
+        "overflow": 0,
+        "brokenImages": 0,
+        "h1": 1
+      },
+      "navbar": {
+        "mode": "mobile",
+        "triggerVisible": true,
+        "closed": true,
+        "opened": true,
+        "escaped": true,
+        "bodyUnlocked": true,
+        "panelFits": true
+      },
+      "consoleErrors": []
+    },
+    {
+      "family": "erica",
+      "viewport": "desktop",
+      "file": "exports/preview-captures/qa-preview-1787324242016/2026-08-21T14-57-25-440Z/erica/desktop-1440x1000.png",
+      "metrics": {
+        "overflow": 0,
+        "brokenImages": 0,
+        "h1": 1
+      },
+      "navbar": {
+        "mode": "desktop",
+        "triggerVisible": false,
+        "closed": true,
+        "opened": false,
+        "escaped": false,
+        "bodyUnlocked": true,
+        "panelFits": true
+      },
+      "consoleErrors": []
+    },
+    {
+      "family": "leticia",
+      "viewport": "mobile",
+      "file": "exports/preview-captures/qa-preview-1787324242016/2026-08-21T14-57-25-440Z/leticia/mobile-390x844.png",
+      "metrics": {
+        "overflow": 0,
+        "brokenImages": 0,
+        "h1": 1
+      },
+      "navbar": {
+        "mode": "mobile",
+        "triggerVisible": true,
+        "closed": true,
+        "opened": true,
+        "escaped": true,
+        "bodyUnlocked": true,
+        "panelFits": true
+      },
+      "consoleErrors": []
+    },
+    {
+      "family": "leticia",
+      "viewport": "tablet",
+      "file": "exports/preview-captures/qa-preview-1787324242016/2026-08-21T14-57-25-440Z/leticia/tablet-820x1180.png",
+      "metrics": {
+        "overflow": 0,
+        "brokenImages": 0,
+        "h1": 1
+      },
+      "navbar": {
+        "mode": "mobile",
+        "triggerVisible": true,
+        "closed": true,
+        "opened": true,
+        "escaped": true,
+        "bodyUnlocked": true,
+        "panelFits": true
+      },
+      "consoleErrors": []
+    },
+    {
+      "family": "leticia",
+      "viewport": "desktop",
+      "file": "exports/preview-captures/qa-preview-1787324242016/2026-08-21T14-57-25-440Z/leticia/desktop-1440x1000.png",
+      "metrics": {
+        "overflow": 0,
+        "brokenImages": 0,
+        "h1": 1
+      },
+      "navbar": {
+        "mode": "desktop",
+        "triggerVisible": false,
+        "closed": true,
+        "opened": false,
+        "escaped": false,
+        "bodyUnlocked": true,
+        "panelFits": true
+      },
+      "consoleErrors": []
+    }
+  ]
+}

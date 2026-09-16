@@ -1,0 +1,41 @@
+[
+  {
+    "case": "rich",
+    "business": "Advogado Josué Louzeiro I Direito Trabalhista I Direito Cível I Direito de Família",
+    "family": "leticia",
+    "viewport": "mobile",
+    "file": "exports/m02-r1/after/rich/leticia/mobile-390x844.png",
+    "consoleErrors": [],
+    "pageHeight": 7209,
+    "horizontalOverflow": 0,
+    "emptyLinks": 0,
+    "brokenImages": 0,
+    "h1Count": 1
+  },
+  {
+    "case": "rich",
+    "business": "Advogado Josué Louzeiro I Direito Trabalhista I Direito Cível I Direito de Família",
+    "family": "leticia",
+    "viewport": "tablet",
+    "file": "exports/m02-r1/after/rich/leticia/tablet-820x1180.png",
+    "consoleErrors": [],
+    "pageHeight": 5470,
+    "horizontalOverflow": 0,
+    "emptyLinks": 0,
+    "brokenImages": 0,
+    "h1Count": 1
+  },
+  {
+    "case": "rich",
+    "business": "Advogado Josué Louzeiro I Direito Trabalhista I Direito Cível I Direito de Família",
+    "family": "leticia",
+    "viewport": "desktop",
+    "file": "exports/m02-r1/after/rich/leticia/desktop-1440x1000.png",
+    "consoleErrors": [],
+    "pageHeight": 5891,
+    "horizontalOverflow": 0,
+    "emptyLinks": 0,
+    "brokenImages": 0,
+    "h1Count": 1
+  }
+]

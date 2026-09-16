@@ -1,0 +1,92 @@
+[
+  {
+    "model": "jonatas",
+    "viewport": "mobile",
+    "width": 390,
+    "height": 844,
+    "file": "exports/screenshots/jonatas/mobile-390x844.png",
+    "pageHeight": 3900,
+    "horizontalOverflow": 0,
+    "consoleErrors": []
+  },
+  {
+    "model": "jonatas",
+    "viewport": "tablet",
+    "width": 820,
+    "height": 1180,
+    "file": "exports/screenshots/jonatas/tablet-820x1180.png",
+    "pageHeight": 3257,
+    "horizontalOverflow": 0,
+    "consoleErrors": []
+  },
+  {
+    "model": "jonatas",
+    "viewport": "desktop",
+    "width": 1440,
+    "height": 1000,
+    "file": "exports/screenshots/jonatas/desktop-1440x1000.png",
+    "pageHeight": 3139,
+    "horizontalOverflow": 0,
+    "consoleErrors": []
+  },
+  {
+    "model": "erica",
+    "viewport": "mobile",
+    "width": 390,
+    "height": 844,
+    "file": "exports/screenshots/erica/mobile-390x844.png",
+    "pageHeight": 3900,
+    "horizontalOverflow": 0,
+    "consoleErrors": []
+  },
+  {
+    "model": "erica",
+    "viewport": "tablet",
+    "width": 820,
+    "height": 1180,
+    "file": "exports/screenshots/erica/tablet-820x1180.png",
+    "pageHeight": 3257,
+    "horizontalOverflow": 0,
+    "consoleErrors": []
+  },
+  {
+    "model": "erica",
+    "viewport": "desktop",
+    "width": 1440,
+    "height": 1000,
+    "file": "exports/screenshots/erica/desktop-1440x1000.png",
+    "pageHeight": 3139,
+    "horizontalOverflow": 0,
+    "consoleErrors": []
+  },
+  {
+    "model": "leticia",
+    "viewport": "mobile",
+    "width": 390,
+    "height": 844,
+    "file": "exports/screenshots/leticia/mobile-390x844.png",
+    "pageHeight": 3900,
+    "horizontalOverflow": 0,
+    "consoleErrors": []
+  },
+  {
+    "model": "leticia",
+    "viewport": "tablet",
+    "width": 820,
+    "height": 1180,
+    "file": "exports/screenshots/leticia/tablet-820x1180.png",
+    "pageHeight": 3257,
+    "horizontalOverflow": 0,
+    "consoleErrors": []
+  },
+  {
+    "model": "leticia",
+    "viewport": "desktop",
+    "width": 1440,
+    "height": 1000,
+    "file": "exports/screenshots/leticia/desktop-1440x1000.png",
+    "pageHeight": 3139,
+    "horizontalOverflow": 0,
+    "consoleErrors": []
+  }
+]

@@ -1,0 +1,42 @@
+{
+  "name": "atelier-juridico",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "node --experimental-strip-types src/lib/labels.test.ts && node --experimental-strip-types src/studio/studio-core.test.ts && node --experimental-strip-types src/lib/google-places.test.ts && node --experimental-strip-types src/lib/visual-decision.test.ts && node --experimental-strip-types src/lib/composition-engine.test.ts && node --experimental-strip-types src/lib/compliance.test.ts && node --experimental-strip-types src/lib/project-store.test.ts && tsx src/lib/static-export.test.ts && tsx src/puck/phase4-parity.test.ts && node --experimental-strip-types src/lib/responsive-contract.test.ts",
+    "screenshots": "node scripts/capture-models.mjs",
+    "screenshots:studio": "node scripts/capture-studio-generated.mjs",
+    "qa:m02-a": "node scripts/qa-m02-a.mjs",
+    "screenshots:imported": "node scripts/capture-m02-real.mjs",
+    "qa:preview-capture": "node scripts/qa-preview-capture.mjs",
+    "qa:puck-phase-1": "node scripts/qa-puck-phase-1.mjs",
+    "qa:puck-phase-2": "node scripts/qa-puck-phase-2.mjs",
+    "qa:puck-phase-3-batch-1": "node scripts/qa-puck-phase-3-batch-1.mjs",
+    "qa:puck-phase-3-batch-2": "node scripts/qa-puck-phase-3-batch-2.mjs",
+    "qa:puck-phase-3-batch-3": "node scripts/qa-puck-phase-3-batch-3.mjs",
+    "qa:puck-phase-3-batch-4": "node scripts/qa-puck-phase-3-batch-4.mjs",
+    "qa:puck-phase-3-batch-5": "node scripts/qa-puck-phase-3-batch-5.mjs",
+    "qa:puck-phase-3-catalog": "node scripts/qa-puck-phase-3-catalog.mjs",
+    "qa:puck-phase-4": "node scripts/qa-puck-phase-4.mjs",
+    "qa:puck-phase-4-visual": "node scripts/qa-puck-phase-4-visual.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@puckeditor/core": "^0.23.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "lucide-react": "^0.564.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.21"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.31",
+    "@types/react-dom": "^18.3.7",
+    "playwright": "^1.62.1",
+    "tsx": "^4.20.6"
+  }
+}

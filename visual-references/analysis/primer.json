@@ -1,0 +1,74 @@
+{
+  "id": "primer",
+  "observation": {
+    "status": "visual",
+    "observer": "Agente /root, inspeção das imagens desktop/mobile e full disponíveis",
+    "at": "2026-11-04T05:37:13.073Z",
+    "notes": [
+      "Abertura: marca e título central pequenos em relação aos dois grandes painéis brancos com títulos deslocados, gráficos e imagens de produto recortados nas bordas.",
+      "A página completa muda de dupla alta para faixa larga e depois trio compacto, produzindo contraste de densidade em vez de repetir cards iguais.",
+      "Mobile: painéis se empilham; cada título e ação vêm antes do campo visual. Os elementos 3D e mascotes pertencem à marca GitHub e não serão copiados."
+    ],
+    "limitations": [
+      "Afinidade jurídica é hipótese curatorial; não significa adequação automática ao cliente. Sem análise de movimento por imagem estática. Nenhum asset ou código será reutilizado."
+    ]
+  },
+  "captures": [
+    {
+      "path": "screenshots/primer/2026-11-04T05-35-54-664Z/1440-opening.png",
+      "sha256": "35df798a81632fc91ff0647df03951d3f762d0ae76a288d33b30d6d5823c401a",
+      "width": 1440,
+      "height": 1000,
+      "region": "opening"
+    },
+    {
+      "path": "screenshots/primer/2026-11-04T05-35-54-664Z/1440-full.png",
+      "sha256": "b8ae5f307c0803674693032de5af655423174a0a8f659a07cbe857802deb0502",
+      "width": 1440,
+      "height": 2367,
+      "region": "full"
+    },
+    {
+      "path": "sections/primer/2026-11-04T05-35-54-664Z/1440-header.png",
+      "sha256": "8dab4dd267ee196d62886e5eeb47ce52bb91042745b16734d35d89d73fc01a53",
+      "width": 1440,
+      "height": 65,
+      "region": "header"
+    },
+    {
+      "path": "sections/primer/2026-11-04T05-35-54-664Z/1440-main-start.png",
+      "sha256": "626a38dfdf12cfef8a7a9a6d136363a55ea4b542d5ade02de9702ef160a2a4b5",
+      "width": 1440,
+      "height": 1000,
+      "region": "main-start"
+    },
+    {
+      "path": "screenshots/primer/2026-11-04T05-35-54-664Z/390-opening.png",
+      "sha256": "63aa4f5afe358299c92554049f2305f0d539f2b65b3ed556183aa542d0426e04",
+      "width": 390,
+      "height": 1000,
+      "region": "opening"
+    },
+    {
+      "path": "screenshots/primer/2026-11-04T05-35-54-664Z/390-full.png",
+      "sha256": "2de374526267d76a9c8d84d9d7bea6025b4fb6a90c0b9b5e85747ebe6345bce1",
+      "width": 390,
+      "height": 3606,
+      "region": "full"
+    },
+    {
+      "path": "sections/primer/2026-11-04T05-35-54-664Z/390-header.png",
+      "sha256": "8578d1424a40397ee9fc64ee5dbedf22e7526af648c08ca57cc4aca0603b6383",
+      "width": 390,
+      "height": 65,
+      "region": "header"
+    },
+    {
+      "path": "sections/primer/2026-11-04T05-35-54-664Z/390-main-start.png",
+      "sha256": "20f42ec0d22ceb879a70925c132a73d753556e5cb96390ed4d53032194ecd710",
+      "width": 390,
+      "height": 1000,
+      "region": "main-start"
+    }
+  ]
+}

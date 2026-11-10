@@ -1,0 +1,32 @@
+{
+  "id": "html5up-story",
+  "observation": {
+    "status": "visual",
+    "observer": "Agente /root, inspeção real das aberturas 1440 e 390",
+    "at": "2026-11-04T05:45:52.793Z",
+    "notes": [
+      "Desktop: texto fino e fotografia dividem a tela em metades de mesma altura; foto toca a borda e texto possui margem própria.",
+      "Mobile: fotografia vem antes do título e o texto centraliza. A primeira captura desktop estava em transição de opacidade; foi preservada e substituída por captura estável. Full indisponível por altura acima do limite de 25 mil pixels."
+    ],
+    "limitations": [
+      "Análise restrita às aberturas inspecionadas, sem alegar revisão das seções inferiores ou movimento.",
+      "Design AJ / HTML5 UP, CC BY 3.0. Princípios abstratos apenas; nenhuma extração de código, fotos ou template."
+    ]
+  },
+  "inspected": [
+    {
+      "path": "screenshots/html5up-story/2026-11-04T05-44-48-311Z/1440-opening.png",
+      "sha256": "e5ae3c52271b4e9fcc370c9ac1f5de0f2e79081eb68f6b1c26f9107d3c14fc52",
+      "width": 1440,
+      "height": 1000,
+      "region": "opening"
+    },
+    {
+      "path": "screenshots/html5up-story/2026-11-04T05-44-48-311Z/390-opening.png",
+      "sha256": "ce40a6f8bd13173f32347ac10bc286bc42db429cf429e823a88e7352564448c1",
+      "width": 390,
+      "height": 1000,
+      "region": "opening"
+    }
+  ]
+}

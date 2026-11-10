@@ -1,0 +1,22 @@
+{
+  "url": "https://html5up.net/uploads/demos/photon/",
+  "requested": "https://html5up.net/uploads/demos/photon",
+  "capturedAt": "2026-11-04T05:43:58.226Z",
+  "width": 390,
+  "height": 4293,
+  "title": "Photon by HTML5 UP",
+  "robotsStatus": "200",
+  "rights": {
+    "status": "permitted",
+    "source": "https://html5up.net/license",
+    "scope": "Design por AJ / HTML5 UP sob CC BY 3.0. Capturas para estudo com autoria preservada. Imagens das demos permanecem de seus autores; não extrair/reutilizar nem copiar template completo. Origem e licença acompanham acervo.",
+    "checkedAt": "2026-11-04T05:43:49.920Z"
+  },
+  "sections": [
+    "Hi, I'm Photon, another fine\n\t\t\t\t\tlittle freebie from HTML5 UP.",
+    "Lorem ipsum dolor adipiscing\n\t\t\t\t\t\t\t\tamet dolor consequat",
+    "Lorem ipsum dolor adipiscing\n\t\t\t\t\t\t\t\tamet dolor consequat",
+    "Adipiscing amet consequat",
+    "Ipsum feugiat consequat?"
+  ]
+}

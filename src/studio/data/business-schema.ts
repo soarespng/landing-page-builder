@@ -23,18 +23,20 @@ export type NormalizedOwnerUpdate={text?:string;buttonText?:string;buttonUrl?:st
 export type AdditionalInfoGroup={label:string;items:Array<{label:string;value:boolean|string|number}>}
 export type SupportedPracticeArea={label:string;source:'category'|'primary-category'|'user'|'supported-signal';confidence:number}
 export type BusinessLinkKind='website'|'social'|'whatsapp'|'aggregator'|'missing'|'invalid'
+/** Transport provenance only: presence and valid syntax are not verification or permission to publish. */
+export type ContactSource={value:string;sources:string[];selected:boolean;verification:'unverified';publication:'requires-confirmation'}
 
 export interface NormalizedBusiness{
  id:string;raw:RawBusiness
  identity:{name:string;subtitle?:string;description?:string;primaryCategory?:string;categories:string[]}
  contact:{phoneDisplay?:string;phoneDigits?:string;whatsapp?:string;email?:string;website?:string;bookingUrl?:string;websiteKind?:BusinessLinkKind;sourceWebsiteUrl?:string}
- location?:{address?:string;street?:string;neighborhood?:string;city?:string;state?:string;postalCode?:string;countryCode?:string;lat?:number;lng?:number;mapsUrl?:string}
+ location?:{address?:string;street?:string;neighborhood?:string;city?:string;state?:string;postalCode?:string;countryCode?:string;locatedIn?:string;floor?:string;lat?:number;lng?:number;mapsUrl?:string}
  reputation?:{rating?:number;reviewsCount?:number;distribution?:Record<1|2|3|4|5,number>;reviews:NormalizedReview[];tags:ReputationTag[]}
  media:{primaryImage?:string;images:string[];ownerUpdateImages:string[];reviewerImages:string[]}
  hours:{regular:Array<{day:string;hours:string}>;additional:UnknownRecord}
  social:{instagram?:string;facebook?:string;linkedin?:string;youtube?:string;tiktok?:string;twitter?:string}
  updates:NormalizedOwnerUpdate[];additionalInfo:AdditionalInfoGroup[]
- metadata:{temporarilyClosed:boolean;permanentlyClosed:boolean;language?:string}
+ metadata:{temporarilyClosed:boolean;permanentlyClosed:boolean;language?:string;contactSources?:{whatsapp:ContactSource[];email:ContactSource[]}}
 }
 
 export interface MediaAvailability{hasPrimaryImage:boolean;hasBusinessGallery:boolean;hasOwnerUpdateImage:boolean;hasReviewerImages:boolean;hasAnyImage:boolean}

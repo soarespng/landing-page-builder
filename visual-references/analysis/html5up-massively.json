@@ -1,0 +1,32 @@
+{
+  "id": "html5up-massively",
+  "observation": {
+    "status": "visual",
+    "observer": "Agente /root, inspeção real das aberturas 1440 e 390",
+    "at": "2026-11-04T05:45:53.012Z",
+    "notes": [
+      "Título branco pesado central sobre foto vertical escurecida; introdução serifada e seta circular levam a uma faixa editorial clara já visível abaixo.",
+      "Mobile: abertura se comprime, menu assume o topo e primeiro artigo claro aparece no viewport. Sem reutilizar pessoa/foto ou prometer resultados."
+    ],
+    "limitations": [
+      "Análise restrita às aberturas inspecionadas, sem alegar revisão das seções inferiores ou movimento.",
+      "Design AJ / HTML5 UP, CC BY 3.0. Princípios abstratos apenas; nenhuma extração de código, fotos ou template."
+    ]
+  },
+  "inspected": [
+    {
+      "path": "screenshots/html5up-massively/2026-11-04T05-43-39-960Z/1440-opening.png",
+      "sha256": "973393d65a0fa9d01dd6cb2e6e4083377a542fef275a8c7b01ce5a81067d82cd",
+      "width": 1440,
+      "height": 1000,
+      "region": "opening"
+    },
+    {
+      "path": "screenshots/html5up-massively/2026-11-04T05-43-39-960Z/390-opening.png",
+      "sha256": "ccb11e8b95e68da2592c619d7591c1bda8697805c0992dd8c232f69eef7cd441",
+      "width": 390,
+      "height": 1000,
+      "region": "opening"
+    }
+  ]
+}

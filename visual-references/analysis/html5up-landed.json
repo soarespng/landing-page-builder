@@ -1,0 +1,32 @@
+{
+  "id": "html5up-landed",
+  "observation": {
+    "status": "visual",
+    "observer": "Agente /root, inspeção real das aberturas 1440 e 390",
+    "at": "2026-11-04T05:45:53.194Z",
+    "notes": [
+      "Fundo arquitetônico escuro, chamada central com mídia circular à direita e navegação discreta no topo.",
+      "Mobile: círculo passa abaixo do texto e menu reduzido se mantém no alto. A composição é contida, mas não prova qualidade comercial ou adequação jurídica."
+    ],
+    "limitations": [
+      "Análise restrita às aberturas inspecionadas, sem alegar revisão das seções inferiores ou movimento.",
+      "Design AJ / HTML5 UP, CC BY 3.0. Princípios abstratos apenas; nenhuma extração de código, fotos ou template."
+    ]
+  },
+  "inspected": [
+    {
+      "path": "screenshots/html5up-landed/2026-11-04T05-44-17-800Z/1440-opening.png",
+      "sha256": "ff16996f440e0c8983b1269b8afb881ac7018893b950a4fa0c726de821f3082f",
+      "width": 1440,
+      "height": 1000,
+      "region": "opening"
+    },
+    {
+      "path": "screenshots/html5up-landed/2026-11-04T05-44-17-800Z/390-opening.png",
+      "sha256": "6e6c9c3246a7f0869f2c14c6f9aed5913022252237819ab003239b345d13d5b7",
+      "width": 390,
+      "height": 1000,
+      "region": "opening"
+    }
+  ]
+}

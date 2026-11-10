@@ -1,35 +1,21 @@
-# Atelier Jurídico — landing-page-builder
+# Landing Page Factory
 
-Ferramenta interna de criação de pilotos e sites de advocacia com React, Vite, TypeScript e Puck.
+## Referências integradas à geração
 
-- [Plano do produto](docs/PLANO_PRODUTO_SITES_ADVOCACIA.md)
-- [Ordem de execução e critérios de aceite](docs/PLANO_EXECUCAO.md)
-- [Como usar skills e agentes](docs/FLUXO_AGENTES.md)
-- [Contexto comercial](PRODUCT.md) e [critérios visuais](DESIGN.md)
-- [Materiais dos clientes](clients/README.md)
-- [Arquitetura existente](docs/ARCHITECTURE.md)
+Acervo persistente com busca e recuperação obrigatória nos novos projetos; direção original, trace e crítica regional vinculados à versão. [Catálogo](docs/VISUAL_REFERENCE_CATALOG.md) · [Motor](docs/ART_DIRECTION_ENGINE.md) · [QA dos três checkpoints](docs/VISUAL_QA_REPORT.md).
 
-## Desenvolvimento
+## Geração visual primeiro — 04/11/2026
 
-Use Node.js com suporte a `--experimental-strip-types`. A instalação foi validada com Node 24.15.0 e pnpm 10.34.5. O comando abaixo funciona sem instalar pnpm globalmente; o lockfile do projeto é `pnpm-lock.yaml`.
+Novos projetos priorizam geração visual livre em React/TypeScript/CSS/SVG. JSON continua entrada factual e opção de conteúdo, sem arquivo content.json, schema de edição ou preparação para editor obrigatórios. Puck permanece arquivado. Direção antes do código; QA técnico não concede aprovação estética, profissional ou comercial.
 
-```sh
-npx --yes pnpm@10.34.5 install --frozen-lockfile
-npm run dev
-npm test
-npm run build
-```
+[Arquitetura de geração](docs/GENERATION_ARCHITECTURE.md) · [Direção de arte](docs/ART_DIRECTION_REPORT.md) · [Aceite visual](docs/VISUAL_ACCEPTANCE.md).
 
-`?studio=1` abre o Puck; `?studio=legacy` mantém funções da migração. Consulte o plano para limitações de edição e exportação ainda pendentes.
+Ferramenta interna especializada em sites para advogados e escritórios de advocacia brasileiros: JSON e briefing profissional → React/CSS livre → QA real → revisão profissional/comercial → preview autorizado. Edição em JSON/React/CSS, sem editor visual na aplicação principal.
 
-## Produzir um piloto
+[Especialização jurídica](docs/LEGAL_FACTORY_ARCHITECTURE.md) · [Conteúdo e publicidade profissional](docs/LEGAL_CONTENT_GUIDELINES.md) · [Qualidade visual](docs/VISUAL_QUALITY_REPORT.md) · [Aceite](docs/FACTORY_ACCEPTANCE.md)
 
-Use `npm run pilot -- run --input caminho/cliente.json --client nome-do-cliente` após autenticar o Codex CLI. Veja [pipeline pelo terminal](docs/PIPELINE_TERMINAL.md) para preparação, retomada e abertura no Puck.
+[Operação, comandos e limites](docs/FACTORY_OPERATIONS.md) · [Arquitetura](docs/FACTORY_ARCHITECTURE.md) · [Checkpoints](docs/FACTORY_PROGRESS.md)
 
-Disponibilize os dados em `clients/<id>/` e peça ao agente para seguir `$piloto-advocacia`. As quatro skills externas ficam instaladas no projeto, com versões fixadas. Não é necessário baixá-las novamente a cada sessão.
+Use `corepack pnpm install --frozen-lockfile`, `npm run build` e `npm test`. A raiz contém CLIs; o preview roda por projeto com `npm run factory -- preview --client CLIENTE --run EXECUCAO`. Novos dados privados ficam em clients/. Clientes, exports, design-system e arquivo anteriores saíram do projeto em 10/11/2026; acervo visual e dataset foram mantidos.
 
-## Organização
-
-`src/` contém a aplicação; `public/`, os assets existentes; `scripts/`, as verificações; `exports/*-site/`, projetos independentes já exportados. Relatórios antigos e modelos continuam como referência durante a migração.
-
-Dependências, builds, capturas geradas e dados novos de clientes ficam fora do versionamento. Arquivos retirados do índice permanecem locais; a limpeza não reescreve o histórico Git.
+QA local e testes de exportação/deploy com mocks não comprovam publicação real ou qualidade visual. Não há envio comercial automático. A nova CLI ainda requer homologação de criação/deploy reais conforme o checkpoint.

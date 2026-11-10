@@ -1,0 +1,32 @@
+{
+  "id": "html5up-editorial",
+  "observation": {
+    "status": "visual",
+    "observer": "Agente /root, inspeção real das aberturas 1440 e 390",
+    "at": "2026-11-04T05:45:52.916Z",
+    "notes": [
+      "Rail esquerdo largo, filete de identidade e cabeçalho serifado; foto retangular ocupa a metade direita e o corpo começa em grade de dois grupos.",
+      "Mobile: rail recolhido, foto passa acima do título, filete se mantém. A organização de dois blocos lado a lado é comum e não constitui diversidade suficiente sozinha."
+    ],
+    "limitations": [
+      "Análise restrita às aberturas inspecionadas, sem alegar revisão das seções inferiores ou movimento.",
+      "Design AJ / HTML5 UP, CC BY 3.0. Princípios abstratos apenas; nenhuma extração de código, fotos ou template."
+    ]
+  },
+  "inspected": [
+    {
+      "path": "screenshots/html5up-editorial/2026-11-04T05-43-06-810Z/1440-opening.png",
+      "sha256": "78f177cbbb8ec18f7e686617d122c161fcdbcd26e6989901f100f5dfdad83d6f",
+      "width": 1440,
+      "height": 1000,
+      "region": "opening"
+    },
+    {
+      "path": "screenshots/html5up-editorial/2026-11-04T05-43-06-810Z/390-opening.png",
+      "sha256": "2c5d3e24273a4f83cc56eb6f8ba2e1119d315396e5c84722336a2d9d58668f6e",
+      "width": 390,
+      "height": 1000,
+      "region": "opening"
+    }
+  ]
+}

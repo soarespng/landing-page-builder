@@ -1,5 +1,0 @@
-import type { ContentAvailability, NormalizedBusiness } from '../data/business-schema.ts'
-import type { SectionKind } from '../../types/builder.ts'
-import type { SiteContent } from '../../types/project.ts'
-
-export function shouldRenderSection(kind:SectionKind,business:NormalizedBusiness,availability:ContentAvailability,content:SiteContent){switch(kind){case'navigation':case'hero':case'footer':return true;case'context':return Boolean(content.context.title||business.identity.description);case'practice':return content.practiceAreas.length>=2;case'process':return content.process.length>=2&&(availability.hasWhatsapp||availability.hasBooking||availability.hasPhone||availability.hasEmail||availability.hasWebsite);case'documents':return content.documents.length>=3;case'reputation':return availability.hasStrongSocialProof;case'faq':return content.faq.length>=3;case'contact':return Boolean(availability.hasWhatsapp||availability.hasBooking||availability.hasPhone||availability.hasEmail||availability.hasWebsite||availability.hasFullAddress||availability.hasCity);default:return false}}

@@ -1,0 +1,32 @@
+{
+  "id": "html5up-dimension",
+  "observation": {
+    "status": "visual",
+    "observer": "Agente /root, inspeção real das aberturas 1440 e 390",
+    "at": "2026-11-04T05:45:52.978Z",
+    "notes": [
+      "Palco escuro central, símbolo contornado conectado ao título por linha vertical, filetes horizontais e navegação segmentada sob o texto.",
+      "Mobile: navegação passa a coluna, fundo permanece; conteúdo interno não foi aberto e não foi analisado. Nunca usar o diamante nem ocultar informações jurídicas essenciais em modais."
+    ],
+    "limitations": [
+      "Análise restrita às aberturas inspecionadas, sem alegar revisão das seções inferiores ou movimento.",
+      "Design AJ / HTML5 UP, CC BY 3.0. Princípios abstratos apenas; nenhuma extração de código, fotos ou template."
+    ]
+  },
+  "inspected": [
+    {
+      "path": "screenshots/html5up-dimension/2026-11-04T05-43-29-099Z/1440-opening.png",
+      "sha256": "71e169c8377380a16f574107ca53b62f063784daf567fade31b9e5293f5449b8",
+      "width": 1440,
+      "height": 1000,
+      "region": "opening"
+    },
+    {
+      "path": "screenshots/html5up-dimension/2026-11-04T05-43-29-099Z/390-opening.png",
+      "sha256": "c693cc603eab2579c9631f3fab889de9f2f9acad750ed8bd08e97408c956b802",
+      "width": 390,
+      "height": 1000,
+      "region": "opening"
+    }
+  ]
+}

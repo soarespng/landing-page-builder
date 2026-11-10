@@ -1,0 +1,13 @@
+import {mkdtempSync,mkdirSync,writeFileSync,readFileSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {ReferenceRepository,sha256,type VisualReference} from '../lib/visual-references.ts'
+export function referenceFixture(root=mkdtempSync(join(tmpdir(),'reference-fixture-'))){
+ const folder=join(root,'visual-references');mkdirSync(folder,{recursive:true});const repo=new ReferenceRepository(folder),bytes=Buffer.from('Synthetic capture bytes; not visual quality evidence')
+ for(const id of ['fixture-one','fixture-two']){const p=id+'.png';writeFileSync(join(folder,p),bytes);repo.upsert({version:1,id,name:'Synthetic unit fixture',url:`https://${id}.example.invalid/`,categories:['synthetic'],techniques:['synthetic-hierarchy'],areas:['all'],sections:['hero'],availability:'available',rights:{status:'permitted',source:'Synthetic unit test authorship',scope:'Unit tests only; no real website permission or inspection',checkedAt:'2026-11-04'},captures:[1440,390].map(width=>({path:p,sha256:sha256(bytes),width,height:1000,region:'opening'})),observation:{status:'visual',notes:['Synthetic declared observation used only to exercise schema, not actual visual analysis.'],limitations:['Not a valid production reference.']},updatedAt:'2026-11-04',history:[]} as VisualReference)}return folder
+}
+export function completeReferenceFixture(directory:string){
+ const read=(p:string)=>JSON.parse(readFileSync(join(directory,p),'utf8')),state=read('factory.json'),packet=read('REFERENCE-PACKET.json'),art=read('ART-DIRECTION.json')
+ art.references=packet.references.slice(0,2).map((r:any)=>({source:r.url,influence:'Synthetic principle for contract integration tests.',notCopied:'No identity or asset reused in the synthetic fixture.'}));writeFileSync(join(directory,'ART-DIRECTION.json'),JSON.stringify(art))
+ writeFileSync(join(directory,'GENERATION-TRACE.json'),JSON.stringify({version:1,packetHash:state.referencePacketHash,consultedIds:packet.references.map((r:any)=>r.id),selectedIds:packet.references.slice(0,2).map((r:any)=>r.id),decisions:packet.references.slice(0,2).map((r:any)=>({referenceId:r.id,technique:r.techniques[0],region:'Synthetic opening region',decision:'Synthetic hierarchy applied in a technical fixture.',fit:'Tests reference trace integrity, not client suitability.',notCopied:'No real source layout or media exists in this fixture.'})),structure:{hero:'Synthetic fixture opening',services:'Synthetic fixture service region',images:'Synthetic fixture media region',professional:'Synthetic fixture professional region',contact:'Synthetic fixture contact region',sequence:['opening','content'],cta:'Synthetic fixture action'},method:'synthetic-integration-fixture'}))
+}

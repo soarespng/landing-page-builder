@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "concept": {"thesis":"Synthetic test direction, never an actual customer design.","visitorScene":"Developer examining an isolated technical fixture.","memorableElement":"A named synthetic composition used only to test the contract."},
+  "visual": {"medium":"Typography in a synthetic fixture.","meaning":"Tests provenance and completeness, not visual quality.","implementation":"A heading and paragraph rendered by the fixture code.","provenance":"Synthetic test material authored inside this repository."},
+  "composition": {"opening":"Fixture heading with no claims about quality.","readingOrder":"Read the synthetic title, then technical fixture text.","interaction":"Native page controls only where explicitly tested."},
+  "typography": {"display":"Fixture display font declared in synthetic CSS.","body":"Fixture body font declared in synthetic CSS.","reason":"Typography is not being aesthetically approved by this test."},
+  "palette": [{"role":"Synthetic fixture foreground","color":"#111111","reason":"Simple high contrast supports test readability."}],
+  "rhythm": [{"region":"Synthetic fixture document","treatment":"Heading followed by fixture content.","transition":"No inference about actual generated-page rhythm."}],
+  "responsive": {"desktop":"Test fixture rendered at the desktop width.","tablet":"Test fixture rendered at the tablet width.","mobile":"Test fixture rendered at the mobile width."},
+  "references": [],
+  "rejectedAlternatives": ["Do not treat schema validation as aesthetic approval."]
+}

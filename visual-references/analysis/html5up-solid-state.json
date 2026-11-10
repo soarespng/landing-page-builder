@@ -1,0 +1,32 @@
+{
+  "id": "html5up-solid-state",
+  "observation": {
+    "status": "visual",
+    "observer": "Agente /root, inspeção real das aberturas 1440 e 390",
+    "at": "2026-11-04T05:45:53.090Z",
+    "notes": [
+      "Paisagem escurecida na abertura; fronteira diagonal introduz outro azul com texto à esquerda e imagem circular à direita.",
+      "Mobile: imagem circular aparece antes do título do corpo e a diagonal permanece. O diamante é apenas distintivo da fonte, sem aplicação no cliente."
+    ],
+    "limitations": [
+      "Análise restrita às aberturas inspecionadas, sem alegar revisão das seções inferiores ou movimento.",
+      "Design AJ / HTML5 UP, CC BY 3.0. Princípios abstratos apenas; nenhuma extração de código, fotos ou template."
+    ]
+  },
+  "inspected": [
+    {
+      "path": "screenshots/html5up-solid-state/2026-11-04T05-44-00-016Z/1440-opening.png",
+      "sha256": "b379e21dbfcb8e69d84689478a79415b2c9e451e54359a37fb78fffc4b5e3a59",
+      "width": 1440,
+      "height": 1000,
+      "region": "opening"
+    },
+    {
+      "path": "screenshots/html5up-solid-state/2026-11-04T05-44-00-016Z/390-opening.png",
+      "sha256": "6c3a8c8b04652c4c83db39a2cd3c2fa6a59118dfae30d10655c02915e48acf9e",
+      "width": 390,
+      "height": 1000,
+      "region": "opening"
+    }
+  ]
+}

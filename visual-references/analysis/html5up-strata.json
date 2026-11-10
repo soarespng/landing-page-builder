@@ -1,0 +1,32 @@
+{
+  "id": "html5up-strata",
+  "observation": {
+    "status": "visual",
+    "observer": "Agente /root, inspeção real das aberturas 1440 e 390",
+    "at": "2026-11-04T05:45:53.145Z",
+    "notes": [
+      "Grande faixa visual vertical à esquerda com identificação e rodapé; a área direita alterna apresentação ampla e início de grade fotográfica.",
+      "Mobile: faixa vira cabeçalho visual, seguido de texto de apresentação e lista. O retrato é da demo e não será copiado nem usado como advogado. Posição fixa não pode ser comprovada por screenshot."
+    ],
+    "limitations": [
+      "Análise restrita às aberturas inspecionadas, sem alegar revisão das seções inferiores ou movimento.",
+      "Design AJ / HTML5 UP, CC BY 3.0. Princípios abstratos apenas; nenhuma extração de código, fotos ou template."
+    ]
+  },
+  "inspected": [
+    {
+      "path": "screenshots/html5up-strata/2026-11-04T05-44-09-010Z/1440-opening.png",
+      "sha256": "9f8ea0b90790c9619458a2584caebe1d3b7bd6eaf9c8b469bdf24ebf922cf9ba",
+      "width": 1440,
+      "height": 1000,
+      "region": "opening"
+    },
+    {
+      "path": "screenshots/html5up-strata/2026-11-04T05-44-09-010Z/390-opening.png",
+      "sha256": "5c23b04757df200aeed57dfda2222c52254e9b724a5b8e8ac7fac8aad0197cc6",
+      "width": 390,
+      "height": 1000,
+      "region": "opening"
+    }
+  ]
+}

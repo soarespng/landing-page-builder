@@ -1,0 +1,21 @@
+{
+  "url": "https://www.carbondesignsystem.com/",
+  "requested": "https://www.carbondesignsystem.com",
+  "capturedAt": "2026-11-04T05:36:26.661Z",
+  "width": 390,
+  "height": 4503,
+  "title": "Home | Carbon Design System",
+  "robotsStatus": "200",
+  "rights": {
+    "status": "permitted",
+    "source": "https://github.com/carbon-design-system/carbon-website/blob/main/LICENSE",
+    "scope": "Estudo local de composição sob licença declarada: Apache 2.0 para website; marcas não reutilizadas. Sem transportar fotografias, logotipos, código ou identidade para sites jurídicos.",
+    "checkedAt": "2026-11-04T05:34:53.224Z"
+  },
+  "sections": [
+    "Let’s maketogetherLet’s make together",
+    "Carbon MCP",
+    "Building experiences",
+    "The next evolution of Carbon"
+  ]
+}

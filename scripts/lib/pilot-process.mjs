@@ -22,15 +22,17 @@ export function codexCommand(env = process.env) {
 export function runProcess(command, args, { cwd, stdin, log, timeoutMs = 30 * 60_000, onLine, env = process.env } = {}) {
   return new Promise((resolvePromise, reject) => {
     const child = spawn(command, args, { cwd, env, shell: false, windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'] })
-    let output = '', buffer = '', timedOut = false
+    let output = '', stdout = '', stderr = '', buffer = '', timedOut = false
     const receive = (chunk, stream) => {
       const text = chunk.toString('utf8')
       if (log) appendFileSync(log + (stream === 'stderr' ? '.stderr.log' : '.jsonl'), text)
       output = (output + text).slice(-16000)
+      if (stream === 'stdout') stdout = (stdout + text).slice(-16000)
+      else stderr = (stderr + text).slice(-16000)
       if (stream === 'stdout') {
         buffer += text
         const lines = buffer.split('\n'); buffer = lines.pop() || ''
-        for (const line of lines) onLine?.(line)
+        for (const line of lines) if (onLine?.(line) === false) { stopReason = 'Limite de ferramentas atingido ou delegação não permitida. Nenhuma nova chamada automática; arquivos preservados.'; stop(); break }
       }
     }
     child.stdout.setEncoding('utf8');child.stderr.setEncoding('utf8')
@@ -38,6 +40,7 @@ export function runProcess(command, args, { cwd, stdin, log, timeoutMs = 30 * 60
     child.stderr.on('data', chunk => receive(chunk, 'stderr'))
     child.stdin.on('error', () => {})
     child.stdin.end(stdin || '')
+    let stopReason = ''
     const stop = () => {
       if (process.platform === 'win32' && child.pid) spawn('taskkill', ['/PID', String(child.pid), '/T', '/F'], { shell: false, windowsHide: true, stdio: 'ignore' })
       else child.kill('SIGTERM')
@@ -49,9 +52,10 @@ export function runProcess(command, args, { cwd, stdin, log, timeoutMs = 30 * 60
     child.once('error', error => { clean(); reject(new Error(`Não foi possível iniciar ${command}: ${error.message}`)) })
     child.once('close', code => {
       clean()
-      if (timedOut) reject(new Error('Execução interrompida ou limite de tempo atingido. Logs preservados; use resume.'))
+      if (stopReason) reject(new Error(stopReason))
+      else if (timedOut) reject(new Error('Execução interrompida ou limite de tempo atingido. Logs preservados; use resume.'))
       else if (code !== 0) reject(new Error(`Processo terminou com código ${code}. ${output.trim().slice(-1500)}`))
-      else resolvePromise({ code, output })
+      else resolvePromise({ code, output, stdout, stderr })
     })
   })
 }

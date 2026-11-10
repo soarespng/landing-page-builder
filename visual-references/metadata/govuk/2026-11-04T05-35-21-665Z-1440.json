@@ -1,0 +1,30 @@
+{
+  "url": "https://design-system.service.gov.uk/",
+  "requested": "https://design-system.service.gov.uk",
+  "capturedAt": "2026-11-04T05:35:24.748Z",
+  "width": 1440,
+  "height": 3534,
+  "title": "Home – GOV.UK Design System",
+  "robotsStatus": "404",
+  "rights": {
+    "status": "permitted",
+    "source": "https://github.com/alphagov/govuk-design-system/blob/main/LICENCE",
+    "scope": "Estudo local de composição sob licença declarada: OGL v3 / MIT; exceções de marcas não reutilizadas. Sem transportar fotografias, logotipos, código ou identidade para sites jurídicos.",
+    "checkedAt": "2026-11-04T05:34:53.224Z"
+  },
+  "sections": [
+    "\n          Cookies on GOV.UK Design System\n        ",
+    "Design your service using GOV.UK styles, components and patterns",
+    "What’s new",
+    "Get updates on the Design System",
+    "Styles",
+    "Components",
+    "Patterns",
+    "Update your service to use the refreshed GOV.UK brand",
+    "Principles we follow",
+    "Community",
+    "Support",
+    "Roadmap",
+    "Support links"
+  ]
+}

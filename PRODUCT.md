@@ -1,27 +1,21 @@
-# Atelier Jurídico — contexto do produto
+﻿# Landing Page Factory — produto
 
-Ferramenta interna para transformar informações disponíveis de escritórios de advocacia em pilotos de sites, revisar rapidamente e entregar o site vendido. O usuário prospecta oportunidades em uma base extraída do Google Maps e fornecerá amostras dos dados reais.
+## Inteligência visual persistente — 04/11/2026
 
-## Decisões confirmadas
+Acervo de referências, recuperação contextual e planejamento original da página inteira agora são parte obrigatória das novas gerações. O catálogo contém princípios/capturas permitidas, sem impor templates ou identidade universal. React/CSS livre e revisão humana permanecem. [Arquitetura](docs/ART_DIRECTION_ENGINE.md).
 
-- Aproximadamente R$ 1.000 pela criação, sem manutenção recorrente.
-- Deploy na conta do cliente, domínio sob controle dele e entrega do código. Evoluções futuras são pagas.
-- Qualquer perfil com oportunidade na base; não restringir a uma especialidade jurídica.
-- A base fornece ramo, sinais sobre serviços, contatos, localização, reviews e outros fatos relevantes. Copy, composição e identidade são desenvolvidas por nós a partir desses dados.
-- Os pilotos usam imagens próprias produzidas para a direção visual, sem aproveitar fotos dos clientes no Google Maps. Quantidade ou qualidade dessas fotos não limita a seleção de candidatos.
-- Puck como editor/compositor. O produto entregue funciona independentemente do editor.
-- Identidade profissional, composição variada, imagens agradáveis e personalização persistente. O usuário rejeitou variações que só trocam cores, componentes que quebram a página e repetição após poucos sites.
+## Prioridade vigente — 04/11/2026
 
-## Duas superfícies
+Novos projetos priorizam geração visual livre em React/TypeScript/CSS/SVG. JSON continua entrada factual e opção de conteúdo, sem arquivo content.json, schema de edição ou preparação para editor obrigatórios. Puck permanece arquivado. Direção antes do código; QA técnico não concede aprovação estética, profissional ou comercial.
 
-O Studio é uma ferramenta de operação: seleção clara de componentes, controles úteis, salvamento e recuperação. Cada site gerado tem o próprio público e briefing: informa sobre um profissional e facilita contato. O tom, a paleta e a copy de um escritório não são padrões globais do gerador.
+Esta atualização substitui requisitos anteriores de edição em JSON. [Arquitetura da geração](docs/GENERATION_ARCHITECTURE.md).
 
-## Limites e evidências
+Ferramenta interna especializada em presença digital para advogados e escritórios de advocacia brasileiros. Transforma JSON e briefing profissional rastreável em sites React independentes e oportunidades comerciais. Fluxo: seleção factual → briefing jurídico → direção/criação livre → build e QA visual/funcional → revisão profissional e comercial → preview autorizado → proposta personalizada e acompanhamento manual.
 
-O repositório já contém normalização de dados, biblioteca de componentes e integração Puck. Existem lacunas documentadas de edição, migração e exportação; não afirmar que o produto está pronto para venda só porque há relatórios antigos de QA.
+O usuário comercializa criação de sites, historicamente por aproximadamente R$ 1.000, entrega código e publica na conta do cliente. Sem manutenção recorrente; evoluções são contratadas. Não é SaaS nem disparador comercial. O fluxo ativo e seus testes positivos são de advocacia, sem restringir a seleção a uma especialidade. Casos anteriores de outros segmentos são históricos preservados.
 
-Metas propostas, ainda não medidas: até dez minutos de trabalho humano por piloto e duas horas de finalização após materiais. Medir fechamento e retrabalho antes de assumir margem.
+Composição livre, dados simples editáveis e qualidade visual específica por negócio. Não manter catálogo/planner/resolver/editor como requisitos. Fatos, autoria, privacidade e edições são preservados; categorias e temas educativos não confirmam serviços. Não prometer conversão ou faturamento.
 
-Ainda a definir: primeiro domínio dentro/fora do preço, escopo de revisão/correções e provedor homologado. Vercel Hobby não é uma opção gratuita para uso comercial. Não prometer gratuidade permanente de terceiros.
+Áreas jurídicas fornecem perguntas de descoberta, nunca templates nem serviços presumidos. Conteúdo útil apresenta profissional, atuação confirmada, atendimento, localização e canal factual. Fotografias reais autorizadas e imagens contextuais licenciadas são capacidades, sem retratos/equipes/instalações falsos. Publicidade jurídica exige revisão contextual por responsável profissional; heurísticas e testes não certificam conformidade. Briefing incompleto permite rascunho privado e impede liberação comercial. Puck permanece arquivado conforme decisão expressa do usuário; edição em React/CSS e JSON.
 
-Fonte de planejamento: `docs/PLANO_PRODUTO_SITES_ADVOCACIA.md`.
+Operação vigente: docs/FACTORY_OPERATIONS.md. Limitações e evidências: docs/FACTORY_PROGRESS.md. A prova livre da Anna é evidência anterior preservada, não homologação de produção da nova CLI. Publicação real e criação paga ainda dependem dos bloqueios/autorizações registrados.

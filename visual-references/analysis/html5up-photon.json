@@ -1,0 +1,32 @@
+{
+  "id": "html5up-photon",
+  "observation": {
+    "status": "visual",
+    "observer": "Agente /root, inspeção real das aberturas 1440 e 390",
+    "at": "2026-11-04T05:45:53.046Z",
+    "notes": [
+      "Grande campo azul-verde e título leve central; transição reta para área clara onde texto e foto dividem espaço.",
+      "Mobile: símbolo e título central persistem e foto do corpo passa acima da explicação. O contraste fraco da demo não deve ser herdado."
+    ],
+    "limitations": [
+      "Análise restrita às aberturas inspecionadas, sem alegar revisão das seções inferiores ou movimento.",
+      "Design AJ / HTML5 UP, CC BY 3.0. Princípios abstratos apenas; nenhuma extração de código, fotos ou template."
+    ]
+  },
+  "inspected": [
+    {
+      "path": "screenshots/html5up-photon/2026-11-04T05-43-51-006Z/1440-opening.png",
+      "sha256": "2fc052b77266d1e8f5f1ed184b24adfcc71aa9d5c07aabdecfabd487a56bde12",
+      "width": 1440,
+      "height": 1000,
+      "region": "opening"
+    },
+    {
+      "path": "screenshots/html5up-photon/2026-11-04T05-43-51-006Z/390-opening.png",
+      "sha256": "00c9f26304e5b5506b296ca0a11692f015c8f1d258adcfbbd8a2fa5f3319ccac",
+      "width": 390,
+      "height": 1000,
+      "region": "opening"
+    }
+  ]
+}

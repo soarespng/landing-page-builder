@@ -1,0 +1,24 @@
+{
+  "url": "https://designsystem.digital.gov/",
+  "requested": "https://designsystem.digital.gov",
+  "capturedAt": "2026-11-04T05:35:50.199Z",
+  "width": 390,
+  "height": 4041,
+  "title": "USWDS: The United States Web Design System | U.S. Web Design System (USWDS)",
+  "robotsStatus": "200",
+  "rights": {
+    "status": "permitted",
+    "source": "https://github.com/uswds/uswds-site/blob/main/LICENSE.md",
+    "scope": "Estudo local de composição sob licença declarada: CC0 para documentação/código, salvo exceções identificadas. Sem transportar fotografias, logotipos, código ou identidade para sites jurídicos.",
+    "checkedAt": "2026-11-04T05:34:53.224Z"
+  },
+  "sections": [
+    "\n          The design system for the federal government.\n        ",
+    "Components",
+    "Patterns",
+    "Design tokens",
+    "Utilities",
+    "Sites built with USWDS",
+    "Become part of the community"
+  ]
+}

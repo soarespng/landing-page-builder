@@ -1,0 +1,92 @@
+[
+  {
+    "id": "marina-familia",
+    "business": {
+      "title": "Marina Costa Advocacia",
+      "description": "Direito de Família em Campinas",
+      "city": "Campinas",
+      "website": "https://marina.example.invalid",
+      "email": "contato@marina.example.invalid"
+    },
+    "observation": {
+      "kind": "booking",
+      "evidence": "Na página fictícia de consultas, a explicação do atendimento familiar está separada do link de contato no rodapé.",
+      "opportunity": "reunir a apresentação do atendimento familiar e o pedido de consulta na mesma página, com contato após a explicação",
+      "value": "Quem procura orientação sobre uma questão de família poderia entender como iniciar a conversa sem procurar o contato em outra página.",
+      "messageAngle": "a explicação do atendimento familiar e o contato estão em áreas separadas da página de consultas",
+      "alternativeAngle": "uma apresentação do atendimento familiar em Campinas com o contato junto da explicação"
+    }
+  },
+  {
+    "id": "rocha-tributario",
+    "business": {
+      "title": "Rocha Advocacia Empresarial",
+      "description": "Direito Empresarial para pequenas empresas em Curitiba",
+      "city": "Curitiba",
+      "website": "https://rocha.example.invalid",
+      "email": "contato@rocha.example.invalid"
+    },
+    "observation": {
+      "kind": "topics",
+      "evidence": "No material fictício, os artigos sobre dúvidas tributárias de pequenas empresas não têm um caminho próximo para solicitar conversa.",
+      "opportunity": "ligar os conteúdos tributários para pequenas empresas a uma apresentação clara da consultoria e ao contato",
+      "value": "O empresário que chega por uma dúvida tributária encontraria o contexto da consultoria antes de solicitar uma conversa.",
+      "messageAngle": "os artigos para pequenas empresas apresentam dúvidas tributárias, mas o caminho para conversar fica separado desse conteúdo",
+      "alternativeAngle": "um percurso entre os artigos tributários para pequenas empresas e a apresentação da consultoria"
+    }
+  },
+  {
+    "id": "lago-imobiliario",
+    "business": {
+      "title": "Lago Advocacia Imobiliária",
+      "description": "Direito Imobiliário em Florianópolis",
+      "city": "Florianópolis",
+      "website": "https://lago.example.invalid",
+      "email": "oficina@lago.example.invalid"
+    },
+    "observation": {
+      "kind": "location",
+      "evidence": "No cenário jurídico fictício, a apresentação do atendimento imobiliário e o contato estão em páginas separadas.",
+      "opportunity": "aproximar a apresentação do atendimento imobiliário e o canal de contato",
+      "value": "O visitante poderia ler sobre o atendimento imobiliário antes de localizar o contato.",
+      "messageAngle": "a apresentação do atendimento imobiliário está separada do contato",
+      "alternativeAngle": "uma página que reúna o atendimento imobiliário e o contato factual"
+    }
+  },
+  {
+    "id": "clara-previdenciario",
+    "business": {
+      "title": "Clara Alves Advocacia",
+      "description": "Direito Previdenciário em Belo Horizonte",
+      "city": "Belo Horizonte",
+      "website": "https://barro.example.invalid",
+      "email": "atelie@barro.example.invalid"
+    },
+    "observation": {
+      "kind": "navigation",
+      "evidence": "No cenário jurídico fictício, a apresentação do atendimento previdenciário e o contato estão em páginas separadas.",
+      "opportunity": "aproximar a apresentação do atendimento previdenciário e o canal de contato",
+      "value": "O visitante poderia ler sobre o atendimento previdenciário antes de localizar o contato.",
+      "messageAngle": "a apresentação do atendimento previdenciário está separada do contato",
+      "alternativeAngle": "uma página que reúna o atendimento previdenciário e o contato factual"
+    }
+  },
+  {
+    "id": "lucas-trabalho",
+    "business": {
+      "title": "Lucas Mendes Advocacia",
+      "description": "Direito do Trabalho em Recife",
+      "city": "Recife",
+      "website": "https://lucas.example.invalid",
+      "email": "contato@lucas.example.invalid"
+    },
+    "observation": {
+      "kind": "mobile",
+      "evidence": "Na captura sintética de 390px, o botão para contato cobre parte da explicação inicial sobre atendimento trabalhista.",
+      "opportunity": "reorganizar a abertura mobile para manter a explicação sobre atendimento trabalhista e o acesso ao contato legíveis",
+      "value": "Quem visita a página pelo celular conseguiria ler a apresentação antes de decidir entrar em contato.",
+      "messageAngle": "na captura mobile, o botão de contato cobre parte da explicação inicial sobre atendimento trabalhista",
+      "alternativeAngle": "uma abertura mobile para Lucas Mendes Advocacia que preserve a leitura antes do contato"
+    }
+  }
+]

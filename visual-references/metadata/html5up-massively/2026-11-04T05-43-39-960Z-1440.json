@@ -1,0 +1,25 @@
+{
+  "url": "https://html5up.net/uploads/demos/massively/",
+  "requested": "https://html5up.net/uploads/demos/massively",
+  "capturedAt": "2026-11-04T05:43:45.264Z",
+  "width": 1440,
+  "height": 5600,
+  "title": "Massively by HTML5 UP",
+  "robotsStatus": "200",
+  "rights": {
+    "status": "permitted",
+    "source": "https://html5up.net/license",
+    "scope": "Design por AJ / HTML5 UP sob CC BY 3.0. Capturas para estudo com autoria preservada. Imagens das demos permanecem de seus autores; não extrair/reutilizar nem copiar template completo. Origem e licença acompanham acervo.",
+    "checkedAt": "2026-11-04T05:43:38.839Z"
+  },
+  "sections": [
+    "This is\n\t\t\t\t\t\tMassively",
+    "And this is a\n\t\t\t\t\t\t\t\t\tmassive headline",
+    "Sed magna\n\t\t\t\t\t\t\t\t\t\tipsum faucibus",
+    "Primis eget\n\t\t\t\t\t\t\t\t\t\timperdiet lorem",
+    "Ante mattis\n\t\t\t\t\t\t\t\t\t\tinterdum dolor",
+    "Tempus sed\n\t\t\t\t\t\t\t\t\t\tnulla imperdiet",
+    "Odio magna\n\t\t\t\t\t\t\t\t\t\tsed consectetur",
+    "Augue lorem\n\t\t\t\t\t\t\t\t\t\tprimis vestibulum"
+  ]
+}

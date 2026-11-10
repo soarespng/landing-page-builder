@@ -1,0 +1,32 @@
+{
+  "id": "html5up-ethereal",
+  "observation": {
+    "status": "visual",
+    "observer": "Agente /root, inspeção real das aberturas 1440 e 390",
+    "at": "2026-11-04T05:45:52.934Z",
+    "notes": [
+      "Desktop: faixa horizontal deslocada do fundo, fotografia vertical estreita, painel de texto em gradiente e outra cena parcialmente visível à direita.",
+      "Mobile: a faixa vira narrativa vertical com foto, painel, foto. Só o estado estático foi visto; não afirmar comportamento do scroll. Não copiar retratos, gradiente distintivo ou sombra da faixa."
+    ],
+    "limitations": [
+      "Análise restrita às aberturas inspecionadas, sem alegar revisão das seções inferiores ou movimento.",
+      "Design AJ / HTML5 UP, CC BY 3.0. Princípios abstratos apenas; nenhuma extração de código, fotos ou template."
+    ]
+  },
+  "inspected": [
+    {
+      "path": "screenshots/html5up-ethereal/2026-11-04T05-43-16-767Z/1440-opening.png",
+      "sha256": "a2f9788c61f1a5c7a4ab54921908f8bba05430582fa98345dca3f61b8c3e5bc1",
+      "width": 1440,
+      "height": 1000,
+      "region": "opening"
+    },
+    {
+      "path": "screenshots/html5up-ethereal/2026-11-04T05-43-16-767Z/390-opening.png",
+      "sha256": "6f41b15615205e13474d93925ca8d13786bcbb3731b20a67f19019696c98bd0e",
+      "width": 390,
+      "height": 1000,
+      "region": "opening"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "radix",
+  "observation": {
+    "status": "visual",
+    "observer": "Agente /root, inspeção das imagens desktop/mobile e full disponíveis",
+    "at": "2026-11-04T05:37:12.928Z",
+    "notes": [
+      "Desktop: título serifado de duas linhas à esquerda, corpo serifado menor e campo de componentes mais denso à direita; grandes curvas de cor atravessam o fundo sem virar cards de conteúdo.",
+      "Mobile: título e explicação precedem o código e dois CTAs largos empilhados; amostras só começam no fim do viewport. Há corte horizontal no código observado; não reproduzir esse defeito.",
+      "As duas colunas de demos são mais densas que a introdução. A captura full de 1000px não revela outra sequência inferior; não inferir storytelling ou animação."
+    ],
+    "limitations": [
+      "Afinidade jurídica é hipótese curatorial; não significa adequação automática ao cliente. Sem análise de movimento por imagem estática. Nenhum asset ou código será reutilizado."
+    ]
+  },
+  "captures": [
+    {
+      "path": "screenshots/radix/2026-11-04T05-35-00-189Z/1440-opening.png",
+      "sha256": "a57f6e372cba33e0756bfe1832344d39647f753c0bb2ac5272e123cd8101714d",
+      "width": 1440,
+      "height": 1000,
+      "region": "opening"
+    },
+    {
+      "path": "screenshots/radix/2026-11-04T05-35-00-189Z/1440-full.png",
+      "sha256": "a57f6e372cba33e0756bfe1832344d39647f753c0bb2ac5272e123cd8101714d",
+      "width": 1440,
+      "height": 1000,
+      "region": "full"
+    },
+    {
+      "path": "screenshots/radix/2026-11-04T05-35-00-189Z/390-opening.png",
+      "sha256": "41d2e5a12c5692759c42866833f040d71334f3ef890a04e1ab0fd401658c51f5",
+      "width": 390,
+      "height": 1000,
+      "region": "opening"
+    },
+    {
+      "path": "screenshots/radix/2026-11-04T05-35-00-189Z/390-full.png",
+      "sha256": "fe545860321246b0292097d54a15634b305fdec4c7b591e98dd8e063274cafcb",
+      "width": 390,
+      "height": 1787,
+      "region": "full"
+    }
+  ]
+}

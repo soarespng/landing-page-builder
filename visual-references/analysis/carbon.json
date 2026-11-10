@@ -1,0 +1,74 @@
+{
+  "id": "carbon",
+  "observation": {
+    "status": "visual",
+    "observer": "Agente /root, inspeção das imagens desktop/mobile e full disponíveis",
+    "at": "2026-11-04T05:37:13.105Z",
+    "notes": [
+      "Desktop: rail de navegação à esquerda, palco azul-claro com título serifado enorme e leve, desenho linear de componentes e coluna de duas ações verticais à direita.",
+      "Mobile: rail vira ícone de menu; título continua grande, elementos gráficos somem e duas ações passam a colunas inferiores. Não pressupor hover ou animação a partir das capturas estáticas.",
+      "Linhas finas e áreas preenchidas operam em escalas diferentes. A coluna de ações organiza a borda, sem cercar cada texto em cartão."
+    ],
+    "limitations": [
+      "Afinidade jurídica é hipótese curatorial; não significa adequação automática ao cliente. Sem análise de movimento por imagem estática. Nenhum asset ou código será reutilizado."
+    ]
+  },
+  "captures": [
+    {
+      "path": "screenshots/carbon/2026-11-04T05-36-11-134Z/1440-opening.png",
+      "sha256": "6794162812798dc99268a45df6d5acdf19f3a733d0ab7d2e85552c1fa48c6e83",
+      "width": 1440,
+      "height": 1000,
+      "region": "opening"
+    },
+    {
+      "path": "screenshots/carbon/2026-11-04T05-36-11-134Z/1440-full.png",
+      "sha256": "c132abb0bc08bed03468c75f0e71493cce9a2e29f2057441bea7d8e2474c06d0",
+      "width": 1440,
+      "height": 4929,
+      "region": "full"
+    },
+    {
+      "path": "sections/carbon/2026-11-04T05-36-11-134Z/1440-header.png",
+      "sha256": "9656025d29706105b37a31e5cba14de7991d9c78ededf26c675b115ef5250fc7",
+      "width": 1440,
+      "height": 48,
+      "region": "header"
+    },
+    {
+      "path": "sections/carbon/2026-11-04T05-36-11-134Z/1440-main-start.png",
+      "sha256": "72154891f3cbcc2ddc5da3af86f8fad156c25eb9977e7e4595e304d94b513883",
+      "width": 1184,
+      "height": 1000,
+      "region": "main-start"
+    },
+    {
+      "path": "screenshots/carbon/2026-11-04T05-36-11-134Z/390-opening.png",
+      "sha256": "8b28af18bf2ebbb215a36bdbf0cb349f281df71131ec5f099aadb4ace2cad5b7",
+      "width": 390,
+      "height": 1000,
+      "region": "opening"
+    },
+    {
+      "path": "screenshots/carbon/2026-11-04T05-36-11-134Z/390-full.png",
+      "sha256": "7a3fd973e2b75240d5281f6b9b1472c0d0ceee17edb1dee0d3def3486ee273bf",
+      "width": 390,
+      "height": 4503,
+      "region": "full"
+    },
+    {
+      "path": "sections/carbon/2026-11-04T05-36-11-134Z/390-header.png",
+      "sha256": "e472b187fface165e276f679fc4c624013e92e65d188c33dbe394093c375d677",
+      "width": 390,
+      "height": 48,
+      "region": "header"
+    },
+    {
+      "path": "sections/carbon/2026-11-04T05-36-11-134Z/390-main-start.png",
+      "sha256": "562a13c6b2e8313256ea565630d3edc89b77dd7f0be4a5ad38454bc1cf3a4f83",
+      "width": 390,
+      "height": 1000,
+      "region": "main-start"
+    }
+  ]
+}

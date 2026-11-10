@@ -1,0 +1,23 @@
+{
+  "url": "https://primer.style/",
+  "requested": "https://primer.style",
+  "capturedAt": "2026-11-04T05:36:08.020Z",
+  "width": 390,
+  "height": 3606,
+  "title": "Primer",
+  "robotsStatus": "200",
+  "rights": {
+    "status": "permitted",
+    "source": "https://github.com/primer/primer.style/blob/main/LICENSE",
+    "scope": "Estudo local de composição sob licença declarada: MIT para website; marcas e ilustrações não reutilizadas. Sem transportar fotografias, logotipos, código ou identidade para sites jurídicos.",
+    "checkedAt": "2026-11-04T05:34:53.224Z"
+  },
+  "sections": [
+    "Primer",
+    "Build UI at GitHub with Primer Product UI",
+    "Create for GitHub using the Brand toolkit",
+    "Design digital marketing experiences with Primer Brand UI",
+    "Shared Foundations",
+    "Design at GitHub"
+  ]
+}

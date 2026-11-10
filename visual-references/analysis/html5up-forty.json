@@ -1,0 +1,32 @@
+{
+  "id": "html5up-forty",
+  "observation": {
+    "status": "visual",
+    "observer": "Agente /root, inspeção real das aberturas 1440 e 390",
+    "at": "2026-11-04T05:45:52.895Z",
+    "notes": [
+      "Campo fotográfico escuro sustenta título à esquerda, linha horizontal e CTA ao lado da descrição; primeira dupla inferior já alterna larguras.",
+      "Mobile: texto e ação empilham, campo inicial fica menor e fotos inferiores tornam-se faixas verticais. Tints fortes e tracking da demo não serão imitados."
+    ],
+    "limitations": [
+      "Análise restrita às aberturas inspecionadas, sem alegar revisão das seções inferiores ou movimento.",
+      "Design AJ / HTML5 UP, CC BY 3.0. Princípios abstratos apenas; nenhuma extração de código, fotos ou template."
+    ]
+  },
+  "inspected": [
+    {
+      "path": "screenshots/html5up-forty/2026-11-04T05-42-53-695Z/1440-opening.png",
+      "sha256": "ed045c9b1521a602ebd83dbd74e15e4ee4773cbdde7cd91987ab757399f6cfaa",
+      "width": 1440,
+      "height": 1000,
+      "region": "opening"
+    },
+    {
+      "path": "screenshots/html5up-forty/2026-11-04T05-42-53-695Z/390-opening.png",
+      "sha256": "c5810859d7dc70ba6e79799a386e5da40b043203c53b5bf346b43e99893bd7a8",
+      "width": 390,
+      "height": 1000,
+      "region": "opening"
+    }
+  ]
+}

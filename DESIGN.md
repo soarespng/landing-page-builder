@@ -1,26 +1,19 @@
-# Contexto visual e regras de composição
+﻿# Direção visual — sites gerados
 
-Este documento registra o estado existente e os critérios do usuário. Não aprova uma nova identidade visual e não escolhe uma paleta universal para os clientes.
+## Geração visual primeiro — 04/11/2026
 
-## Implementação atual
+Novos projetos priorizam geração visual livre em React/TypeScript/CSS/SVG. JSON continua entrada factual e opção de conteúdo, sem arquivo content.json, schema de edição ou preparação para editor obrigatórios. Puck permanece arquivado. Direção antes do código; QA técnico não concede aprovação estética, profissional ou comercial. Referência escolhida: Anna escura/lavanda com escultura SVG, para calibrar ambição sem copiar composição. Comparar projetos completos em 1440/768/390; imagens licenciadas integradas e funções reais, sem quotas de efeitos. [Critérios e limites](docs/VISUAL_ACCEPTANCE.md).
 
-`src/data/visual-identities.ts` define `warm-burgundy`, `editorial-forest` e `navy-mint`. Os componentes em `src/components/library/` ainda reutilizam as famílias Erica, Jonatas e Leticia. `src/puck/config.ts` reúne 24 registros. Inspecionar implementação e renderização antes de misturá-los; nomes distintos não provam compatibilidade.
+O fluxo ativo é especializado em advocacia brasileira. A composição apresenta profissional, atuação confirmada e atendimento com informação útil. Retratos reais autorizados e imagens contextuais licenciadas são capacidades sem quota; não fabricar equipe, retrato ou sede. Contextuais recebem legenda ilustrativa. Não impor paleta jurídica, símbolos ou abstração decorativa. Áreas não são templates. Avaliações ficam privadas por padrão até revisão profissional específica. Direções e tokens de cada cliente permanecem em clients/, sem virar sistema universal da Factory.
 
-## Critérios para próximas propostas
+Cada cliente define público, narrativa e identidade; não há paleta, fonte, número de seções ou estrutura de abertura global. A raiz é uma ferramenta CLI, sem UI própria. A antiga documentação de famílias está no arquivo histórico.
 
-- Criar diferenças de estrutura de abertura, distribuição de imagem, tipografia, sequência narrativa, proporção e ritmo. Avaliar também em tons de cinza.
-- Escolher cor e produzir imagens próprias a partir do ramo, briefing e conceito visual. Fotos de Google Maps, Street View e avatares de reviews não entram nos pilotos. A qualidade dessas fotos não condiciona o design.
-- Compor imagens editoriais, detalhes, ambientes ilustrativos e grafismos de acordo com o conceito; não representar uma pessoa ou ambiente gerado como sendo o profissional ou o escritório real. Uma composição tipográfica é uma escolha visual possível, não um remendo obrigatório por falta de foto.
-- Ao produzir imagens raster, usar imagegen com composição, iluminação, paleta e enquadramento desktop/mobile definidos. Reutilizar tratamentos quando coerentes, mantendo variedade nas cenas e composições entre clientes. Formas orgânicas e assimetrias são recursos possíveis, não acabamento obrigatório.
-- Dar a cada seção função e conteúdo suficientes. Evitar páginas preenchidas por frases intercambiáveis e grades idênticas de cards.
-- Priorizar legibilidade, contato claro e leitura mobile. Movimento deve apoiar a interação e respeitar redução de movimento.
-- Registrar direção por cliente em `clients/<id>/direcao.md`, incluindo referências comentadas, composição desktop/mobile, mídia, limites e o que a diferencia dos pilotos recentes.
-- Comparar propostas antes de multiplicar variantes. Nenhuma skill dispensa conferir o resultado visual.
+Nas novas execuções, materializar a direção em ART-DIRECTION.json antes do React: tese, função do recurso visual, composição, tipografia, cores, ritmo e adaptação por tela. Concisão de conteúdo não reduz a ambição visual. Tipografia pode ser protagonista, mas organização de texto/linhas não basta como evidência de acabamento. Recursos visuais têm função; não há cota de imagens ou exigência de raster. A referência calibra ambição, sem ditar identidade.
 
-O Studio precisa de consistência operacional; os sites precisam de identidade por cliente. Não aplicar uma direção de landing page ao editor sem avaliar sua função.
+Revisar a página inteira em capturas reais e registrar correspondência entre plano e implementação. Formato de direção válido, detector limpo e QA PASS não aprovam design. Julgamento por agente registra seus limites e não substitui aprovação humana/comercial.
 
-## Ampliação implementada em 16/09/2026
+Priorizar composição deliberada, hierarquia, especificidade, ritmo e leitura mobile. Evitar repetição de grades e aparência de documento formatado. SVG, imagens e movimento são recursos opcionais; raster próprio por imagegen quando autorizado, sem representar pessoa ou instalação fictícia como real. Não usar mídia do Maps/Street View/avaliadores.
 
-O Puck inclui `creative-layouts` com três aberturas de contrato comum: editorial assimétrica, faixa panorâmica e texto com coluna lateral. Lista editorial aberta e colunas narrativas permitem ritmos de conteúdo diferentes. Esses componentes usam tokens `--mix-*`, CSS próprio e fontes locais Cormorant Garamond/Manrope. A tipografia literária ou urbana é uma decisão por piloto, não uma identidade universal.
+Preservar contatos e avaliações reais. Sem tel: no contrato atual; WhatsApp exige origem explícita, outro canal factual quando ausente. Separar conteúdo simples da composição sem criar schema universal. Respeitar foco/teclado, contraste, performance e prefers-reduced-motion.
 
-O Studio abre/importa pilotos completos, alterna projetos salvos e oferece troca reversível entre as novas aberturas. Os componentes históricos permanecem disponíveis; a compatibilidade arbitrária entre famílias não está concluída. Evidências atuais: `docs/QUATRO_ETAPAS_IMPLEMENTADAS.md`.
+Preview de prospecção: demonstração não oficial identificada, noindex e sem dados sensíveis. Inspecionar 1440/390, mídia, navegação e pintura do mapa com endereço/rotas alternativos. Guardar inicial e correção separadas. Build PASS não é aprovação estética; achados concretos bloqueiam publicação quando relevantes. Nenhum design existente é aprovado por este documento.

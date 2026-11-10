@@ -31,6 +31,7 @@ export function explicitWhatsappUrl(value: unknown): string | undefined {
   const link = classifyBusinessLink(value)
   if (link.kind !== 'whatsapp' || !link.url) return undefined
   const url = new URL(link.url)
+  if (url.username || url.password || (url.port && url.port !== '443')) return undefined
   const host = url.hostname.toLowerCase()
   if (host === 'wa.me' || host === 'www.wa.me') {
     if (/^\/\d{10,15}\/?$/.test(url.pathname) || /^\/message\/[A-Za-z0-9]+\/?$/.test(url.pathname)) return link.url
@@ -47,8 +48,15 @@ export type BusinessBriefing = {
   serviceSignals: BriefingSignal[]
   contact: NormalizedBusiness['contact']
   location: NormalizedBusiness['location']
+  hours: NormalizedBusiness['hours']
   reviews: NonNullable<NormalizedBusiness['reputation']>['reviews']
   reviewCount?: number
+  identity?: NormalizedBusiness['identity']
+  social?: NormalizedBusiness['social']
+  additionalInfo?: NormalizedBusiness['additionalInfo']
+  updates?: NormalizedBusiness['updates']
+  contactSources?: NonNullable<NormalizedBusiness['metadata']['contactSources']>
+  contextPolicy?: {availability: 'supplied-record';verification: 'unverified';publication: 'requires-confirmation';sourcePaths: Record<string,string>}
   collectedAt?: string
   pending: string[]
   mediaPolicy: 'own-assets-only'
@@ -73,10 +81,14 @@ export function buildBusinessBriefing(business: NormalizedBusiness): BusinessBri
   const original = cleanText(raw.title) || ''
   const pending = ['Confirmar os serviços efetivamente prestados; categorias e publicações são indícios.', 'Confirmar identificação profissional e dados de contato antes da publicação.']
   if (original !== business.identity.name) pending.push('Confirmar o nome de apresentação sugerido a partir do título do Maps.')
-  if (!business.contact.whatsapp) pending.push('WhatsApp não identificado em link explícito; usar outro canal disponível.')
+  if (!business.contact.whatsapp) pending.push('WhatsApp não confirmado na fonte; usar outro canal factual ou solicitar contato, sem derivar URL do telefone.')
   if (!business.location?.address) pending.push('Confirmar endereço ou abrangência do atendimento.')
   if (!serviceSignals.length) pending.push('Informar área de atuação e serviços para orientar a copy.')
+  const contactSources = business.metadata.contactSources
+  for (const field of ['whatsapp', 'email'] as const) if ((contactSources?.[field].length || 0) > 1) pending.push(`Confirmar ${field}: existem valores divergentes nas fontes; a precedência seleciona um contato, não comprova qual está vigente.`)
   return {businessId: business.id, name: {suggested: business.identity.name, original, source: 'title', needsConfirmation: original !== business.identity.name}, serviceSignals,
-    contact: business.contact, location: business.location, reviews: business.reputation?.reviews || [], reviewCount: business.reputation?.reviewsCount,
+    contact: business.contact, location: business.location, hours: business.hours, reviews: business.reputation?.reviews || [], reviewCount: business.reputation?.reviewsCount,
+    identity: business.identity, social: business.social, additionalInfo: business.additionalInfo, updates: business.updates, contactSources,
+    contextPolicy: {availability: 'supplied-record', verification: 'unverified', publication: 'requires-confirmation', sourcePaths: {identity: 'title/subTitle/description/categoryName/categories', social: 'instagrams/instagramProfiles/facebooks/facebookProfiles/linkedIns/youtubes/tiktoks/twitters/website', additionalInfo: 'additionalInfo', updates: 'ownerUpdates', location: 'address/street/neighborhood/city/state/postalCode/countryCode/locatedIn/floor/location/url', hours: 'openingHours/additionalOpeningHours', reviews: 'reviews'}},
     collectedAt: cleanText(raw.scrapedAt), pending, mediaPolicy: 'own-assets-only'}
 }

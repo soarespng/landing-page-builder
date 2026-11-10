@@ -1,0 +1,74 @@
+{
+  "id": "uswds",
+  "observation": {
+    "status": "visual",
+    "observer": "Agente /root, inspeção das imagens desktop/mobile e full disponíveis",
+    "at": "2026-11-04T05:37:13.173Z",
+    "notes": [
+      "Desktop: faixa de identidade, navegação horizontal, introdução à esquerda e montagem de interfaces à direita. Abaixo, quatro entradas compactas e galeria visual em três colunas.",
+      "Mobile: montagem vem antes do título; dois botões se empilham e entradas do corpo tornam-se linhas com ícone à esquerda. A prioridade visual muda de verdade.",
+      "Full: galeria densa contrasta com faixa de comunidade e rodapé escuro. Não copiar símbolos oficiais nem presumir que minisites mostrados possuam a mesma licença."
+    ],
+    "limitations": [
+      "Afinidade jurídica é hipótese curatorial; não significa adequação automática ao cliente. Sem análise de movimento por imagem estática. Nenhum asset ou código será reutilizado."
+    ]
+  },
+  "captures": [
+    {
+      "path": "screenshots/uswds/2026-11-04T05-35-34-292Z/1440-opening.png",
+      "sha256": "f7cf559736cfdd2953d1d08cdba002baf3f5c002e80ea8ffcb7f3690ca514058",
+      "width": 1440,
+      "height": 1000,
+      "region": "opening"
+    },
+    {
+      "path": "screenshots/uswds/2026-11-04T05-35-34-292Z/1440-full.png",
+      "sha256": "088bce9aa685293c1492906743e44d1416d59ab11547e2e74bd86710c949dc59",
+      "width": 1440,
+      "height": 2148,
+      "region": "full"
+    },
+    {
+      "path": "sections/uswds/2026-11-04T05-35-34-292Z/1440-header.png",
+      "sha256": "06a06b87ab757feacc4e12eee2036a10b0be6ec511393325902773acbf14ba72",
+      "width": 1440,
+      "height": 22.390625,
+      "region": "header"
+    },
+    {
+      "path": "sections/uswds/2026-11-04T05-35-34-292Z/1440-main-start.png",
+      "sha256": "a83ab033c70e2c3611db2e60db9233fcf327028faf9ac66a0d3c0c37d95c8f45",
+      "width": 1440,
+      "height": 1000,
+      "region": "main-start"
+    },
+    {
+      "path": "screenshots/uswds/2026-11-04T05-35-34-292Z/390-opening.png",
+      "sha256": "5bad6797478c32ba00a6e3cc157d2ee7423901908e7bc708c6b091d3d4850331",
+      "width": 390,
+      "height": 1000,
+      "region": "opening"
+    },
+    {
+      "path": "screenshots/uswds/2026-11-04T05-35-34-292Z/390-full.png",
+      "sha256": "7c5bbac24ceecb2cc07e96cce4b3d33b3ebff26da62ff0bfaba955453c2e42df",
+      "width": 390,
+      "height": 4041,
+      "region": "full"
+    },
+    {
+      "path": "sections/uswds/2026-11-04T05-35-34-292Z/390-header.png",
+      "sha256": "2371c9e28ca587a1e2d32676370ce45e2d491315115d1acb72cf3614097a6ab5",
+      "width": 390,
+      "height": 48.390625,
+      "region": "header"
+    },
+    {
+      "path": "sections/uswds/2026-11-04T05-35-34-292Z/390-main-start.png",
+      "sha256": "fff2d5565c7f16bc447eaed58535b367f80b48fba6b732671ddc043f33f26c8f",
+      "width": 390,
+      "height": 1000,
+      "region": "main-start"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "id": "govuk",
+  "observation": {
+    "status": "visual",
+    "observer": "Agente /root, inspeção das imagens desktop/mobile e full disponíveis",
+    "at": "2026-11-04T05:37:13.129Z",
+    "notes": [
+      "Desktop: navegação e busca sobre campo azul; título branco de grande peso, introdução e ação primária destacada. Cookie banner ocupa parte substancial da abertura; não foi aceito nem removido.",
+      "Página completa: notícias e grupos de links possuem hierarquia de títulos e separações amplas; footer contém identificação e informação de licença.",
+      "Mobile: uma coluna, menu compacto, busca e ação largura total; texto continua legível. Útil como princípio funcional de contato, não como referência de luxo fotográfico."
+    ],
+    "limitations": [
+      "Afinidade jurídica é hipótese curatorial; não significa adequação automática ao cliente. Sem análise de movimento por imagem estática. Nenhum asset ou código será reutilizado."
+    ]
+  },
+  "captures": [
+    {
+      "path": "screenshots/govuk/2026-11-04T05-35-21-665Z/1440-opening.png",
+      "sha256": "6d91b4d30fb6436c3bc1748027be1e9e0300909d2b0947f712db46c7f8fa3a31",
+      "width": 1440,
+      "height": 1000,
+      "region": "opening"
+    },
+    {
+      "path": "screenshots/govuk/2026-11-04T05-35-21-665Z/1440-full.png",
+      "sha256": "09194548c7c56276a64e7deef7f9c13396928be18b7c6714fc13f12f4a3bfebc",
+      "width": 1440,
+      "height": 3534,
+      "region": "full"
+    },
+    {
+      "path": "sections/govuk/2026-11-04T05-35-21-665Z/1440-header.png",
+      "sha256": "605d18efc80eba1a1a55a8d3192a346bcfdd3d13de45fd8b0858c0bf3bdf0e6a",
+      "width": 1440,
+      "height": 121,
+      "region": "header"
+    },
+    {
+      "path": "sections/govuk/2026-11-04T05-35-21-665Z/1440-main-start.png",
+      "sha256": "8ffc5fbcfe2e54a3b807fe7a2a75de18ae8dd0edb7cb623ff5cee190426b6bcf",
+      "width": 1440,
+      "height": 1000,
+      "region": "main-start"
+    },
+    {
+      "path": "screenshots/govuk/2026-11-04T05-35-21-665Z/390-opening.png",
+      "sha256": "86f1a9ad5b97ba427f69fdf5fd6a8b14487f53559a0855e9445f88f3f255ca77",
+      "width": 390,
+      "height": 1000,
+      "region": "opening"
+    },
+    {
+      "path": "screenshots/govuk/2026-11-04T05-35-21-665Z/390-full.png",
+      "sha256": "34719d3d36cc40629e394a4d2160996f7f6a24c6c26e82364d80e5207aad293f",
+      "width": 390,
+      "height": 4309,
+      "region": "full"
+    },
+    {
+      "path": "sections/govuk/2026-11-04T05-35-21-665Z/390-header.png",
+      "sha256": "1e57d8b5a816ba9e0d73528861eb645d8d0ba2b5e59cb552eb434a20dddd6ddc",
+      "width": 390,
+      "height": 197,
+      "region": "header"
+    },
+    {
+      "path": "sections/govuk/2026-11-04T05-35-21-665Z/390-main-start.png",
+      "sha256": "c9207f3cf02a18c143be7aceb79b98ca5b6527cd01f9fadf4245b7da997415f6",
+      "width": 390,
+      "height": 1000,
+      "region": "main-start"
+    }
+  ]
+}

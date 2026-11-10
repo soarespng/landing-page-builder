@@ -1,0 +1,2282 @@
+{
+  "version": 1,
+  "references": [
+    {
+      "version": 1,
+      "id": "airbnb",
+      "name": "Airbnb",
+      "url": "https://www.airbnb.com.br",
+      "categories": [
+        "requested-research"
+      ],
+      "techniques": [],
+      "areas": [
+        "all"
+      ],
+      "sections": [],
+      "availability": "unverified",
+      "rights": {
+        "status": "metadata-only",
+        "source": "https://www.airbnb.com.br/",
+        "scope": "Permissão para arquivo comercial persistente não estabelecida; somente URL e metadados, sem alegar análise visual.",
+        "checkedAt": "2026-11-04T05:34:53.224Z"
+      },
+      "captures": [],
+      "observation": {
+        "status": "pending",
+        "notes": [],
+        "limitations": [
+          "Consulta pública textual/URL não comprova características visuais. A referência não participa da recuperação visual até evidência permitida."
+        ]
+      },
+      "updatedAt": "2026-11-04T05:34:53.224Z",
+      "history": [
+        {
+          "at": "2026-11-04T05:34:57.394Z",
+          "event": "created"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "apple",
+      "name": "Apple iPhone",
+      "url": "https://www.apple.com/br/iphone",
+      "categories": [
+        "requested-research"
+      ],
+      "techniques": [],
+      "areas": [
+        "all"
+      ],
+      "sections": [],
+      "availability": "unverified",
+      "rights": {
+        "status": "metadata-only",
+        "source": "https://www.apple.com/br/iphone/",
+        "scope": "Permissão para arquivo comercial persistente não estabelecida; somente URL e metadados, sem alegar análise visual.",
+        "checkedAt": "2026-11-04T05:34:53.224Z"
+      },
+      "captures": [],
+      "observation": {
+        "status": "pending",
+        "notes": [],
+        "limitations": [
+          "Consulta pública textual/URL não comprova características visuais. A referência não participa da recuperação visual até evidência permitida."
+        ]
+      },
+      "updatedAt": "2026-11-04T05:34:53.224Z",
+      "history": [
+        {
+          "at": "2026-11-04T05:34:57.382Z",
+          "event": "created"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "astro",
+      "name": "Astro",
+      "url": "https://astro.build",
+      "categories": [
+        "open-reference"
+      ],
+      "techniques": [],
+      "areas": [
+        "all"
+      ],
+      "sections": [],
+      "availability": "unverified",
+      "rights": {
+        "status": "metadata-only",
+        "source": "https://github.com/withastro/astro.build/blob/main/LICENSE",
+        "scope": "Licença do website não confirmada no caminho consultado; não capturado.",
+        "checkedAt": "2026-11-04T05:34:53.224Z"
+      },
+      "captures": [],
+      "observation": {
+        "status": "pending",
+        "notes": [],
+        "limitations": []
+      },
+      "updatedAt": "2026-11-04T05:34:53.224Z",
+      "history": [
+        {
+          "at": "2026-11-04T05:34:57.456Z",
+          "event": "created"
+        },
+        {
+          "at": "2026-11-04T05:37:13.230Z",
+          "event": "updated"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "awwwards",
+      "name": "Awwwards",
+      "url": "https://www.awwwards.com",
+      "categories": [
+        "requested-research"
+      ],
+      "techniques": [],
+      "areas": [
+        "all"
+      ],
+      "sections": [],
+      "availability": "blocked",
+      "rights": {
+        "status": "metadata-only",
+        "source": "https://www.awwwards.com/",
+        "scope": "Permissão para arquivo comercial persistente não estabelecida; somente URL e metadados, sem alegar análise visual.",
+        "checkedAt": "2026-11-04T05:34:53.224Z"
+      },
+      "captures": [],
+      "observation": {
+        "status": "pending",
+        "notes": [],
+        "limitations": [
+          "Consulta pública textual/URL não comprova características visuais. A referência não participa da recuperação visual até evidência permitida."
+        ]
+      },
+      "updatedAt": "2026-11-04T05:34:53.224Z",
+      "history": [
+        {
+          "at": "2026-11-04T05:34:57.424Z",
+          "event": "created"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "behance",
+      "name": "Behance",
+      "url": "https://www.behance.net",
+      "categories": [
+        "requested-research"
+      ],
+      "techniques": [],
+      "areas": [
+        "all"
+      ],
+      "sections": [],
+      "availability": "blocked",
+      "rights": {
+        "status": "metadata-only",
+        "source": "https://www.behance.net/",
+        "scope": "Permissão para arquivo comercial persistente não estabelecida; somente URL e metadados, sem alegar análise visual.",
+        "checkedAt": "2026-11-04T05:34:53.224Z"
+      },
+      "captures": [],
+      "observation": {
+        "status": "pending",
+        "notes": [],
+        "limitations": [
+          "Consulta pública textual/URL não comprova características visuais. A referência não participa da recuperação visual até evidência permitida."
+        ]
+      },
+      "updatedAt": "2026-11-04T05:34:53.224Z",
+      "history": [
+        {
+          "at": "2026-11-04T05:34:57.433Z",
+          "event": "created"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "bravo",
+      "name": "Bravo Schrager",
+      "url": "https://bravoschrager.com",
+      "categories": [
+        "requested-research"
+      ],
+      "techniques": [],
+      "areas": [
+        "all"
+      ],
+      "sections": [],
+      "availability": "unverified",
+      "rights": {
+        "status": "metadata-only",
+        "source": "https://bravoschrager.com/",
+        "scope": "Permissão para arquivo comercial persistente não estabelecida; somente URL e metadados, sem alegar análise visual.",
+        "checkedAt": "2026-11-04T05:34:53.224Z"
+      },
+      "captures": [],
+      "observation": {
+        "status": "pending",
+        "notes": [],
+        "limitations": [
+          "Consulta pública textual/URL não comprova características visuais. A referência não participa da recuperação visual até evidência permitida."
+        ]
+      },
+      "updatedAt": "2026-11-04T05:34:53.224Z",
+      "history": [
+        {
+          "at": "2026-11-04T05:34:57.421Z",
+          "event": "created"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "carbon",
+      "name": "Carbon Design System",
+      "url": "https://www.carbondesignsystem.com",
+      "categories": [
+        "contemporary-corporate",
+        "expressive-typography"
+      ],
+      "techniques": [
+        "oversized-type",
+        "asymmetric-rail",
+        "geometric-linework",
+        "split-action"
+      ],
+      "areas": [
+        "empresarial",
+        "tributario"
+      ],
+      "sections": [
+        "header",
+        "hero",
+        "institutional",
+        "footer"
+      ],
+      "availability": "available",
+      "rights": {
+        "status": "permitted",
+        "source": "https://github.com/carbon-design-system/carbon-website/blob/main/LICENSE",
+        "scope": "Estudo local de composição sob licença declarada: Apache 2.0 para website; marcas não reutilizadas. Sem transportar fotografias, logotipos, código ou identidade para sites jurídicos.",
+        "checkedAt": "2026-11-04T05:34:53.224Z"
+      },
+      "captures": [
+        {
+          "path": "screenshots/carbon/2026-11-04T05-36-11-134Z/1440-opening.png",
+          "sha256": "6794162812798dc99268a45df6d5acdf19f3a733d0ab7d2e85552c1fa48c6e83",
+          "width": 1440,
+          "height": 1000,
+          "region": "opening"
+        },
+        {
+          "path": "screenshots/carbon/2026-11-04T05-36-11-134Z/1440-full.png",
+          "sha256": "c132abb0bc08bed03468c75f0e71493cce9a2e29f2057441bea7d8e2474c06d0",
+          "width": 1440,
+          "height": 4929,
+          "region": "full"
+        },
+        {
+          "path": "sections/carbon/2026-11-04T05-36-11-134Z/1440-header.png",
+          "sha256": "9656025d29706105b37a31e5cba14de7991d9c78ededf26c675b115ef5250fc7",
+          "width": 1440,
+          "height": 48,
+          "region": "header"
+        },
+        {
+          "path": "sections/carbon/2026-11-04T05-36-11-134Z/1440-main-start.png",
+          "sha256": "72154891f3cbcc2ddc5da3af86f8fad156c25eb9977e7e4595e304d94b513883",
+          "width": 1184,
+          "height": 1000,
+          "region": "main-start"
+        },
+        {
+          "path": "screenshots/carbon/2026-11-04T05-36-11-134Z/390-opening.png",
+          "sha256": "8b28af18bf2ebbb215a36bdbf0cb349f281df71131ec5f099aadb4ace2cad5b7",
+          "width": 390,
+          "height": 1000,
+          "region": "opening"
+        },
+        {
+          "path": "screenshots/carbon/2026-11-04T05-36-11-134Z/390-full.png",
+          "sha256": "7a3fd973e2b75240d5281f6b9b1472c0d0ceee17edb1dee0d3def3486ee273bf",
+          "width": 390,
+          "height": 4503,
+          "region": "full"
+        },
+        {
+          "path": "sections/carbon/2026-11-04T05-36-11-134Z/390-header.png",
+          "sha256": "e472b187fface165e276f679fc4c624013e92e65d188c33dbe394093c375d677",
+          "width": 390,
+          "height": 48,
+          "region": "header"
+        },
+        {
+          "path": "sections/carbon/2026-11-04T05-36-11-134Z/390-main-start.png",
+          "sha256": "562a13c6b2e8313256ea565630d3edc89b77dd7f0be4a5ad38454bc1cf3a4f83",
+          "width": 390,
+          "height": 1000,
+          "region": "main-start"
+        }
+      ],
+      "observation": {
+        "status": "visual",
+        "observer": "Agente /root, inspeção das imagens desktop/mobile e full disponíveis",
+        "at": "2026-11-04T05:37:13.105Z",
+        "notes": [
+          "Desktop: rail de navegação à esquerda, palco azul-claro com título serifado enorme e leve, desenho linear de componentes e coluna de duas ações verticais à direita.",
+          "Mobile: rail vira ícone de menu; título continua grande, elementos gráficos somem e duas ações passam a colunas inferiores. Não pressupor hover ou animação a partir das capturas estáticas.",
+          "Linhas finas e áreas preenchidas operam em escalas diferentes. A coluna de ações organiza a borda, sem cercar cada texto em cartão."
+        ],
+        "limitations": [
+          "Afinidade jurídica é hipótese curatorial; não significa adequação automática ao cliente. Sem análise de movimento por imagem estática. Nenhum asset ou código será reutilizado."
+        ]
+      },
+      "updatedAt": "2026-11-04T05:36:26.686Z",
+      "history": [
+        {
+          "at": "2026-11-04T05:34:57.453Z",
+          "event": "created"
+        },
+        {
+          "at": "2026-11-04T05:36:26.708Z",
+          "event": "updated"
+        },
+        {
+          "at": "2026-11-04T05:37:13.124Z",
+          "event": "updated"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "clifford",
+      "name": "Clifford Chance",
+      "url": "https://www.cliffordchance.com/home.html",
+      "categories": [
+        "requested-research"
+      ],
+      "techniques": [],
+      "areas": [
+        "all"
+      ],
+      "sections": [],
+      "availability": "unverified",
+      "rights": {
+        "status": "metadata-only",
+        "source": "https://www.cliffordchance.com/home.html",
+        "scope": "Permissão para arquivo comercial persistente não estabelecida; somente URL e metadados, sem alegar análise visual.",
+        "checkedAt": "2026-11-04T05:34:53.224Z"
+      },
+      "captures": [],
+      "observation": {
+        "status": "pending",
+        "notes": [],
+        "limitations": [
+          "Consulta pública textual/URL não comprova características visuais. A referência não participa da recuperação visual até evidência permitida."
+        ]
+      },
+      "updatedAt": "2026-11-04T05:34:53.224Z",
+      "history": [
+        {
+          "at": "2026-11-04T05:34:57.419Z",
+          "event": "created"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "farrer",
+      "name": "Farrer & Co",
+      "url": "https://www.farrer.co.uk",
+      "categories": [
+        "requested-research"
+      ],
+      "techniques": [],
+      "areas": [
+        "all"
+      ],
+      "sections": [],
+      "availability": "unverified",
+      "rights": {
+        "status": "metadata-only",
+        "source": "https://www.farrer.co.uk/legal--regulatory/website-terms--conditions/",
+        "scope": "Termos vedam banco de materiais e uso comercial; nenhum screenshot armazenado.",
+        "checkedAt": "2026-11-04T05:34:53.224Z"
+      },
+      "captures": [],
+      "observation": {
+        "status": "pending",
+        "notes": [],
+        "limitations": [
+          "Consulta pública textual/URL não comprova características visuais. A referência não participa da recuperação visual até evidência permitida."
+        ]
+      },
+      "updatedAt": "2026-11-04T05:34:53.224Z",
+      "history": [
+        {
+          "at": "2026-11-04T05:34:57.403Z",
+          "event": "created"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "figma",
+      "name": "Figma",
+      "url": "https://www.figma.com",
+      "categories": [
+        "requested-research"
+      ],
+      "techniques": [],
+      "areas": [
+        "all"
+      ],
+      "sections": [],
+      "availability": "unverified",
+      "rights": {
+        "status": "metadata-only",
+        "source": "https://www.figma.com/",
+        "scope": "Permissão para arquivo comercial persistente não estabelecida; somente URL e metadados, sem alegar análise visual.",
+        "checkedAt": "2026-11-04T05:34:53.224Z"
+      },
+      "captures": [],
+      "observation": {
+        "status": "pending",
+        "notes": [],
+        "limitations": [
+          "Consulta pública textual/URL não comprova características visuais. A referência não participa da recuperação visual até evidência permitida."
+        ]
+      },
+      "updatedAt": "2026-11-04T05:34:53.224Z",
+      "history": [
+        {
+          "at": "2026-11-04T05:34:57.290Z",
+          "event": "created"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "forbes",
+      "name": "Forbes Brasil",
+      "url": "https://forbes.com.br",
+      "categories": [
+        "requested-research"
+      ],
+      "techniques": [],
+      "areas": [
+        "all"
+      ],
+      "sections": [],
+      "availability": "unverified",
+      "rights": {
+        "status": "metadata-only",
+        "source": "https://forbes.com.br/",
+        "scope": "Permissão para arquivo comercial persistente não estabelecida; somente URL e metadados, sem alegar análise visual.",
+        "checkedAt": "2026-11-04T05:34:53.224Z"
+      },
+      "captures": [],
+      "observation": {
+        "status": "pending",
+        "notes": [],
+        "limitations": [
+          "Consulta pública textual/URL não comprova características visuais. A referência não participa da recuperação visual até evidência permitida."
+        ]
+      },
+      "updatedAt": "2026-11-04T05:34:53.224Z",
+      "history": [
+        {
+          "at": "2026-11-04T05:34:57.370Z",
+          "event": "created"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "godly",
+      "name": "Godly / recent.design",
+      "url": "https://godly.website",
+      "categories": [
+        "requested-research"
+      ],
+      "techniques": [],
+      "areas": [
+        "all"
+      ],
+      "sections": [],
+      "availability": "blocked",
+      "rights": {
+        "status": "metadata-only",
+        "source": "https://godly.website/",
+        "scope": "Permissão para arquivo comercial persistente não estabelecida; somente URL e metadados, sem alegar análise visual.",
+        "checkedAt": "2026-11-04T05:34:53.224Z"
+      },
+      "captures": [],
+      "observation": {
+        "status": "pending",
+        "notes": [],
+        "limitations": [
+          "Consulta pública textual/URL não comprova características visuais. A referência não participa da recuperação visual até evidência permitida."
+        ]
+      },
+      "updatedAt": "2026-11-04T05:34:53.224Z",
+      "history": [
+        {
+          "at": "2026-11-04T05:34:57.426Z",
+          "event": "created"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "govuk",
+      "name": "GOV.UK Design System",
+      "url": "https://design-system.service.gov.uk",
+      "categories": [
+        "modern-institutional",
+        "information-first"
+      ],
+      "techniques": [
+        "clear-action",
+        "editorial-hierarchy",
+        "readable-contact",
+        "responsive-priority"
+      ],
+      "areas": [
+        "all"
+      ],
+      "sections": [
+        "header",
+        "hero",
+        "institutional",
+        "footer"
+      ],
+      "availability": "available",
+      "rights": {
+        "status": "permitted",
+        "source": "https://github.com/alphagov/govuk-design-system/blob/main/LICENSE",
+        "scope": "Estudo local de composição sob licença declarada: OGL v3 / MIT; exceções de marcas não reutilizadas. Sem transportar fotografias, logotipos, código ou identidade para sites jurídicos.",
+        "checkedAt": "2026-11-04T05:34:53.224Z"
+      },
+      "captures": [
+        {
+          "path": "screenshots/govuk/2026-11-04T05-35-21-665Z/1440-opening.png",
+          "sha256": "6d91b4d30fb6436c3bc1748027be1e9e0300909d2b0947f712db46c7f8fa3a31",
+          "width": 1440,
+          "height": 1000,
+          "region": "opening"
+        },
+        {
+          "path": "screenshots/govuk/2026-11-04T05-35-21-665Z/1440-full.png",
+          "sha256": "09194548c7c56276a64e7deef7f9c13396928be18b7c6714fc13f12f4a3bfebc",
+          "width": 1440,
+          "height": 3534,
+          "region": "full"
+        },
+        {
+          "path": "sections/govuk/2026-11-04T05-35-21-665Z/1440-header.png",
+          "sha256": "605d18efc80eba1a1a55a8d3192a346bcfdd3d13de45fd8b0858c0bf3bdf0e6a",
+          "width": 1440,
+          "height": 121,
+          "region": "header"
+        },
+        {
+          "path": "sections/govuk/2026-11-04T05-35-21-665Z/1440-main-start.png",
+          "sha256": "8ffc5fbcfe2e54a3b807fe7a2a75de18ae8dd0edb7cb623ff5cee190426b6bcf",
+          "width": 1440,
+          "height": 1000,
+          "region": "main-start"
+        },
+        {
+          "path": "screenshots/govuk/2026-11-04T05-35-21-665Z/390-opening.png",
+          "sha256": "86f1a9ad5b97ba427f69fdf5fd6a8b14487f53559a0855e9445f88f3f255ca77",
+          "width": 390,
+          "height": 1000,
+          "region": "opening"
+        },
+        {
+          "path": "screenshots/govuk/2026-11-04T05-35-21-665Z/390-full.png",
+          "sha256": "34719d3d36cc40629e394a4d2160996f7f6a24c6c26e82364d80e5207aad293f",
+          "width": 390,
+          "height": 4309,
+          "region": "full"
+        },
+        {
+          "path": "sections/govuk/2026-11-04T05-35-21-665Z/390-header.png",
+          "sha256": "1e57d8b5a816ba9e0d73528861eb645d8d0ba2b5e59cb552eb434a20dddd6ddc",
+          "width": 390,
+          "height": 197,
+          "region": "header"
+        },
+        {
+          "path": "sections/govuk/2026-11-04T05-35-21-665Z/390-main-start.png",
+          "sha256": "c9207f3cf02a18c143be7aceb79b98ca5b6527cd01f9fadf4245b7da997415f6",
+          "width": 390,
+          "height": 1000,
+          "region": "main-start"
+        }
+      ],
+      "observation": {
+        "status": "visual",
+        "observer": "Agente /root, inspeção das imagens desktop/mobile e full disponíveis",
+        "at": "2026-11-04T05:37:13.129Z",
+        "notes": [
+          "Desktop: navegação e busca sobre campo azul; título branco de grande peso, introdução e ação primária destacada. Cookie banner ocupa parte substancial da abertura; não foi aceito nem removido.",
+          "Página completa: notícias e grupos de links possuem hierarquia de títulos e separações amplas; footer contém identificação e informação de licença.",
+          "Mobile: uma coluna, menu compacto, busca e ação largura total; texto continua legível. Útil como princípio funcional de contato, não como referência de luxo fotográfico."
+        ],
+        "limitations": [
+          "Afinidade jurídica é hipótese curatorial; não significa adequação automática ao cliente. Sem análise de movimento por imagem estática. Nenhum asset ou código será reutilizado."
+        ]
+      },
+      "updatedAt": "2026-11-04T05:35:28.555Z",
+      "history": [
+        {
+          "at": "2026-11-04T05:34:57.441Z",
+          "event": "created"
+        },
+        {
+          "at": "2026-11-04T05:35:28.581Z",
+          "event": "updated"
+        },
+        {
+          "at": "2026-11-04T05:37:13.161Z",
+          "event": "updated"
+        },
+        {
+          "at": "2026-11-04T06:11:26.048Z",
+          "event": "updated"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "html5up-dimension",
+      "name": "dimension — HTML5 UP / AJ",
+      "url": "https://html5up.net/uploads/demos/dimension",
+      "categories": [
+        "premium-minimalism",
+        "geometric-identity"
+      ],
+      "techniques": [
+        "centered-stage",
+        "grouped-navigation",
+        "cinematic-field"
+      ],
+      "areas": [
+        "all"
+      ],
+      "sections": [
+        "header",
+        "hero"
+      ],
+      "availability": "available",
+      "rights": {
+        "status": "permitted",
+        "source": "https://html5up.net/license",
+        "scope": "Design por AJ / HTML5 UP sob CC BY 3.0. Capturas para estudo com autoria preservada. Imagens das demos permanecem de seus autores; não extrair/reutilizar nem copiar template completo. Origem e licença acompanham acervo.",
+        "checkedAt": "2026-11-04T05:43:27.933Z"
+      },
+      "captures": [
+        {
+          "path": "screenshots/html5up-dimension/2026-11-04T05-43-29-099Z/1440-opening.png",
+          "sha256": "71e169c8377380a16f574107ca53b62f063784daf567fade31b9e5293f5449b8",
+          "width": 1440,
+          "height": 1000,
+          "region": "opening"
+        },
+        {
+          "path": "screenshots/html5up-dimension/2026-11-04T05-43-29-099Z/1440-full.png",
+          "sha256": "34dc5045061db176420d2bd30eb35aeec4870eb46e0ee146fc67fd2a58188520",
+          "width": 1440,
+          "height": 1000,
+          "region": "full"
+        },
+        {
+          "path": "sections/html5up-dimension/2026-11-04T05-43-29-099Z/1440-header.png",
+          "sha256": "87466432f062298a59b2ec040dca30b7ff12459779d0fcd0b3e6271e6d11981a",
+          "width": 678,
+          "height": 457.984375,
+          "region": "header"
+        },
+        {
+          "path": "sections/html5up-dimension/2026-11-04T05-43-29-099Z/1440-footer.png",
+          "sha256": "026a90a898b03465ecf34d50f2c83de8ec299fabc2df71d061631798e9efd633",
+          "width": 1376,
+          "height": 15.828125,
+          "region": "footer"
+        },
+        {
+          "path": "screenshots/html5up-dimension/2026-11-04T05-43-29-099Z/390-opening.png",
+          "sha256": "c693cc603eab2579c9631f3fab889de9f2f9acad750ed8bd08e97408c956b802",
+          "width": 390,
+          "height": 1000,
+          "region": "opening"
+        },
+        {
+          "path": "screenshots/html5up-dimension/2026-11-04T05-43-29-099Z/390-full.png",
+          "sha256": "61082b0229f1158e471ef17247f935f4a782396e2b34b3e76cad998c2e9686c8",
+          "width": 390,
+          "height": 1000,
+          "region": "full"
+        },
+        {
+          "path": "sections/html5up-dimension/2026-11-04T05-43-29-099Z/390-header.png",
+          "sha256": "e4c0436486626c68fcfeafcdc248cf6f47eff3199dd2b64c419de09fd8203302",
+          "width": 361,
+          "height": 545.21875,
+          "region": "header"
+        },
+        {
+          "path": "sections/html5up-dimension/2026-11-04T05-43-29-099Z/390-footer.png",
+          "sha256": "ead87234b0ab332188c2684be0a7faaea62afd7e33f6d9e61092d3df25cf0070",
+          "width": 361,
+          "height": 14.5,
+          "region": "footer"
+        }
+      ],
+      "observation": {
+        "status": "visual",
+        "observer": "Agente /root, inspeção real das aberturas 1440 e 390",
+        "at": "2026-11-04T05:45:52.978Z",
+        "notes": [
+          "Palco escuro central, símbolo contornado conectado ao título por linha vertical, filetes horizontais e navegação segmentada sob o texto.",
+          "Mobile: navegação passa a coluna, fundo permanece; conteúdo interno não foi aberto e não foi analisado. Nunca usar o diamante nem ocultar informações jurídicas essenciais em modais."
+        ],
+        "limitations": [
+          "Análise restrita às aberturas inspecionadas, sem alegar revisão das seções inferiores ou movimento.",
+          "Design AJ / HTML5 UP, CC BY 3.0. Princípios abstratos apenas; nenhuma extração de código, fotos ou template."
+        ]
+      },
+      "updatedAt": "2026-11-04T05:43:36.430Z",
+      "history": [
+        {
+          "at": "2026-11-04T05:43:27.935Z",
+          "event": "created"
+        },
+        {
+          "at": "2026-11-04T05:43:36.448Z",
+          "event": "updated"
+        },
+        {
+          "at": "2026-11-04T05:45:53.002Z",
+          "event": "updated"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "html5up-editorial",
+      "name": "editorial — HTML5 UP / AJ",
+      "url": "https://html5up.net/uploads/demos/editorial",
+      "categories": [
+        "modern-classic",
+        "editorial-grid"
+      ],
+      "techniques": [
+        "navigation-rail",
+        "serif-hierarchy",
+        "responsive-reorder"
+      ],
+      "areas": [
+        "imobiliario",
+        "tributario"
+      ],
+      "sections": [
+        "header",
+        "hero"
+      ],
+      "availability": "available",
+      "rights": {
+        "status": "permitted",
+        "source": "https://html5up.net/license",
+        "scope": "Design por AJ / HTML5 UP sob CC BY 3.0. Capturas para estudo com autoria preservada. Imagens das demos permanecem de seus autores; não extrair/reutilizar nem copiar template completo. Origem e licença acompanham acervo.",
+        "checkedAt": "2026-11-04T05:43:05.742Z"
+      },
+      "captures": [
+        {
+          "path": "screenshots/html5up-editorial/2026-11-04T05-43-06-810Z/1440-opening.png",
+          "sha256": "78f177cbbb8ec18f7e686617d122c161fcdbcd26e6989901f100f5dfdad83d6f",
+          "width": 1440,
+          "height": 1000,
+          "region": "opening"
+        },
+        {
+          "path": "screenshots/html5up-editorial/2026-11-04T05-43-06-810Z/1440-full.png",
+          "sha256": "4f42b8e6ad3d9b85b2411779499af3de4bd4c5b7e2d2ad2ea45bc6468ad3c127",
+          "width": 1440,
+          "height": 3182,
+          "region": "full"
+        },
+        {
+          "path": "sections/html5up-editorial/2026-11-04T05-43-06-810Z/1440-header.png",
+          "sha256": "7b51600b8c06659be174fdb8db23322f32b01c29af2cb0d191269213275a2737",
+          "width": 977,
+          "height": 123.21875,
+          "region": "header"
+        },
+        {
+          "path": "screenshots/html5up-editorial/2026-11-04T05-43-06-810Z/390-opening.png",
+          "sha256": "2c5d3e24273a4f83cc56eb6f8ba2e1119d315396e5c84722336a2d9d58668f6e",
+          "width": 390,
+          "height": 1000,
+          "region": "opening"
+        },
+        {
+          "path": "screenshots/html5up-editorial/2026-11-04T05-43-06-810Z/390-full.png",
+          "sha256": "79ac10856823bbfe02d037929f90cb388d6dafe7fb43a897c8d5c0bcea73e99f",
+          "width": 390,
+          "height": 5200,
+          "region": "full"
+        },
+        {
+          "path": "sections/html5up-editorial/2026-11-04T05-43-06-810Z/390-header.png",
+          "sha256": "98c605e8a2b0644cd7cb5a7a806c92be6fa18cf4e72f891dfc88ed2eb8fa3e2d",
+          "width": 337,
+          "height": 132.484375,
+          "region": "header"
+        }
+      ],
+      "observation": {
+        "status": "visual",
+        "observer": "Agente /root, inspeção real das aberturas 1440 e 390",
+        "at": "2026-11-04T05:45:52.916Z",
+        "notes": [
+          "Rail esquerdo largo, filete de identidade e cabeçalho serifado; foto retangular ocupa a metade direita e o corpo começa em grade de dois grupos.",
+          "Mobile: rail recolhido, foto passa acima do título, filete se mantém. A organização de dois blocos lado a lado é comum e não constitui diversidade suficiente sozinha."
+        ],
+        "limitations": [
+          "Análise restrita às aberturas inspecionadas, sem alegar revisão das seções inferiores ou movimento.",
+          "Design AJ / HTML5 UP, CC BY 3.0. Princípios abstratos apenas; nenhuma extração de código, fotos ou template."
+        ]
+      },
+      "updatedAt": "2026-11-04T05:43:13.779Z",
+      "history": [
+        {
+          "at": "2026-11-04T05:43:05.743Z",
+          "event": "created"
+        },
+        {
+          "at": "2026-11-04T05:43:13.802Z",
+          "event": "updated"
+        },
+        {
+          "at": "2026-11-04T05:45:52.930Z",
+          "event": "updated"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "html5up-ethereal",
+      "name": "ethereal — HTML5 UP / AJ",
+      "url": "https://html5up.net/uploads/demos/ethereal",
+      "categories": [
+        "experimental-restrained",
+        "layered-editorial"
+      ],
+      "techniques": [
+        "horizontal-sequence",
+        "image-text-panel",
+        "gradient-surface"
+      ],
+      "areas": [
+        "all"
+      ],
+      "sections": [
+        "header",
+        "hero"
+      ],
+      "availability": "available",
+      "rights": {
+        "status": "permitted",
+        "source": "https://html5up.net/license",
+        "scope": "Design por AJ / HTML5 UP sob CC BY 3.0. Capturas para estudo com autoria preservada. Imagens das demos permanecem de seus autores; não extrair/reutilizar nem copiar template completo. Origem e licença acompanham acervo.",
+        "checkedAt": "2026-11-04T05:43:15.776Z"
+      },
+      "captures": [
+        {
+          "path": "screenshots/html5up-ethereal/2026-11-04T05-43-16-767Z/1440-opening.png",
+          "sha256": "a2f9788c61f1a5c7a4ab54921908f8bba05430582fa98345dca3f61b8c3e5bc1",
+          "width": 1440,
+          "height": 1000,
+          "region": "opening"
+        },
+        {
+          "path": "screenshots/html5up-ethereal/2026-11-04T05-43-16-767Z/1440-full.png",
+          "sha256": "9912896f17acd92442ad8f9503d6df11eb8ca04ebe79ec7e76d42a6d8f5a892b",
+          "width": 1440,
+          "height": 1000,
+          "region": "full"
+        },
+        {
+          "path": "screenshots/html5up-ethereal/2026-11-04T05-43-16-767Z/390-opening.png",
+          "sha256": "6f41b15615205e13474d93925ca8d13786bcbb3731b20a67f19019696c98bd0e",
+          "width": 390,
+          "height": 1000,
+          "region": "opening"
+        },
+        {
+          "path": "screenshots/html5up-ethereal/2026-11-04T05-43-16-767Z/390-full.png",
+          "sha256": "9d68f66c9333a2e605c1bb5ebd092487630c6495ab08555039912981602e227c",
+          "width": 390,
+          "height": 10209,
+          "region": "full"
+        }
+      ],
+      "observation": {
+        "status": "visual",
+        "observer": "Agente /root, inspeção real das aberturas 1440 e 390",
+        "at": "2026-11-04T05:45:52.934Z",
+        "notes": [
+          "Desktop: faixa horizontal deslocada do fundo, fotografia vertical estreita, painel de texto em gradiente e outra cena parcialmente visível à direita.",
+          "Mobile: a faixa vira narrativa vertical com foto, painel, foto. Só o estado estático foi visto; não afirmar comportamento do scroll. Não copiar retratos, gradiente distintivo ou sombra da faixa."
+        ],
+        "limitations": [
+          "Análise restrita às aberturas inspecionadas, sem alegar revisão das seções inferiores ou movimento.",
+          "Design AJ / HTML5 UP, CC BY 3.0. Princípios abstratos apenas; nenhuma extração de código, fotos ou template."
+        ]
+      },
+      "updatedAt": "2026-11-04T05:43:26.807Z",
+      "history": [
+        {
+          "at": "2026-11-04T05:43:15.777Z",
+          "event": "created"
+        },
+        {
+          "at": "2026-11-04T05:43:26.834Z",
+          "event": "updated"
+        },
+        {
+          "at": "2026-11-04T05:45:52.970Z",
+          "event": "updated"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "html5up-forty",
+      "name": "forty — HTML5 UP / AJ",
+      "url": "https://html5up.net/uploads/demos/forty",
+      "categories": [
+        "cinematic-photography",
+        "contemporary-corporate"
+      ],
+      "techniques": [
+        "cinematic-field",
+        "unequal-image-grid"
+      ],
+      "areas": [
+        "empresarial"
+      ],
+      "sections": [
+        "header",
+        "hero"
+      ],
+      "availability": "available",
+      "rights": {
+        "status": "permitted",
+        "source": "https://html5up.net/license",
+        "scope": "Design por AJ / HTML5 UP sob CC BY 3.0. Capturas para estudo com autoria preservada. Imagens das demos permanecem de seus autores; não extrair/reutilizar nem copiar template completo. Origem e licença acompanham acervo.",
+        "checkedAt": "2026-11-04T05:42:52.526Z"
+      },
+      "captures": [
+        {
+          "path": "screenshots/html5up-forty/2026-11-04T05-42-53-695Z/1440-opening.png",
+          "sha256": "ed045c9b1521a602ebd83dbd74e15e4ee4773cbdde7cd91987ab757399f6cfaa",
+          "width": 1440,
+          "height": 1000,
+          "region": "opening"
+        },
+        {
+          "path": "screenshots/html5up-forty/2026-11-04T05-42-53-695Z/1440-full.png",
+          "sha256": "2550d868daeebdb2f7caedd881db3b648ee3a0ee5576cce5449cf8963a091b9a",
+          "width": 1440,
+          "height": 3368,
+          "region": "full"
+        },
+        {
+          "path": "sections/html5up-forty/2026-11-04T05-42-53-695Z/1440-header.png",
+          "sha256": "5583fe295ef5f453874005e7335d1c2bb08ea4bcd5e20cdf3d8028b1dc386262",
+          "width": 1440,
+          "height": 60.65625,
+          "region": "header"
+        },
+        {
+          "path": "screenshots/html5up-forty/2026-11-04T05-42-53-695Z/390-opening.png",
+          "sha256": "c5810859d7dc70ba6e79799a386e5da40b043203c53b5bf346b43e99893bd7a8",
+          "width": 390,
+          "height": 1000,
+          "region": "opening"
+        },
+        {
+          "path": "screenshots/html5up-forty/2026-11-04T05-42-53-695Z/390-full.png",
+          "sha256": "ebae6f1333b8eb698c859c94321d0aee0036d43351c473eb516e11e935354795",
+          "width": 390,
+          "height": 4215,
+          "region": "full"
+        },
+        {
+          "path": "sections/html5up-forty/2026-11-04T05-42-53-695Z/390-header.png",
+          "sha256": "6eb9f20912cff931cc66235af5e837f2224154524fcd864432c754d9037ba001",
+          "width": 390,
+          "height": 44,
+          "region": "header"
+        }
+      ],
+      "observation": {
+        "status": "visual",
+        "observer": "Agente /root, inspeção real das aberturas 1440 e 390",
+        "at": "2026-11-04T05:45:52.895Z",
+        "notes": [
+          "Campo fotográfico escuro sustenta título à esquerda, linha horizontal e CTA ao lado da descrição; primeira dupla inferior já alterna larguras.",
+          "Mobile: texto e ação empilham, campo inicial fica menor e fotos inferiores tornam-se faixas verticais. Tints fortes e tracking da demo não serão imitados."
+        ],
+        "limitations": [
+          "Análise restrita às aberturas inspecionadas, sem alegar revisão das seções inferiores ou movimento.",
+          "Design AJ / HTML5 UP, CC BY 3.0. Princípios abstratos apenas; nenhuma extração de código, fotos ou template."
+        ]
+      },
+      "updatedAt": "2026-11-04T05:43:01.553Z",
+      "history": [
+        {
+          "at": "2026-11-04T05:42:52.527Z",
+          "event": "created"
+        },
+        {
+          "at": "2026-11-04T05:43:01.582Z",
+          "event": "updated"
+        },
+        {
+          "at": "2026-11-04T05:45:52.913Z",
+          "event": "updated"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "html5up-landed",
+      "name": "landed — HTML5 UP / AJ",
+      "url": "https://html5up.net/uploads/demos/landed",
+      "categories": [
+        "cinematic-photography",
+        "premium-minimalism"
+      ],
+      "techniques": [
+        "cinematic-field",
+        "inset-media",
+        "responsive-stack"
+      ],
+      "areas": [
+        "empresarial"
+      ],
+      "sections": [
+        "header",
+        "hero"
+      ],
+      "availability": "available",
+      "rights": {
+        "status": "permitted",
+        "source": "https://html5up.net/license",
+        "scope": "Design por AJ / HTML5 UP sob CC BY 3.0. Capturas para estudo com autoria preservada. Imagens das demos permanecem de seus autores; não extrair/reutilizar nem copiar template completo. Origem e licença acompanham acervo.",
+        "checkedAt": "2026-11-04T05:44:16.618Z"
+      },
+      "captures": [
+        {
+          "path": "screenshots/html5up-landed/2026-11-04T05-44-17-800Z/1440-opening.png",
+          "sha256": "ff16996f440e0c8983b1269b8afb881ac7018893b950a4fa0c726de821f3082f",
+          "width": 1440,
+          "height": 1000,
+          "region": "opening"
+        },
+        {
+          "path": "screenshots/html5up-landed/2026-11-04T05-44-17-800Z/1440-full.png",
+          "sha256": "fbcc95c62483697d573213fc7c6f53a46062bc2de9bd1d54ccc3e22bd9667da6",
+          "width": 1440,
+          "height": 5819,
+          "region": "full"
+        },
+        {
+          "path": "sections/html5up-landed/2026-11-04T05-44-17-800Z/1440-header.png",
+          "sha256": "edf84e3127b639692f5b4ab10d00d454bf0a641f0379b2cea86373d980627ff4",
+          "width": 1440,
+          "height": 60.65625,
+          "region": "header"
+        },
+        {
+          "path": "screenshots/html5up-landed/2026-11-04T05-44-17-800Z/390-opening.png",
+          "sha256": "6e6c9c3246a7f0869f2c14c6f9aed5913022252237819ab003239b345d13d5b7",
+          "width": 390,
+          "height": 1000,
+          "region": "opening"
+        },
+        {
+          "path": "screenshots/html5up-landed/2026-11-04T05-44-17-800Z/390-full.png",
+          "sha256": "856fd209577dabedb469481b0ee8cfeb37b50fc240e264d5c97f6539a7ad25d6",
+          "width": 390,
+          "height": 5962,
+          "region": "full"
+        }
+      ],
+      "observation": {
+        "status": "visual",
+        "observer": "Agente /root, inspeção real das aberturas 1440 e 390",
+        "at": "2026-11-04T05:45:53.194Z",
+        "notes": [
+          "Fundo arquitetônico escuro, chamada central com mídia circular à direita e navegação discreta no topo.",
+          "Mobile: círculo passa abaixo do texto e menu reduzido se mantém no alto. A composição é contida, mas não prova qualidade comercial ou adequação jurídica."
+        ],
+        "limitations": [
+          "Análise restrita às aberturas inspecionadas, sem alegar revisão das seções inferiores ou movimento.",
+          "Design AJ / HTML5 UP, CC BY 3.0. Princípios abstratos apenas; nenhuma extração de código, fotos ou template."
+        ]
+      },
+      "updatedAt": "2026-11-04T05:44:26.130Z",
+      "history": [
+        {
+          "at": "2026-11-04T05:44:16.620Z",
+          "event": "created"
+        },
+        {
+          "at": "2026-11-04T05:44:26.158Z",
+          "event": "updated"
+        },
+        {
+          "at": "2026-11-04T05:45:53.239Z",
+          "event": "updated"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "html5up-massively",
+      "name": "massively — HTML5 UP / AJ",
+      "url": "https://html5up.net/uploads/demos/massively",
+      "categories": [
+        "editorial-photography",
+        "expressive-typography"
+      ],
+      "techniques": [
+        "immersive-opening",
+        "type-photo-contrast",
+        "responsive-density"
+      ],
+      "areas": [
+        "all"
+      ],
+      "sections": [
+        "header",
+        "hero"
+      ],
+      "availability": "available",
+      "rights": {
+        "status": "permitted",
+        "source": "https://html5up.net/license",
+        "scope": "Design por AJ / HTML5 UP sob CC BY 3.0. Capturas para estudo com autoria preservada. Imagens das demos permanecem de seus autores; não extrair/reutilizar nem copiar template completo. Origem e licença acompanham acervo.",
+        "checkedAt": "2026-11-04T05:43:38.839Z"
+      },
+      "captures": [
+        {
+          "path": "screenshots/html5up-massively/2026-11-04T05-43-39-960Z/1440-opening.png",
+          "sha256": "973393d65a0fa9d01dd6cb2e6e4083377a542fef275a8c7b01ce5a81067d82cd",
+          "width": 1440,
+          "height": 1000,
+          "region": "opening"
+        },
+        {
+          "path": "screenshots/html5up-massively/2026-11-04T05-43-39-960Z/1440-full.png",
+          "sha256": "f1b0a6f02b3281f49944410f13ba387daf41d33064e63ff82d657b9198afcb37",
+          "width": 1440,
+          "height": 5600,
+          "region": "full"
+        },
+        {
+          "path": "sections/html5up-massively/2026-11-04T05-43-39-960Z/1440-header.png",
+          "sha256": "09fbea48dc0fb1e09507bf96f2fbb0c79c82d9d4aa4dbf708fee01f2e9aa57b2",
+          "width": 1440,
+          "height": 320,
+          "region": "header"
+        },
+        {
+          "path": "screenshots/html5up-massively/2026-11-04T05-43-39-960Z/390-opening.png",
+          "sha256": "ccb11e8b95e68da2592c619d7591c1bda8697805c0992dd8c232f69eef7cd441",
+          "width": 390,
+          "height": 1000,
+          "region": "opening"
+        },
+        {
+          "path": "screenshots/html5up-massively/2026-11-04T05-43-39-960Z/390-full.png",
+          "sha256": "828b058d7e4df6ce271efccd809491b6461f361f061824a2890fc2f8957315c9",
+          "width": 390,
+          "height": 6596,
+          "region": "full"
+        },
+        {
+          "path": "sections/html5up-massively/2026-11-04T05-43-39-960Z/390-header.png",
+          "sha256": "b46a3b765bb948589eb984237342c9ed3678b32122d3e54562a9dba5b1211928",
+          "width": 390,
+          "height": 205.328125,
+          "region": "header"
+        }
+      ],
+      "observation": {
+        "status": "visual",
+        "observer": "Agente /root, inspeção real das aberturas 1440 e 390",
+        "at": "2026-11-04T05:45:53.012Z",
+        "notes": [
+          "Título branco pesado central sobre foto vertical escurecida; introdução serifada e seta circular levam a uma faixa editorial clara já visível abaixo.",
+          "Mobile: abertura se comprime, menu assume o topo e primeiro artigo claro aparece no viewport. Sem reutilizar pessoa/foto ou prometer resultados."
+        ],
+        "limitations": [
+          "Análise restrita às aberturas inspecionadas, sem alegar revisão das seções inferiores ou movimento.",
+          "Design AJ / HTML5 UP, CC BY 3.0. Princípios abstratos apenas; nenhuma extração de código, fotos ou template."
+        ]
+      },
+      "updatedAt": "2026-11-04T05:43:49.082Z",
+      "history": [
+        {
+          "at": "2026-11-04T05:43:38.840Z",
+          "event": "created"
+        },
+        {
+          "at": "2026-11-04T05:43:49.130Z",
+          "event": "updated"
+        },
+        {
+          "at": "2026-11-04T05:45:53.039Z",
+          "event": "updated"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "html5up-photon",
+      "name": "photon — HTML5 UP / AJ",
+      "url": "https://html5up.net/uploads/demos/photon",
+      "categories": [
+        "geometric-identity",
+        "modern-institutional"
+      ],
+      "techniques": [
+        "color-field",
+        "density-transition",
+        "responsive-reorder"
+      ],
+      "areas": [
+        "all"
+      ],
+      "sections": [
+        "header",
+        "hero"
+      ],
+      "availability": "available",
+      "rights": {
+        "status": "permitted",
+        "source": "https://html5up.net/license",
+        "scope": "Design por AJ / HTML5 UP sob CC BY 3.0. Capturas para estudo com autoria preservada. Imagens das demos permanecem de seus autores; não extrair/reutilizar nem copiar template completo. Origem e licença acompanham acervo.",
+        "checkedAt": "2026-11-04T05:43:49.920Z"
+      },
+      "captures": [
+        {
+          "path": "screenshots/html5up-photon/2026-11-04T05-43-51-006Z/1440-opening.png",
+          "sha256": "2fc052b77266d1e8f5f1ed184b24adfcc71aa9d5c07aabdecfabd487a56bde12",
+          "width": 1440,
+          "height": 1000,
+          "region": "opening"
+        },
+        {
+          "path": "screenshots/html5up-photon/2026-11-04T05-43-51-006Z/1440-full.png",
+          "sha256": "3941c1e7102bdac0d6e21937132fef156e60c3c109a2ba1f5c9f6ec87b8e262e",
+          "width": 1440,
+          "height": 3792,
+          "region": "full"
+        },
+        {
+          "path": "sections/html5up-photon/2026-11-04T05-43-51-006Z/1440-header.png",
+          "sha256": "064dc8cb25de47554ffd084a11d3b65123b61de2055f4321f9d767d6247a06dc",
+          "width": 532,
+          "height": 139.609375,
+          "region": "header"
+        },
+        {
+          "path": "screenshots/html5up-photon/2026-11-04T05-43-51-006Z/390-opening.png",
+          "sha256": "00c9f26304e5b5506b296ca0a11692f015c8f1d258adcfbbd8a2fa5f3319ccac",
+          "width": 390,
+          "height": 1000,
+          "region": "opening"
+        },
+        {
+          "path": "screenshots/html5up-photon/2026-11-04T05-43-51-006Z/390-full.png",
+          "sha256": "ae7026c0e733f0d0bd78a5ba3c4662f39528e9acd953a5a6423bf5012cd9c5f5",
+          "width": 390,
+          "height": 4293,
+          "region": "full"
+        },
+        {
+          "path": "sections/html5up-photon/2026-11-04T05-43-51-006Z/390-header.png",
+          "sha256": "7a1870921cb219c22f565cbc87020a5f0fea807e1599ec9aa54a5e94b2924f16",
+          "width": 342,
+          "height": 97.21875,
+          "region": "header"
+        }
+      ],
+      "observation": {
+        "status": "visual",
+        "observer": "Agente /root, inspeção real das aberturas 1440 e 390",
+        "at": "2026-11-04T05:45:53.046Z",
+        "notes": [
+          "Grande campo azul-verde e título leve central; transição reta para área clara onde texto e foto dividem espaço.",
+          "Mobile: símbolo e título central persistem e foto do corpo passa acima da explicação. O contraste fraco da demo não deve ser herdado."
+        ],
+        "limitations": [
+          "Análise restrita às aberturas inspecionadas, sem alegar revisão das seções inferiores ou movimento.",
+          "Design AJ / HTML5 UP, CC BY 3.0. Princípios abstratos apenas; nenhuma extração de código, fotos ou template."
+        ]
+      },
+      "updatedAt": "2026-11-04T05:43:58.241Z",
+      "history": [
+        {
+          "at": "2026-11-04T05:43:49.922Z",
+          "event": "created"
+        },
+        {
+          "at": "2026-11-04T05:43:58.257Z",
+          "event": "updated"
+        },
+        {
+          "at": "2026-11-04T05:45:53.082Z",
+          "event": "updated"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "html5up-solid-state",
+      "name": "solid-state — HTML5 UP / AJ",
+      "url": "https://html5up.net/uploads/demos/solid-state",
+      "categories": [
+        "contemporary-corporate",
+        "cinematic-photography"
+      ],
+      "techniques": [
+        "diagonal-transition",
+        "circular-context",
+        "responsive-reorder"
+      ],
+      "areas": [
+        "empresarial"
+      ],
+      "sections": [
+        "header",
+        "hero"
+      ],
+      "availability": "available",
+      "rights": {
+        "status": "permitted",
+        "source": "https://html5up.net/license",
+        "scope": "Design por AJ / HTML5 UP sob CC BY 3.0. Capturas para estudo com autoria preservada. Imagens das demos permanecem de seus autores; não extrair/reutilizar nem copiar template completo. Origem e licença acompanham acervo.",
+        "checkedAt": "2026-11-04T05:43:58.747Z"
+      },
+      "captures": [
+        {
+          "path": "screenshots/html5up-solid-state/2026-11-04T05-44-00-016Z/1440-opening.png",
+          "sha256": "b379e21dbfcb8e69d84689478a79415b2c9e451e54359a37fb78fffc4b5e3a59",
+          "width": 1440,
+          "height": 1000,
+          "region": "opening"
+        },
+        {
+          "path": "screenshots/html5up-solid-state/2026-11-04T05-44-00-016Z/1440-full.png",
+          "sha256": "88285ba995867be412a2f68ab56f6fb6a262682d867a555fb169ff8f5fa6923e",
+          "width": 1440,
+          "height": 4625,
+          "region": "full"
+        },
+        {
+          "path": "sections/html5up-solid-state/2026-11-04T05-44-00-016Z/1440-header.png",
+          "sha256": "8144a77b5cb1291e4af6d2ca82330d2f3934bfddf3ade8d7884a78d62a3d4b12",
+          "width": 1440,
+          "height": 60.65625,
+          "region": "header"
+        },
+        {
+          "path": "screenshots/html5up-solid-state/2026-11-04T05-44-00-016Z/390-opening.png",
+          "sha256": "6c3a8c8b04652c4c83db39a2cd3c2fa6a59118dfae30d10655c02915e48acf9e",
+          "width": 390,
+          "height": 1000,
+          "region": "opening"
+        },
+        {
+          "path": "screenshots/html5up-solid-state/2026-11-04T05-44-00-016Z/390-full.png",
+          "sha256": "01dcea0c415d7b88705eb8c02007c3aa16494b69d6a4e3adb0414001d68e0f42",
+          "width": 390,
+          "height": 5728,
+          "region": "full"
+        },
+        {
+          "path": "sections/html5up-solid-state/2026-11-04T05-44-00-016Z/390-header.png",
+          "sha256": "1be5f4d985a2c1a5d9dcd52e8ab2da0bf23d562045723e8ee0bf4edf5b869d69",
+          "width": 390,
+          "height": 44,
+          "region": "header"
+        }
+      ],
+      "observation": {
+        "status": "visual",
+        "observer": "Agente /root, inspeção real das aberturas 1440 e 390",
+        "at": "2026-11-04T05:45:53.090Z",
+        "notes": [
+          "Paisagem escurecida na abertura; fronteira diagonal introduz outro azul com texto à esquerda e imagem circular à direita.",
+          "Mobile: imagem circular aparece antes do título do corpo e a diagonal permanece. O diamante é apenas distintivo da fonte, sem aplicação no cliente."
+        ],
+        "limitations": [
+          "Análise restrita às aberturas inspecionadas, sem alegar revisão das seções inferiores ou movimento.",
+          "Design AJ / HTML5 UP, CC BY 3.0. Princípios abstratos apenas; nenhuma extração de código, fotos ou template."
+        ]
+      },
+      "updatedAt": "2026-11-04T05:44:07.528Z",
+      "history": [
+        {
+          "at": "2026-11-04T05:43:58.749Z",
+          "event": "created"
+        },
+        {
+          "at": "2026-11-04T05:44:07.567Z",
+          "event": "updated"
+        },
+        {
+          "at": "2026-11-04T05:45:53.139Z",
+          "event": "updated"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "html5up-story",
+      "name": "story — HTML5 UP / AJ",
+      "url": "https://html5up.net/uploads/demos/story",
+      "categories": [
+        "editorial-photography"
+      ],
+      "techniques": [
+        "photographic-counterpoint",
+        "responsive-reorder"
+      ],
+      "areas": [
+        "familia",
+        "sucessorio"
+      ],
+      "sections": [
+        "header",
+        "hero"
+      ],
+      "availability": "available",
+      "rights": {
+        "status": "permitted",
+        "source": "https://html5up.net/license",
+        "scope": "Design por AJ / HTML5 UP sob CC BY 3.0. Capturas para estudo com autoria preservada. Imagens das demos permanecem de seus autores; não extrair/reutilizar nem copiar template completo. Origem e licença acompanham acervo.",
+        "checkedAt": "2026-11-04T05:42:37.286Z"
+      },
+      "captures": [
+        {
+          "path": "screenshots/html5up-story/2026-11-04T05-44-48-311Z/1440-opening.png",
+          "sha256": "e5ae3c52271b4e9fcc370c9ac1f5de0f2e79081eb68f6b1c26f9107d3c14fc52",
+          "width": 1440,
+          "height": 1000,
+          "region": "opening"
+        },
+        {
+          "path": "screenshots/html5up-story/2026-11-04T05-44-48-311Z/390-opening.png",
+          "sha256": "ce40a6f8bd13173f32347ac10bc286bc42db429cf429e823a88e7352564448c1",
+          "width": 390,
+          "height": 1000,
+          "region": "opening"
+        }
+      ],
+      "observation": {
+        "status": "visual",
+        "observer": "Agente /root, inspeção real das aberturas 1440 e 390",
+        "at": "2026-11-04T05:45:52.793Z",
+        "notes": [
+          "Desktop: texto fino e fotografia dividem a tela em metades de mesma altura; foto toca a borda e texto possui margem própria.",
+          "Mobile: fotografia vem antes do título e o texto centraliza. A primeira captura desktop estava em transição de opacidade; foi preservada e substituída por captura estável. Full indisponível por altura acima do limite de 25 mil pixels."
+        ],
+        "limitations": [
+          "Análise restrita às aberturas inspecionadas, sem alegar revisão das seções inferiores ou movimento.",
+          "Design AJ / HTML5 UP, CC BY 3.0. Princípios abstratos apenas; nenhuma extração de código, fotos ou template."
+        ]
+      },
+      "updatedAt": "2026-11-04T05:44:59.924Z",
+      "history": [
+        {
+          "at": "2026-11-04T05:42:37.295Z",
+          "event": "created"
+        },
+        {
+          "at": "2026-11-04T05:42:51.860Z",
+          "event": "updated"
+        },
+        {
+          "at": "2026-11-04T05:44:59.936Z",
+          "event": "updated"
+        },
+        {
+          "at": "2026-11-04T05:45:52.839Z",
+          "event": "updated"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "html5up-strata",
+      "name": "strata — HTML5 UP / AJ",
+      "url": "https://html5up.net/uploads/demos/strata",
+      "categories": [
+        "boutique-professional",
+        "editorial-grid"
+      ],
+      "techniques": [
+        "portrait-rail",
+        "asymmetric-rail",
+        "responsive-stack"
+      ],
+      "areas": [
+        "imobiliario"
+      ],
+      "sections": [
+        "header",
+        "hero"
+      ],
+      "availability": "available",
+      "rights": {
+        "status": "permitted",
+        "source": "https://html5up.net/license",
+        "scope": "Design por AJ / HTML5 UP sob CC BY 3.0. Capturas para estudo com autoria preservada. Imagens das demos permanecem de seus autores; não extrair/reutilizar nem copiar template completo. Origem e licença acompanham acervo.",
+        "checkedAt": "2026-11-04T05:44:07.933Z"
+      },
+      "captures": [
+        {
+          "path": "screenshots/html5up-strata/2026-11-04T05-44-09-010Z/1440-opening.png",
+          "sha256": "9f8ea0b90790c9619458a2584caebe1d3b7bd6eaf9c8b469bdf24ebf922cf9ba",
+          "width": 1440,
+          "height": 1000,
+          "region": "opening"
+        },
+        {
+          "path": "screenshots/html5up-strata/2026-11-04T05-44-09-010Z/1440-full.png",
+          "sha256": "4da37ada0f781f4efa12063a89f27aad8eb67f6af9080488c4dc78f1ba050629",
+          "width": 1440,
+          "height": 2284,
+          "region": "full"
+        },
+        {
+          "path": "sections/html5up-strata/2026-11-04T05-44-09-010Z/1440-header.png",
+          "sha256": "c84692022a74991d213e4f97f5b6905cc5f5f2657b61386e645e4d017fc028f2",
+          "width": 504,
+          "height": 1000,
+          "region": "header"
+        },
+        {
+          "path": "sections/html5up-strata/2026-11-04T05-44-09-010Z/1440-footer.png",
+          "sha256": "65bb9e33f0f5b149cd3405f8331b6d97330c360e2f1f023f226f34e058363062",
+          "width": 376,
+          "height": 87.796875,
+          "region": "footer"
+        },
+        {
+          "path": "screenshots/html5up-strata/2026-11-04T05-44-09-010Z/390-opening.png",
+          "sha256": "5c23b04757df200aeed57dfda2222c52254e9b724a5b8e8ac7fac8aad0197cc6",
+          "width": 390,
+          "height": 1000,
+          "region": "opening"
+        },
+        {
+          "path": "screenshots/html5up-strata/2026-11-04T05-44-09-010Z/390-full.png",
+          "sha256": "650240bca6a86427cc03e29fe1f872dba39ac4df900074693566d989d81a5ea4",
+          "width": 390,
+          "height": 3937,
+          "region": "full"
+        },
+        {
+          "path": "sections/html5up-strata/2026-11-04T05-44-09-010Z/390-header.png",
+          "sha256": "7d4fe516f956e8394a4a2aafd8cd4241a5155f853538625e436dd9a8d523c307",
+          "width": 390,
+          "height": 381.390625,
+          "region": "header"
+        }
+      ],
+      "observation": {
+        "status": "visual",
+        "observer": "Agente /root, inspeção real das aberturas 1440 e 390",
+        "at": "2026-11-04T05:45:53.145Z",
+        "notes": [
+          "Grande faixa visual vertical à esquerda com identificação e rodapé; a área direita alterna apresentação ampla e início de grade fotográfica.",
+          "Mobile: faixa vira cabeçalho visual, seguido de texto de apresentação e lista. O retrato é da demo e não será copiado nem usado como advogado. Posição fixa não pode ser comprovada por screenshot."
+        ],
+        "limitations": [
+          "Análise restrita às aberturas inspecionadas, sem alegar revisão das seções inferiores ou movimento.",
+          "Design AJ / HTML5 UP, CC BY 3.0. Princípios abstratos apenas; nenhuma extração de código, fotos ou template."
+        ]
+      },
+      "updatedAt": "2026-11-04T05:44:15.973Z",
+      "history": [
+        {
+          "at": "2026-11-04T05:44:07.934Z",
+          "event": "created"
+        },
+        {
+          "at": "2026-11-04T05:44:16.005Z",
+          "event": "updated"
+        },
+        {
+          "at": "2026-11-04T05:45:53.186Z",
+          "event": "updated"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "lawyerist",
+      "name": "Lawyerist",
+      "url": "https://lawyerist.com",
+      "categories": [
+        "requested-research"
+      ],
+      "techniques": [],
+      "areas": [
+        "all"
+      ],
+      "sections": [],
+      "availability": "blocked",
+      "rights": {
+        "status": "metadata-only",
+        "source": "https://lawyerist.com/",
+        "scope": "Permissão para arquivo comercial persistente não estabelecida; somente URL e metadados, sem alegar análise visual.",
+        "checkedAt": "2026-11-04T05:34:53.224Z"
+      },
+      "captures": [],
+      "observation": {
+        "status": "pending",
+        "notes": [],
+        "limitations": [
+          "Consulta pública textual/URL não comprova características visuais. A referência não participa da recuperação visual até evidência permitida."
+        ]
+      },
+      "updatedAt": "2026-11-04T05:34:53.224Z",
+      "history": [
+        {
+          "at": "2026-11-04T05:34:57.437Z",
+          "event": "created"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "nytimes",
+      "name": "The New York Times",
+      "url": "https://www.nytimes.com",
+      "categories": [
+        "requested-research"
+      ],
+      "techniques": [],
+      "areas": [
+        "all"
+      ],
+      "sections": [],
+      "availability": "blocked",
+      "rights": {
+        "status": "metadata-only",
+        "source": "https://www.nytimes.com/",
+        "scope": "Permissão para arquivo comercial persistente não estabelecida; somente URL e metadados, sem alegar análise visual.",
+        "checkedAt": "2026-11-04T05:34:53.224Z"
+      },
+      "captures": [],
+      "observation": {
+        "status": "pending",
+        "notes": [],
+        "limitations": [
+          "Consulta pública textual/URL não comprova características visuais. A referência não participa da recuperação visual até evidência permitida."
+        ]
+      },
+      "updatedAt": "2026-11-04T05:34:53.224Z",
+      "history": [
+        {
+          "at": "2026-11-04T05:34:57.363Z",
+          "event": "created"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "porsche",
+      "name": "Porsche",
+      "url": "https://www.porsche.com/brazil/pt",
+      "categories": [
+        "requested-research"
+      ],
+      "techniques": [],
+      "areas": [
+        "all"
+      ],
+      "sections": [],
+      "availability": "unverified",
+      "rights": {
+        "status": "metadata-only",
+        "source": "https://www.porsche.com/brazil/pt/",
+        "scope": "Permissão para arquivo comercial persistente não estabelecida; somente URL e metadados, sem alegar análise visual.",
+        "checkedAt": "2026-11-04T05:34:53.224Z"
+      },
+      "captures": [],
+      "observation": {
+        "status": "pending",
+        "notes": [],
+        "limitations": [
+          "Consulta pública textual/URL não comprova características visuais. A referência não participa da recuperação visual até evidência permitida."
+        ]
+      },
+      "updatedAt": "2026-11-04T05:34:53.224Z",
+      "history": [
+        {
+          "at": "2026-11-04T05:34:57.374Z",
+          "event": "created"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "prada",
+      "name": "Prada",
+      "url": "https://www.prada.com/br/pt.html",
+      "categories": [
+        "requested-research"
+      ],
+      "techniques": [],
+      "areas": [
+        "all"
+      ],
+      "sections": [],
+      "availability": "unverified",
+      "rights": {
+        "status": "metadata-only",
+        "source": "https://www.prada.com/br/pt.html",
+        "scope": "Permissão para arquivo comercial persistente não estabelecida; somente URL e metadados, sem alegar análise visual.",
+        "checkedAt": "2026-11-04T05:34:53.224Z"
+      },
+      "captures": [],
+      "observation": {
+        "status": "pending",
+        "notes": [],
+        "limitations": [
+          "Consulta pública textual/URL não comprova características visuais. A referência não participa da recuperação visual até evidência permitida."
+        ]
+      },
+      "updatedAt": "2026-11-04T05:34:53.224Z",
+      "history": [
+        {
+          "at": "2026-11-04T05:34:57.366Z",
+          "event": "created"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "primer",
+      "name": "Primer",
+      "url": "https://primer.style",
+      "categories": [
+        "geometric-identity",
+        "modular-editorial"
+      ],
+      "techniques": [
+        "variable-scale-grid",
+        "visual-text-counterpoint",
+        "integrated-geometry",
+        "responsive-stack"
+      ],
+      "areas": [
+        "imobiliario",
+        "familia"
+      ],
+      "sections": [
+        "header",
+        "hero",
+        "institutional",
+        "footer"
+      ],
+      "availability": "available",
+      "rights": {
+        "status": "permitted",
+        "source": "https://github.com/primer/primer.style/blob/main/LICENSE",
+        "scope": "Estudo local de composição sob licença declarada: MIT para website; marcas e ilustrações não reutilizadas. Sem transportar fotografias, logotipos, código ou identidade para sites jurídicos.",
+        "checkedAt": "2026-11-04T05:34:53.224Z"
+      },
+      "captures": [
+        {
+          "path": "screenshots/primer/2026-11-04T05-35-54-664Z/1440-opening.png",
+          "sha256": "35df798a81632fc91ff0647df03951d3f762d0ae76a288d33b30d6d5823c401a",
+          "width": 1440,
+          "height": 1000,
+          "region": "opening"
+        },
+        {
+          "path": "screenshots/primer/2026-11-04T05-35-54-664Z/1440-full.png",
+          "sha256": "b8ae5f307c0803674693032de5af655423174a0a8f659a07cbe857802deb0502",
+          "width": 1440,
+          "height": 2367,
+          "region": "full"
+        },
+        {
+          "path": "sections/primer/2026-11-04T05-35-54-664Z/1440-header.png",
+          "sha256": "8dab4dd267ee196d62886e5eeb47ce52bb91042745b16734d35d89d73fc01a53",
+          "width": 1440,
+          "height": 65,
+          "region": "header"
+        },
+        {
+          "path": "sections/primer/2026-11-04T05-35-54-664Z/1440-main-start.png",
+          "sha256": "626a38dfdf12cfef8a7a9a6d136363a55ea4b542d5ade02de9702ef160a2a4b5",
+          "width": 1440,
+          "height": 1000,
+          "region": "main-start"
+        },
+        {
+          "path": "screenshots/primer/2026-11-04T05-35-54-664Z/390-opening.png",
+          "sha256": "63aa4f5afe358299c92554049f2305f0d539f2b65b3ed556183aa542d0426e04",
+          "width": 390,
+          "height": 1000,
+          "region": "opening"
+        },
+        {
+          "path": "screenshots/primer/2026-11-04T05-35-54-664Z/390-full.png",
+          "sha256": "2de374526267d76a9c8d84d9d7bea6025b4fb6a90c0b9b5e85747ebe6345bce1",
+          "width": 390,
+          "height": 3606,
+          "region": "full"
+        },
+        {
+          "path": "sections/primer/2026-11-04T05-35-54-664Z/390-header.png",
+          "sha256": "8578d1424a40397ee9fc64ee5dbedf22e7526af648c08ca57cc4aca0603b6383",
+          "width": 390,
+          "height": 65,
+          "region": "header"
+        },
+        {
+          "path": "sections/primer/2026-11-04T05-35-54-664Z/390-main-start.png",
+          "sha256": "20f42ec0d22ceb879a70925c132a73d753556e5cb96390ed4d53032194ecd710",
+          "width": 390,
+          "height": 1000,
+          "region": "main-start"
+        }
+      ],
+      "observation": {
+        "status": "visual",
+        "observer": "Agente /root, inspeção das imagens desktop/mobile e full disponíveis",
+        "at": "2026-11-04T05:37:13.073Z",
+        "notes": [
+          "Abertura: marca e título central pequenos em relação aos dois grandes painéis brancos com títulos deslocados, gráficos e imagens de produto recortados nas bordas.",
+          "A página completa muda de dupla alta para faixa larga e depois trio compacto, produzindo contraste de densidade em vez de repetir cards iguais.",
+          "Mobile: painéis se empilham; cada título e ação vêm antes do campo visual. Os elementos 3D e mascotes pertencem à marca GitHub e não serão copiados."
+        ],
+        "limitations": [
+          "Afinidade jurídica é hipótese curatorial; não significa adequação automática ao cliente. Sem análise de movimento por imagem estática. Nenhum asset ou código será reutilizado."
+        ]
+      },
+      "updatedAt": "2026-11-04T05:36:08.049Z",
+      "history": [
+        {
+          "at": "2026-11-04T05:34:57.451Z",
+          "event": "created"
+        },
+        {
+          "at": "2026-11-04T05:36:08.069Z",
+          "event": "updated"
+        },
+        {
+          "at": "2026-11-04T05:37:13.100Z",
+          "event": "updated"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "quastels",
+      "name": "Quastels",
+      "url": "https://www.quastels.com",
+      "categories": [
+        "requested-research"
+      ],
+      "techniques": [],
+      "areas": [
+        "all"
+      ],
+      "sections": [],
+      "availability": "unverified",
+      "rights": {
+        "status": "metadata-only",
+        "source": "https://www.quastels.com/",
+        "scope": "Permissão para arquivo comercial persistente não estabelecida; somente URL e metadados, sem alegar análise visual.",
+        "checkedAt": "2026-11-04T05:34:53.224Z"
+      },
+      "captures": [],
+      "observation": {
+        "status": "pending",
+        "notes": [],
+        "limitations": [
+          "Consulta pública textual/URL não comprova características visuais. A referência não participa da recuperação visual até evidência permitida."
+        ]
+      },
+      "updatedAt": "2026-11-04T05:34:53.224Z",
+      "history": [
+        {
+          "at": "2026-11-04T05:34:57.415Z",
+          "event": "created"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "quintoandar",
+      "name": "QuintoAndar",
+      "url": "https://www.quintoandar.com.br",
+      "categories": [
+        "requested-research"
+      ],
+      "techniques": [],
+      "areas": [
+        "all"
+      ],
+      "sections": [],
+      "availability": "unverified",
+      "rights": {
+        "status": "metadata-only",
+        "source": "https://www.quintoandar.com.br/",
+        "scope": "Permissão para arquivo comercial persistente não estabelecida; somente URL e metadados, sem alegar análise visual.",
+        "checkedAt": "2026-11-04T05:34:53.224Z"
+      },
+      "captures": [],
+      "observation": {
+        "status": "pending",
+        "notes": [],
+        "limitations": [
+          "Consulta pública textual/URL não comprova características visuais. A referência não participa da recuperação visual até evidência permitida."
+        ]
+      },
+      "updatedAt": "2026-11-04T05:34:53.224Z",
+      "history": [
+        {
+          "at": "2026-11-04T05:34:57.398Z",
+          "event": "created"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "radix",
+      "name": "Radix UI",
+      "url": "https://www.radix-ui.com",
+      "categories": [
+        "expressive-typography",
+        "layered-editorial"
+      ],
+      "techniques": [
+        "serif-hierarchy",
+        "curved-surface",
+        "layered-composition",
+        "responsive-priority"
+      ],
+      "areas": [
+        "familia",
+        "sucessorio"
+      ],
+      "sections": [
+        "header",
+        "hero",
+        "institutional",
+        "footer"
+      ],
+      "availability": "available",
+      "rights": {
+        "status": "permitted",
+        "source": "https://github.com/radix-ui/website/blob/main/LICENSE",
+        "scope": "Estudo local de composição sob licença declarada: MIT para website; marcas apenas identificam origem. Sem transportar fotografias, logotipos, código ou identidade para sites jurídicos.",
+        "checkedAt": "2026-11-04T05:34:53.224Z"
+      },
+      "captures": [
+        {
+          "path": "screenshots/radix/2026-11-04T05-35-00-189Z/1440-opening.png",
+          "sha256": "a57f6e372cba33e0756bfe1832344d39647f753c0bb2ac5272e123cd8101714d",
+          "width": 1440,
+          "height": 1000,
+          "region": "opening"
+        },
+        {
+          "path": "screenshots/radix/2026-11-04T05-35-00-189Z/1440-full.png",
+          "sha256": "a57f6e372cba33e0756bfe1832344d39647f753c0bb2ac5272e123cd8101714d",
+          "width": 1440,
+          "height": 1000,
+          "region": "full"
+        },
+        {
+          "path": "screenshots/radix/2026-11-04T05-35-00-189Z/390-opening.png",
+          "sha256": "41d2e5a12c5692759c42866833f040d71334f3ef890a04e1ab0fd401658c51f5",
+          "width": 390,
+          "height": 1000,
+          "region": "opening"
+        },
+        {
+          "path": "screenshots/radix/2026-11-04T05-35-00-189Z/390-full.png",
+          "sha256": "fe545860321246b0292097d54a15634b305fdec4c7b591e98dd8e063274cafcb",
+          "width": 390,
+          "height": 1787,
+          "region": "full"
+        }
+      ],
+      "observation": {
+        "status": "visual",
+        "observer": "Agente /root, inspeção das imagens desktop/mobile e full disponíveis",
+        "at": "2026-11-04T05:37:12.928Z",
+        "notes": [
+          "Desktop: título serifado de duas linhas à esquerda, corpo serifado menor e campo de componentes mais denso à direita; grandes curvas de cor atravessam o fundo sem virar cards de conteúdo.",
+          "Mobile: título e explicação precedem o código e dois CTAs largos empilhados; amostras só começam no fim do viewport. Há corte horizontal no código observado; não reproduzir esse defeito.",
+          "As duas colunas de demos são mais densas que a introdução. A captura full de 1000px não revela outra sequência inferior; não inferir storytelling ou animação."
+        ],
+        "limitations": [
+          "Afinidade jurídica é hipótese curatorial; não significa adequação automática ao cliente. Sem análise de movimento por imagem estática. Nenhum asset ou código será reutilizado."
+        ]
+      },
+      "updatedAt": "2026-11-04T05:35:09.864Z",
+      "history": [
+        {
+          "at": "2026-11-04T05:34:57.448Z",
+          "event": "created"
+        },
+        {
+          "at": "2026-11-04T05:35:09.875Z",
+          "event": "updated"
+        },
+        {
+          "at": "2026-11-04T05:37:13.017Z",
+          "event": "updated"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "siteinspire",
+      "name": "SiteInspire",
+      "url": "https://www.siteinspire.com",
+      "categories": [
+        "requested-research"
+      ],
+      "techniques": [],
+      "areas": [
+        "all"
+      ],
+      "sections": [],
+      "availability": "unverified",
+      "rights": {
+        "status": "metadata-only",
+        "source": "https://www.siteinspire.com/",
+        "scope": "Permissão para arquivo comercial persistente não estabelecida; somente URL e metadados, sem alegar análise visual.",
+        "checkedAt": "2026-11-04T05:34:53.224Z"
+      },
+      "captures": [],
+      "observation": {
+        "status": "pending",
+        "notes": [],
+        "limitations": [
+          "Consulta pública textual/URL não comprova características visuais. A referência não participa da recuperação visual até evidência permitida."
+        ]
+      },
+      "updatedAt": "2026-11-04T05:34:53.224Z",
+      "history": [
+        {
+          "at": "2026-11-04T05:34:57.428Z",
+          "event": "created"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "uswds",
+      "name": "US Web Design System",
+      "url": "https://designsystem.digital.gov",
+      "categories": [
+        "modern-institutional",
+        "geometric-identity"
+      ],
+      "techniques": [
+        "responsive-reorder",
+        "informational-grid",
+        "clear-action",
+        "rhythm-density"
+      ],
+      "areas": [
+        "empresarial",
+        "imobiliario"
+      ],
+      "sections": [
+        "header",
+        "hero",
+        "institutional",
+        "footer"
+      ],
+      "availability": "available",
+      "rights": {
+        "status": "permitted",
+        "source": "https://github.com/uswds/uswds-site/blob/main/LICENSE.md",
+        "scope": "Estudo local de composição sob licença declarada: CC0 para documentação/código, salvo exceções identificadas. Sem transportar fotografias, logotipos, código ou identidade para sites jurídicos.",
+        "checkedAt": "2026-11-04T05:34:53.224Z"
+      },
+      "captures": [
+        {
+          "path": "screenshots/uswds/2026-11-04T05-35-34-292Z/1440-opening.png",
+          "sha256": "f7cf559736cfdd2953d1d08cdba002baf3f5c002e80ea8ffcb7f3690ca514058",
+          "width": 1440,
+          "height": 1000,
+          "region": "opening"
+        },
+        {
+          "path": "screenshots/uswds/2026-11-04T05-35-34-292Z/1440-full.png",
+          "sha256": "088bce9aa685293c1492906743e44d1416d59ab11547e2e74bd86710c949dc59",
+          "width": 1440,
+          "height": 2148,
+          "region": "full"
+        },
+        {
+          "path": "sections/uswds/2026-11-04T05-35-34-292Z/1440-header.png",
+          "sha256": "06a06b87ab757feacc4e12eee2036a10b0be6ec511393325902773acbf14ba72",
+          "width": 1440,
+          "height": 22.390625,
+          "region": "header"
+        },
+        {
+          "path": "sections/uswds/2026-11-04T05-35-34-292Z/1440-main-start.png",
+          "sha256": "a83ab033c70e2c3611db2e60db9233fcf327028faf9ac66a0d3c0c37d95c8f45",
+          "width": 1440,
+          "height": 1000,
+          "region": "main-start"
+        },
+        {
+          "path": "screenshots/uswds/2026-11-04T05-35-34-292Z/390-opening.png",
+          "sha256": "5bad6797478c32ba00a6e3cc157d2ee7423901908e7bc708c6b091d3d4850331",
+          "width": 390,
+          "height": 1000,
+          "region": "opening"
+        },
+        {
+          "path": "screenshots/uswds/2026-11-04T05-35-34-292Z/390-full.png",
+          "sha256": "7c5bbac24ceecb2cc07e96cce4b3d33b3ebff26da62ff0bfaba955453c2e42df",
+          "width": 390,
+          "height": 4041,
+          "region": "full"
+        },
+        {
+          "path": "sections/uswds/2026-11-04T05-35-34-292Z/390-header.png",
+          "sha256": "2371c9e28ca587a1e2d32676370ce45e2d491315115d1acb72cf3614097a6ab5",
+          "width": 390,
+          "height": 48.390625,
+          "region": "header"
+        },
+        {
+          "path": "sections/uswds/2026-11-04T05-35-34-292Z/390-main-start.png",
+          "sha256": "fff2d5565c7f16bc447eaed58535b367f80b48fba6b732671ddc043f33f26c8f",
+          "width": 390,
+          "height": 1000,
+          "region": "main-start"
+        }
+      ],
+      "observation": {
+        "status": "visual",
+        "observer": "Agente /root, inspeção das imagens desktop/mobile e full disponíveis",
+        "at": "2026-11-04T05:37:13.173Z",
+        "notes": [
+          "Desktop: faixa de identidade, navegação horizontal, introdução à esquerda e montagem de interfaces à direita. Abaixo, quatro entradas compactas e galeria visual em três colunas.",
+          "Mobile: montagem vem antes do título; dois botões se empilham e entradas do corpo tornam-se linhas com ícone à esquerda. A prioridade visual muda de verdade.",
+          "Full: galeria densa contrasta com faixa de comunidade e rodapé escuro. Não copiar símbolos oficiais nem presumir que minisites mostrados possuam a mesma licença."
+        ],
+        "limitations": [
+          "Afinidade jurídica é hipótese curatorial; não significa adequação automática ao cliente. Sem análise de movimento por imagem estática. Nenhum asset ou código será reutilizado."
+        ]
+      },
+      "updatedAt": "2026-11-04T05:35:50.244Z",
+      "history": [
+        {
+          "at": "2026-11-04T05:34:57.445Z",
+          "event": "created"
+        },
+        {
+          "at": "2026-11-04T05:35:50.263Z",
+          "event": "updated"
+        },
+        {
+          "at": "2026-11-04T05:37:13.217Z",
+          "event": "updated"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "visa",
+      "name": "Visa",
+      "url": "https://www.visa.com.br",
+      "categories": [
+        "requested-research"
+      ],
+      "techniques": [],
+      "areas": [
+        "all"
+      ],
+      "sections": [],
+      "availability": "unverified",
+      "rights": {
+        "status": "metadata-only",
+        "source": "https://www.visa.com.br/",
+        "scope": "Permissão para arquivo comercial persistente não estabelecida; somente URL e metadados, sem alegar análise visual.",
+        "checkedAt": "2026-11-04T05:34:53.224Z"
+      },
+      "captures": [],
+      "observation": {
+        "status": "pending",
+        "notes": [],
+        "limitations": [
+          "Consulta pública textual/URL não comprova características visuais. A referência não participa da recuperação visual até evidência permitida."
+        ]
+      },
+      "updatedAt": "2026-11-04T05:34:53.224Z",
+      "history": [
+        {
+          "at": "2026-11-04T05:34:57.306Z",
+          "event": "created"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "ylaw",
+      "name": "YLaw",
+      "url": "https://www.ylaw.ca",
+      "categories": [
+        "requested-research"
+      ],
+      "techniques": [],
+      "areas": [
+        "all"
+      ],
+      "sections": [],
+      "availability": "unverified",
+      "rights": {
+        "status": "metadata-only",
+        "source": "https://www.ylaw.ca/",
+        "scope": "Permissão para arquivo comercial persistente não estabelecida; somente URL e metadados, sem alegar análise visual.",
+        "checkedAt": "2026-11-04T05:34:53.224Z"
+      },
+      "captures": [],
+      "observation": {
+        "status": "pending",
+        "notes": [],
+        "limitations": [
+          "Consulta pública textual/URL não comprova características visuais. A referência não participa da recuperação visual até evidência permitida."
+        ]
+      },
+      "updatedAt": "2026-11-04T05:34:53.224Z",
+      "history": [
+        {
+          "at": "2026-11-04T05:34:57.408Z",
+          "event": "created"
+        }
+      ]
+    }
+  ]
+}

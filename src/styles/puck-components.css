@@ -1,0 +1,50 @@
+.puck-page-content { font-family: var(--mix-font-body, Manrope, sans-serif); }
+.puck-section-flow { display: flex; flex-wrap: wrap; align-items: stretch; width: 100%; }
+.puck-section-flow > * { min-width: 0; width: 100%; }
+.puck-section-flow > .puck-section-cell { flex: 0 0 var(--section-span, 100%); width: var(--section-span, 100%); min-width: 0; box-sizing: border-box; container-type: inline-size; }
+.puck-section-cell { overflow-wrap: anywhere; }
+.mixed-approved .puck-library-section { min-height: 0; overflow: visible; }
+.mixed-approved .puck-structured .los-r1-faq summary > span { display: block; }
+.mixed-approved .puck-structured .los-r1-faq summary { grid-template-columns: 2rem minmax(0, 1fr) auto; }
+.flex-section { background: var(--mix-bg); color: var(--mix-text); padding: var(--section-padding) 24px; font-family: var(--mix-font-body, Manrope, sans-serif); }
+.flex-section[data-surface=soft] { background: var(--mix-soft); }
+.flex-section[data-surface=primary] { background: var(--mix-primary); color: var(--mix-bg); --flex-button-bg: var(--mix-bg); --flex-button-text: var(--mix-primary); }
+.flex-section-content { display: grid; grid-template-columns: repeat(var(--section-columns), minmax(0, 1fr)); align-items: var(--section-align); gap: var(--section-gap); width: 100%; max-width: var(--section-width); margin-inline: auto; }
+.flex-group-content { display: flex; flex-direction: column; }
+.flex-section-content > *, .flex-group-content > * { min-width: 0; }
+.flex-element { min-width: 0; max-width: 100%; margin-top: 0; overflow-wrap: anywhere; }
+.flex-heading { font-family: var(--mix-font-display, Georgia, serif); font-size: var(--element-size); line-height: 1.08; font-weight: 500; letter-spacing: -.025em; text-wrap: balance; }
+.flex-text { font-family: var(--mix-font-body, Manrope, sans-serif); font-size: var(--element-size); line-height: 1.7; white-space: pre-wrap; }
+.flex-image img { display: block; width: 100%; height: var(--image-height); }
+.flex-image figcaption { margin-top: 12px; font-size: 13px; line-height: 1.5; }
+.flex-image-placeholder { min-height: 160px; display: grid; place-items: center; border: 1px dashed currentColor; padding: 24px; font-size: 14px; }
+.flex-button { display: inline-flex; justify-content: center; align-items: center; min-height: 44px; padding: 14px 24px; background: var(--flex-button-bg, var(--mix-primary)); color: var(--flex-button-text, var(--mix-bg)); border: 1px solid var(--flex-button-bg, var(--mix-primary)); border-radius: var(--mix-radius, 4px); font: 600 var(--element-size)/1.4 var(--mix-font-body, Manrope, sans-serif); text-decoration: none; }
+.flex-button[data-appearance=outline] { background: transparent; color: inherit; border-color: currentColor; }
+.flex-button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.flex-button[aria-disabled=true] { opacity: .65; cursor: default; }
+.flex-button:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+.puck-section-adjust { width: 100%; }
+.puck-section-adjust[data-heading=true] :is(h1,h2) { font-size: var(--section-heading-size) !important; }
+.puck-section-adjust[data-align=left] :is(h1,h2,h3,p) { text-align: left; }
+.puck-section-adjust[data-align=center] :is(h1,h2,h3,p) { text-align: center; margin-inline: auto; }
+.puck-section-adjust[data-align=right] :is(h1,h2,h3,p) { text-align: right; margin-inline-start: auto; }
+/* The structured library keeps its styling when inserted into any identity. */
+.mixed-approved .puck-structured {
+  --r1-navy: var(--mix-primary); --r1-navy-deep: color-mix(in srgb, var(--mix-primary) 88%, black);
+  --r1-mint: var(--mix-soft); --r1-mint-strong: var(--mix-soft); --r1-paper: var(--mix-bg);
+  --r1-coral: var(--mix-secondary); --r1-ink: var(--mix-text);
+  --r1-muted: color-mix(in srgb, var(--mix-text) 78%, var(--mix-bg));
+  --r1-line: color-mix(in srgb, var(--mix-text) 22%, var(--mix-bg));
+}
+@media (max-width: 700px) {
+  .puck-section-flow > .puck-section-cell { flex-basis: 100%; width: 100%; }
+  .puck-section-adjust[data-heading=true] :is(h1,h2) { font-size: min(var(--section-heading-size), 42px) !important; }
+  .flex-section { padding: min(var(--section-padding), 48px) 20px; }
+  .flex-section-content { grid-template-columns: 1fr; }
+  .flex-element { width: 100% !important; }
+  .flex-heading { font-size: min(var(--element-size), 42px); }
+  .flex-image img { height: min(var(--image-height), 420px); }
+}
+@container (max-width: 600px) {
+  .flex-section-content { grid-template-columns: 1fr; }
+}

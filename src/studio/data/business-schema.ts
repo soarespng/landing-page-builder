@@ -22,11 +22,12 @@ export type ReputationTag={label:string;count:number}
 export type NormalizedOwnerUpdate={text?:string;buttonText?:string;buttonUrl?:string;date?:string;imageUrl?:string}
 export type AdditionalInfoGroup={label:string;items:Array<{label:string;value:boolean|string|number}>}
 export type SupportedPracticeArea={label:string;source:'category'|'primary-category'|'user'|'supported-signal';confidence:number}
+export type BusinessLinkKind='website'|'social'|'whatsapp'|'aggregator'|'missing'|'invalid'
 
 export interface NormalizedBusiness{
  id:string;raw:RawBusiness
  identity:{name:string;subtitle?:string;description?:string;primaryCategory?:string;categories:string[]}
- contact:{phoneDisplay?:string;phoneDigits?:string;whatsapp?:string;email?:string;website?:string;bookingUrl?:string}
+ contact:{phoneDisplay?:string;phoneDigits?:string;whatsapp?:string;email?:string;website?:string;bookingUrl?:string;websiteKind?:BusinessLinkKind;sourceWebsiteUrl?:string}
  location?:{address?:string;street?:string;neighborhood?:string;city?:string;state?:string;postalCode?:string;countryCode?:string;lat?:number;lng?:number;mapsUrl?:string}
  reputation?:{rating?:number;reviewsCount?:number;distribution?:Record<1|2|3|4|5,number>;reviews:NormalizedReview[];tags:ReputationTag[]}
  media:{primaryImage?:string;images:string[];ownerUpdateImages:string[];reviewerImages:string[]}

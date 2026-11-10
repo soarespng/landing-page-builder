@@ -1,4 +1,5 @@
 import type { LegalLead, OpeningHour, SourcedValue } from '../types/project'
+import { normalizeBusiness } from '../studio/data/normalize-business.ts'
 
 type UnknownRecord = Record<string, unknown>
 export type ImportResult = { leads: LegalLead[]; ignored: number; errors: string[] }
@@ -33,8 +34,9 @@ function normalizeAreas(record: UnknownRecord) {
 }
 
 export function normalizeLegalLead(record: UnknownRecord, index = 0): LegalLead {
-  const name = text(record.title)
-  const location = asRecord(record.location)
+  const business = normalizeBusiness(record)
+  const name = business.identity.name
+  const location = business.location
   const rating = number(record.totalScore)
   const reviewsCount = number(record.reviewsCount)
   const permanentlyClosed = record.permanentlyClosed === true
@@ -51,15 +53,15 @@ export function normalizeLegalLead(record: UnknownRecord, index = 0): LegalLead 
     name: sourced(name || 'Nome não informado', !name),
     category: sourced(text(record.categoryName), !text(record.categoryName)),
     apparentAreas: sourced(normalizeAreas(record), normalizeAreas(record).length === 0),
-    phone: sourced(text(record.phone) || text(record.phoneUnformatted), !text(record.phone) && !text(record.phoneUnformatted)),
-    website: sourced(text(record.website), !text(record.website)),
+    phone: sourced(business.contact.phoneDisplay || '', !business.contact.phoneDisplay),
+    website: sourced(business.contact.website || '', !business.contact.website),
     address: sourced(text(record.address), !text(record.address)),
     neighborhood: sourced(text(record.neighborhood), !text(record.neighborhood)),
     city: sourced(text(record.city), !text(record.city)),
     coordinates: location && number(location.lat) !== undefined && number(location.lng) !== undefined ? { lat: number(location.lat)!, lng: number(location.lng)! } : undefined,
     openingHours: sourced(normalizeHours(record.openingHours), !Array.isArray(record.openingHours)),
     googleUrl: sourced(text(record.url), !text(record.url)),
-    imageUrl: sourced(text(record.imageUrl) || strings(record.imageUrls)[0] || '', !text(record.imageUrl) && strings(record.imageUrls).length === 0),
+    imageUrl: sourced('', true),
     reputation: {
       rating: rating === undefined ? undefined : sourced(rating, false),
       reviewsCount: reviewsCount === undefined ? undefined : sourced(reviewsCount, false),

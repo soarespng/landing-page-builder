@@ -16,6 +16,7 @@ export type IdentityRootProps={
  text:string
  radius:string
  lineWeight:string
+ typography?:'literary'|'urban'
 }
 
 export const identityRootProps:Record<VisualIdentityId,IdentityRootProps>={
@@ -24,4 +25,4 @@ export const identityRootProps:Record<VisualIdentityId,IdentityRootProps>={
  'navy-mint':{identity:'navy-mint',geometry:'soft',motion:'subtle',surfaceUsage:'medium',imagery:'portrait-led',mood:'warm-human',primary:'#1d3551',accent:'#c97864',background:'#fbf8f3',surface:'#d6ebe6',text:'#263b4a',radius:'18px',lineWeight:'1px'},
 }
 
-export const identityStyle=(props:IdentityRootProps)=>({'--mix-primary':props.primary,'--mix-secondary':props.accent,'--mix-bg':props.background,'--mix-soft':props.surface,'--mix-text':props.text,'--mix-radius':props.radius,'--mix-line-weight':props.lineWeight} as CSSProperties)
+export const identityStyle=(props:IdentityRootProps)=>({'--mix-primary':props.primary,'--mix-secondary':props.accent,'--mix-bg':props.background,'--mix-soft':props.surface,'--mix-text':props.text,'--mix-radius':props.radius,'--mix-line-weight':props.lineWeight,...(props.typography?{'--mix-font-display':props.typography==='urban'?'Manrope, sans-serif':'"Cormorant Garamond", Georgia, serif','--mix-font-body':'Manrope, sans-serif'}:{})} as CSSProperties)

@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 import { chromium } from 'playwright'
 import { mkdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
+import { pilotDevApi } from './scripts/lib/pilot-dev-api.mjs'
 
 const families=['jonatas','erica','leticia'] as const
 const viewports=[{id:'mobile',width:390,height:844},{id:'tablet',width:820,height:1180},{id:'desktop',width:1440,height:1000}]
@@ -57,4 +58,4 @@ function captureApi(){
  return{name:'preview-capture-api',configureServer:install,configurePreviewServer:install}
 }
 
-export default defineConfig({ plugins: [react(),captureApi()] })
+export default defineConfig({ plugins: [react(),captureApi(),pilotDevApi()] })

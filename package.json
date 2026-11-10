@@ -6,8 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "test": "node --experimental-strip-types src/lib/labels.test.ts && node --experimental-strip-types src/studio/studio-core.test.ts && node --experimental-strip-types src/lib/google-places.test.ts && node --experimental-strip-types src/lib/visual-decision.test.ts && node --experimental-strip-types src/lib/composition-engine.test.ts && node --experimental-strip-types src/lib/compliance.test.ts && node --experimental-strip-types src/lib/project-store.test.ts && tsx src/lib/static-export.test.ts && tsx src/puck/phase4-parity.test.ts && node --experimental-strip-types src/lib/responsive-contract.test.ts",
+    "test": "node --experimental-strip-types src/lib/labels.test.ts && node --experimental-strip-types src/studio/studio-core.test.ts && node --experimental-strip-types src/lib/google-places.test.ts && node --experimental-strip-types src/lib/visual-decision.test.ts && node --experimental-strip-types src/lib/composition-engine.test.ts && node --experimental-strip-types src/lib/compliance.test.ts && node --experimental-strip-types src/lib/project-store.test.ts && tsx src/lib/static-export.test.ts && tsx src/puck/phase4-parity.test.ts && node --experimental-strip-types src/lib/responsive-contract.test.ts && npm run test:presentation && npm run test:pilot && npm run test:pipeline",
+    "test:presentation": "tsx src/puck/presentation-policy.test.ts && tsx src/components/library/location-contact.test.tsx && tsx src/puck/creative-package.test.ts",
     "screenshots": "node scripts/capture-models.mjs",
+    "qa:creative": "node scripts/qa-creative-pilot.mjs",
     "screenshots:studio": "node scripts/capture-studio-generated.mjs",
     "qa:m02-a": "node scripts/qa-m02-a.mjs",
     "screenshots:imported": "node scripts/capture-m02-real.mjs",
@@ -22,7 +24,14 @@
     "qa:puck-phase-3-catalog": "node scripts/qa-puck-phase-3-catalog.mjs",
     "qa:puck-phase-4": "node scripts/qa-puck-phase-4.mjs",
     "qa:puck-phase-4-visual": "node scripts/qa-puck-phase-4-visual.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "pilot": "tsx scripts/pilot.tsx",
+    "test:pilot": "tsx src/pilot/workflow.test.ts && tsx src/components/library/creative-layouts.test.tsx && tsx src/puck/pilot-projects.test.ts && tsx src/puck/flexible-components.test.tsx && tsx src/puck/layout-percentual.test.tsx",
+    "qa:pilot": "node scripts/qa-pilot-workflow.mjs",
+    "pilot:gallery": "node scripts/pilot-review-gallery.mjs",
+    "test:pipeline": "node scripts/pilot-pipeline.test.mjs",
+    "qa:layout": "node scripts/qa-layout-percentual.mjs",
+    "qa:pipeline": "node scripts/qa-pipeline-link.mjs"
   },
   "dependencies": {
     "@puckeditor/core": "^0.23.0",

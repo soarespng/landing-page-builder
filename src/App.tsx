@@ -27,6 +27,10 @@ import './styles/approved-mix.css'
 import './styles/leticia-r1.css'
 import './styles/component-tokens.css'
 import '@puckeditor/core/puck.css'
+import './components/library/creative-layouts.css'
+import './styles/pilot-fonts.css'
+import './styles/puck-editor.css'
+import './styles/puck-components.css'
 
 export function App() {
   const params = new URLSearchParams(window.location.search)
@@ -51,5 +55,6 @@ export function App() {
   const preview = params.get('preview')
   if (preview === 'jonatas') return <JonatasSite />
   if (preview === 'erica') return <EricaSite />
-  return <LeticiaSite />
+  if (preview === 'leticia') return <LeticiaSite />
+  return <StudioErrorBoundary scope="Studio"><PuckStudio/></StudioErrorBoundary>
 }

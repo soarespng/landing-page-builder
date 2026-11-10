@@ -3,11 +3,13 @@ import {renderToStaticMarkup} from 'react-dom/server'
 import {PuckPage,preparePuckData,type PuckPageData,type PuckPreviewPayload} from '../puck/runtime.tsx'
 import type {BuilderSection} from '../types/builder.ts'
 import type {SavedProject} from '../types/saved-project.ts'
+import {normalizedFromLead} from '../puck/runtime.tsx'
+import {applyPresentationPolicy} from '../puck/presentation-policy.ts'
 
 const escapeHtml=(value:unknown)=>String(value??'').replace(/[&<>'"]/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[char]!))
 
 export async function renderPuckMarkup(payload:PuckPreviewPayload,data?:PuckPageData){
- const resolved=data||await preparePuckData(payload)
+ const resolved=data?applyPresentationPolicy(data,normalizedFromLead(payload.lead)):await preparePuckData(payload)
  return renderToStaticMarkup(createElement(PuckPage,{identity:payload.document.identityId,data:resolved}))
 }
 

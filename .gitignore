@@ -1,0 +1,43 @@
+# Dependencies and reproducible builds
+node_modules/
+dist/
+.pnpm-store/
+*.tsbuildinfo
+vite.config.*.timestamp-*
+
+# Generated QA artifacts; preserve standalone site source projects
+/exports/*
+!/exports/*-site/
+/test-results/
+/playwright-report/
+/coverage/
+
+# Local configuration and customer working material
+.env
+.env.*
+!.env.example
+*.log
+/clients/*
+!/clients/README.md
+
+# Impeccable runtime/cache; shared briefs and reports remain versionable
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+.impeccable/hook.pending.json
+.impeccable/*.png
+.impeccable/review/
+.impeccable/questions/
+.impeccable/live/server.json
+.impeccable/live/sessions/
+.impeccable/live/previews/
+.impeccable/live/annotations/
+.impeccable/live/cache/
+.impeccable/live/manual-edit-apply-transaction.json
+.impeccable/live/manual-edit-events.jsonl
+.impeccable/live/deferred-svelte-component-accepts.json
+.impeccable/live/manual-edit-evidence/
+.impeccable/live/*.png
+
+.DS_Store
+Thumbs.db
+__pycache__/

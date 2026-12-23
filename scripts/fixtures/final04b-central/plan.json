@@ -1,0 +1,6 @@
+{
+  "entries": [
+    {"slug": "alpha", "source": "scripts/fixtures/final04b-central/alpha"},
+    {"slug": "beta", "source": "scripts/fixtures/final04b-central/beta"}
+  ]
+}

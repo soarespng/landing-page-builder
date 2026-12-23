@@ -1,5 +1,25 @@
 ﻿# Landing Page Factory — produto
 
+## Regra vigente para novas execuções
+
+A [especificação de produto V6](FACTORY-PRODUCT-SPEC.md) rege novas demonstrações e novos lotes comerciais. A direção e a telemetria continuam nos mecanismos existentes. As seções abaixo registram as estratégias de versões anteriores.
+
+## Estratégia comercial demonstrativa histórica — 23/11/2026
+
+Novas demos apresentam identidade profissional, valor institucional e próximo passo mesmo quando o cadastro traz apenas dados básicos. A copy pode propor posicionamento, explicação geral de serviços e jornada ilustrativa com aprovação pendente. O hero e o footer usam o canal factual resolvido. WhatsApp exige identificação explícita; telefone válido serve como ligação. O QA confere identidade e destino, e a crítica existente examina especificidade e redundância da copy. [Checkpoint e repertório](FIX_02_COMMERCIAL_STRATEGY.md).
+
+## V5 — direção e medição, 11/11/2026
+
+Novas demonstrações usam visualQualityVersion 5: direção da página inteira, segundo momento intermediário ligado ao conteúdo, justificativa por fotografia e contexto factual resumido protegido. Tempo, ferramentas e uso oficial são registrados por execução antes de otimizar. Cenário equivalente à API não representa fatura ou custo marginal do plano ChatGPT. O teste econômico de diversidade produz planos, sem três sites completos. Aprovações humanas e bloqueio de publicação permanecem. [Operação V5](docs/FACTORY_V5.md).
+
+## Visual Quality V4 — 10/11/2026
+
+Novas demonstrações priorizam canal WhatsApp explicitamente identificado, navegação/fechamento autorais e localização integrada quando há configuração válida. Preparação de mídia licenciada não pode falhar silenciosamente; ausência exige alternativa concreta julgada nas capturas. Crítica avalia navbar, footer, hero, ritmo, mídia, contato e localização separadamente com evidências. Não existe template, paleta ou quota de imagens/efeitos. Google Maps configurado tem prioridade; alternativa permitida usa coordenadas de fonte e fallback preservado. Aprovações humanas permanecem obrigatórias. [Operação V4](docs/FACTORY_V4.md).
+
+## V3 — propostas demonstrativas, 10/11/2026
+
+Conteúdo editorial demonstrativo está autorizado: headlines, posicionamento, explicações temáticas, FAQ educativa e descrições exemplificativas podem ser propostos sem confirmar oferta do profissional. Registrar proposed/requiresClientApproval e fontes separadas de fatos confirmados. Não inventar identidade, OAB, habilitação, formação, experiência, equipe, instalações, resultados, depoimentos, honorários ou disponibilidade. Cadastro escasso não autoriza reduzir silenciosamente a proposta a cartão de contato. Enriquecimento limitado, contexto visual independente da confirmação profissional, assets com proveniência e crítica/refinamento por capturas fazem parte do fluxo factory demo. Uma indicação visível de demonstração e noindex; aprovação de conteúdo, visual, profissional e publicação continuam humanas e específicas da versão. [Operação V3](docs/FACTORY_V3.md). Contratos legados permanecem; onde divergirem, esta política prevalece para novas execuções V3.
+
 ## Inteligência visual persistente — 04/11/2026
 
 Acervo de referências, recuperação contextual e planejamento original da página inteira agora são parte obrigatória das novas gerações. O catálogo contém princípios/capturas permitidas, sem impor templates ou identidade universal. React/CSS livre e revisão humana permanecem. [Arquitetura](docs/ART_DIRECTION_ENGINE.md).

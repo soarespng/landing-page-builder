@@ -21,6 +21,8 @@ const directory=join(base,'run'),source={title:'Advocacia sintética de integra�
 assert.throws(()=>prepareFactory(root,join(base,'missing-run'),source,{referenceRepository:join(base,'missing')}),/indisponível/);assert(!existsSync(join(base,'missing-run')))
 prepareFactory(root,directory,source,{referenceRepository:repository});assert(factoryPrompt(directory).includes('Consulta obrigatória ao acervo'));assert(factoryPrompt(directory).includes('GENERATION-TRACE.json'))
 assert.equal(read(join(directory,'REFERENCE-PLAN-BRIEF.json')).clientContext.client,source.title)
+// Exercise the pre-v2 trace/review contract unchanged; v2 real-capture comparisons have their own integration suite.
+const legacyState=read(join(directory,'factory.json'));delete legacyState.pipelineVersion;writeFileSync(join(directory,'factory.json'),JSON.stringify(legacyState))
 const packetBytes=readFileSync(join(directory,'REFERENCE-PACKET.json'));writeFileSync(join(directory,'REFERENCE-PACKET.json'),'{}');assert.throws(()=>factoryPrompt(directory),/alterado/);writeFileSync(join(directory,'REFERENCE-PACKET.json'),packetBytes)
 let calls=0
 await generateFactory(root,directory,{check:async()=>({command:['mock-model'],version:'synthetic'}),run:async()=>{calls++;cpSync('scripts/fixtures/art-direction.json',join(directory,'ART-DIRECTION.json'));completeReferenceFixture(directory);writeFileSync(join(directory,'site/src/App.tsx'),"export default function App(){return <main style={{padding:24,fontFamily:'sans-serif'}}><h1>Advocacia sintética de integração</h1><p>Referências sintéticas para testar rastreabilidade. Nenhuma aprovação visual real.</p></main>}");return {output:''}}})

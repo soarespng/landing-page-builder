@@ -1,12 +1,16 @@
+import {requireCommercialCoverage} from './commercial-plan.ts'
 import {existsSync,mkdirSync,writeFileSync,readFileSync,renameSync,openSync,closeSync,unlinkSync,cpSync,realpathSync} from 'node:fs'
 import {join,resolve,relative,dirname,isAbsolute} from 'node:path'
 import {createHash} from 'node:crypto'
-import {prepareFactory,generateFactory,buildFactory,freeDirectory,files,read,siteHash} from './factory.ts'
+import {prepareFactory,factoryPrompt,generateFactory,buildFactory,freeDirectory,files,read,siteHash} from './factory.ts'
 import {qaFactory} from './factory-qa.ts'
 import {runProcess} from './pilot-process.mjs'
 import {assertNoSecrets} from './secret-scan.ts'
 import {requireArtApproval} from './art-direction.ts'
 import {requireLegalApproval} from './legal-factory.ts'
+import {pipelineLimits} from './pipeline-contract.ts'
+import {requireDemoContentApproval} from './demo-content.ts'
+import {prepareDemoFactory} from './demo-preparation.ts'
 
 const now=()=>new Date().toISOString()
 const hash=(s:string|Buffer)=>createHash('sha256').update(s).digest('hex')
@@ -28,17 +32,24 @@ export function initBatch(root:string,config:any){
   const seen=new Set(),destinations=new Set()
   const jobs=config.jobs.map((j:any)=>{
     if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(j.id||'')||seen.has(j.id))throw Error('Job inválido/duplicado');seen.add(j.id)
-    const destination=freeDirectory(root,j.client,j.run);if(destinations.has(destination)||existsSync(destination))throw Error('Execução existente/duplicada; escolha novo --run.');destinations.add(destination)
+    const destination=freeDirectory(root,j.client,j.run)
+    const manifest=join(destination,'factory.json')
+    const adoptV6=config.productVersion===6&&existsSync(manifest)&&read(manifest).product?.version===6
+    if(destinations.has(destination)||existsSync(destination)&&!adoptV6)throw Error('Execução existente/duplicada; escolha novo --run.')
+    destinations.add(destination)
     const input=inside(root,resolve(root,j.input));const source=read(input)
     const professionalBriefInput=j.professionalBrief?inside(root,resolve(root,j.professionalBrief)):undefined
     const professionalBriefHash=professionalBriefInput?hash(readFileSync(professionalBriefInput)):undefined
     const visualAssetsInput=j.visualAssets?inside(root,resolve(root,j.visualAssets)):undefined
     const visualAssetsHash=visualAssetsInput?hash(readFileSync(visualAssetsInput)):undefined
     if(Array.isArray(source)||!source?.title)throw Error('Cada job deve receber um registro JSON único.')
+    if(adoptV6&&JSON.stringify(source)!==JSON.stringify(read(join(destination,'entrada.json'))))
+      throw Error('O JSON do lote deve corresponder à entrada da execução V6.')
+    if(config.productVersion===6&&j.existingSite)throw Error('Para adotar um site V6, use os IDs de cliente e execução existentes.')
     const existingSite=j.existingSite?inside(root,resolve(root,j.existingSite)):undefined
     if(existingSite&&!existsSync(join(existingSite,'src/App.tsx')))throw Error('Projeto existente sem App.tsx')
     const minutes=j.minutes??10;if(!Number.isFinite(minutes)||minutes<1||minutes>15)throw Error('Tempo do job: 1–15 minutos.')
-    return {...j,input,professionalBriefInput,professionalBriefHash,visualAssetsInput,visualAssetsHash,existingSite,directory:destination,inputHash:hash(readFileSync(input)),minutes,status:'pending',stages:{},retries:{},corrections:0,events:[],cost:{reservedUsd:0,estimatedUsd:null,actualUsd:null}}
+    return {...j,productVersion:config.productVersion,stageLimits:pipelineLimits(j.stageLimits),input,professionalBriefInput,professionalBriefHash,visualAssetsInput,visualAssetsHash,existingSite,directory:destination,inputHash:hash(readFileSync(input)),minutes,status:'pending',stages:{},retries:{},corrections:0,events:[],cost:{reservedUsd:0,estimatedUsd:null,actualUsd:null}}
   })
   mkdirSync(directory,{recursive:true});inside(root,directory)
   atomic(statePath(directory),{version:1,id:config.id,concurrency,budget,status:'prepared',createdAt:now(),spent:{creationCalls:0,reservedUsd:0,reservedMinutes:0,deployCalls:0},jobs})
@@ -91,13 +102,21 @@ export async function runBatch(root:string,directory:string,dependencies:any={},
       if(job.status==='failed'&&!options.retry)continue
       const started=Date.now()
       try{
-        await stage(state,job,'prepare',save,()=>{
+        await stage(state,job,'prepare',save,async()=>{
           if(hash(readFileSync(job.input))!==job.inputHash)throw Error('JSON original mudou desde o planejamento.')
           if(job.professionalBriefInput&&hash(readFileSync(job.professionalBriefInput))!==job.professionalBriefHash)throw Error('Briefing profissional mudou desde o planejamento.')
           if(job.visualAssetsInput&&hash(readFileSync(job.visualAssetsInput))!==job.visualAssetsHash)throw Error('Manifesto visual mudou desde o planejamento.')
-          if(!existsSync(join(job.directory,'factory.json')))prepareFactory(root,job.directory,read(job.input),{minutes:job.minutes,professionalBrief:job.professionalBriefInput?read(job.professionalBriefInput):undefined,visualAssets:job.visualAssetsInput?read(job.visualAssetsInput):undefined})
+          if(!existsSync(join(job.directory,'factory.json'))){
+            const options={stageLimits:job.stageLimits,minutes:job.minutes,professionalBrief:job.professionalBriefInput?read(job.professionalBriefInput):undefined,visualAssets:job.visualAssetsInput?read(job.visualAssetsInput):undefined}
+            if(job.productVersion===6){
+              const prepared=await prepareDemoFactory(root,job.directory,read(job.input),{...options,product:{version:6},visualQualityVersion:5})
+              if(prepared.status!=='ready-for-demo-generation')throw Error(prepared.reason)
+            }else prepareFactory(root,job.directory,read(job.input),options)
+          }
+          if(job.productVersion===6&&read(join(job.directory,'factory.json')).product?.version!==6)
+            throw Error('Lote comercial exige execução V6.')
           if(job.existingSite&&read(join(job.directory,'factory.json')).generation.status!=='imported-existing'){importExisting(job.directory,job.existingSite);job.cost.estimatedUsd=0;job.cost.note='No new model call; historical creation and hosting costs excluded.'}
-          demoNotice(job.directory)
+          if(job.productVersion!==6)demoNotice(job.directory)
         })
         if(!job.existingSite)await stage(state,job,'generate',save,async()=>{
           const factory=read(join(job.directory,'factory.json'))
@@ -107,6 +126,7 @@ export async function runBatch(root:string,directory:string,dependencies:any={},
           }
           if(options.validationOnly)throw Error('validate não inicia geração; use run com orçamento/autorização aplicáveis.')
           if(state.budgetExceeded)throw Error('Lote suspenso por custo estimado acima da reserva.')
+          if(factory.product)factoryPrompt(job.directory)
           reserve(state,job);save()
           try{await(dependencies.generate||generateFactory)(root,job.directory)}finally{account(state,job);save()}
         })
@@ -140,13 +160,20 @@ export async function recordReview(directory:string,record:any){return withBatch
   if(!job||!job.validatedHash||record.hash!==siteHash(job.directory)||record.hash!==job.validatedHash||job.stages.qa?.status!=='done')throw Error('Revisão exige QA e hash atuais.')
   if(!['approve','fix','reject'].includes(record.decision)||!record.reviewer||!record.observations||!Array.isArray(record.findings))throw Error('Revisão exige decisão, autor, observações e achados.')
   for(const f of record.findings)if(!f.location||!f.problem||!f.impact||![1440,768,390].includes(f.viewport))throw Error('Achado requer viewport, localização, problema e impacto.')
-  if(record.decision==='approve'){requireArtApproval(job.directory,record.hash);requireLegalApproval(job.directory,record.hash)}
+  if(record.decision==='approve'){requireCommercialCoverage(job.directory,record.hash,job.stages.qa.result?.report);requireArtApproval(job.directory,record.hash);requireLegalApproval(job.directory,record.hash)}
   if(record.decision==='approve'&&(record.factualChecked!==true||record.privacyChecked!==true||record.unofficialDemoChecked!==true||record.findings.length))throw Error('Aprovação exige factualidade/privacidade/demonstração verificadas e nenhum achado aberto.')
   job.review={...record,at:now()};job.status=record.decision==='approve'?'approved':record.decision==='fix'?'needs-correction':'rejected';event(job,'visual-review',{decision:record.decision});rollup(state);save()
 })}
-export async function applyCorrection(root:string,directory:string,id:string,from:string){return withBatch(directory,(state,save)=>{
+export async function applyCorrection(root:string,directory:string,id:string,from:string){return withBatch(directory,async(state,save)=>{
   const job=state.jobs.find((j:any)=>j.id===id)
-  if(!job||job.review?.decision!=='fix'||job.review.hash!==siteHash(job.directory)||job.corrections>=1)throw Error('Correção exige revisão atual com achados e limite de uma rodada.')
+  if(!job||job.review?.decision!=='fix'||job.review.hash!==siteHash(job.directory))throw Error('Correção exige revisão atual com achados e limite de uma rodada.')
+  const factory=read(join(job.directory,'factory.json'))
+  if(factory.pipelineVersion>=2){
+    const {applyVisualRefinement}=await import('./factory-review.ts')
+    try{await applyVisualRefinement(root,job.directory,inside(root,resolve(root,from)),true)}finally{job.corrections=read(join(job.directory,'factory.json')).refinement?.attempts||0;save()}
+    delete job.review;for(const key of ['build','qa','export'])delete job.stages[key];job.status='pending';job.revision=(job.revision||0)+1;event(job,'localized-correction-revalidated');save();return
+  }
+  if(job.corrections>=1)throw Error('Correção exige revisão atual com achados e limite de uma rodada.')
   const source=inside(root,resolve(root,from)),target=join(job.directory,'site')
   const changes=files(source);if(!changes.length)throw Error('Correção vazia')
   for(const file of changes){const rel=relative(source,file);if(!/^(src[\\/].+\.(tsx?|css)$|public[\\/]assets[\\/])/.test(rel)||/content\.[jt]s/.test(rel))throw Error('Correção aceita React/CSS/assets; fatos/dados ficam preservados.')}
@@ -157,9 +184,11 @@ export async function applyCorrection(root:string,directory:string,id:string,fro
   delete job.review;for(const key of ['build','qa','export'])delete job.stages[key];job.status='pending';job.revision=(job.revision||0)+1;save()
 })}
 export function exportPreview(job:any){
+  requireDemoContentApproval(job.directory,job.validatedHash)
   if(job.review?.decision!=='approve'||job.review?.hash!==siteHash(job.directory)||job.validatedHash!==job.review.hash)throw Error('Exportação exige aprovação da versão atual.')
   requireArtApproval(job.directory,job.validatedHash)
   requireLegalApproval(job.directory,job.validatedHash)
+  requireCommercialCoverage(job.directory,job.validatedHash,job.stages?.qa?.result?.report)
   const site=join(job.directory,'site'),output=join(job.directory,'deliveries',job.validatedHash+(job.retries.export?'-retry-'+job.retries.export:''))
   if(treeHash(join(site,'dist'))!==job.stages.build.result.distHash)throw Error('Dist desatualizado/modificado.')
   // Inspect before copying, including cached deliveries and build-only values.
@@ -193,6 +222,9 @@ export async function publishJob(root:string,directory:string,id:string,authoriz
   const job=state.jobs.find((j:any)=>j.id===id)
   if(!job||job.review?.decision!=='approve'||job.review.hash!==siteHash(job.directory))throw Error('Aprovação visual atual obrigatória.')
   if(authorization.job!==id||authorization.hash!==job.review.hash||authorization.mode!=='preview'||authorization.authorized!==true||!authorization.authorizedBy||!authorization.note||!authorization.scope||!authorization.projectId||!authorization.orgId)throw Error('Autorização explícita de preview por job/hash/conta/projeto obrigatória.')
+  if(read(join(job.directory,'factory.json')).product&&
+    read(join(job.directory,'VISUAL-CONTEXT.json')).location?.reliable&&authorization.mapPrivacyReviewed!==true)
+    throw Error('V6: a autorização deve registrar a revisão de privacidade do mapa externo.')
   for(const field of ['scope','projectId','orgId'])if(!/^[a-zA-Z0-9_-]+$/.test(authorization[field]))throw Error('Conta/projeto inválido.')
   if(job.authorization&&['projectId','orgId','scope'].some(k=>job.authorization[k]!==authorization[k]))throw Error('Conta/projeto mudaram; preserve publicação anterior e use nova execução.')
   if(state.jobs.some((other:any)=>other.id!==id&&other.authorization?.projectId===authorization.projectId))throw Error('Cada cliente exige projeto Vercel isolado.')

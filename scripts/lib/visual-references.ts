@@ -15,7 +15,7 @@ export type VisualReference={
  captures:ReferenceCapture[];observation:{status:'pending'|'visual';observer?:string;at?:string;notes:string[];limitations:string[]};
  updatedAt:string;history:{at:string;event:string}[]
 }
-export type ReferenceQuery={area?:string;techniques?:string[];categories?:string[];limit?:number}
+export type ReferenceQuery={area?:string;areas?:string[];techniques?:string[];categories?:string[];limit?:number;contextSeed?:string}
 export type ReferencePacket={version:1;query:ReferenceQuery;retrievedAt:string;catalogHash:string;references:VisualReference[]}
 export type GenerationTrace={version:1;packetHash:string;consultedIds:string[];selectedIds:string[];decisions:{id?:string;referenceId:string;technique:string;region:string;decision:string;fit:string;notCopied:string;spatialApplication?:string;transformation?:string;verification?:string}[];structure:{hero:string;services:string;images:string;professional:string;contact:string;sequence:string[];cta:string};method:string}
 const read=(p:string)=>JSON.parse(readFileSync(p,'utf8').replace(/^\uFEFF/,''))
@@ -50,6 +50,17 @@ export class ReferenceRepository {
  eligible(r:VisualReference){if(r.availability!=='available'||r.rights.status!=='permitted'||r.observation.status!=='visual'||!r.observation.notes.length||!r.captures.some(c=>c.width>=1000&&c.region==='opening')||!r.captures.some(c=>c.width<=500&&c.region==='opening'))return false;for(const c of r.captures)this.capture(c);return true}
  search(query:ReferenceQuery,visualOnly=false){return this.all().filter(r=>(!visualOnly||this.eligible(r))&&(!query.area||r.areas.includes(query.area)||r.areas.includes('all'))&&(!query.techniques?.length||query.techniques.some(t=>r.techniques.includes(t)))&&(!query.categories?.length||query.categories.some(t=>r.categories.includes(t))))}
  retrieve(query:ReferenceQuery):ReferencePacket {
+  if(query.contextSeed){
+   if(!/^[a-f0-9]{64}$/.test(query.contextSeed)||!Array.isArray(query.areas)||query.areas.some(a=>typeof a!=='string')||!query.techniques?.length||!Number.isInteger(query.limit)||query.limit!<2||query.limit!>8)throw Error('Consulta contextual inválida.')
+   const candidates=this.all().filter(r=>this.eligible(r)&&(!query.areas!.length||r.areas.includes('all')||query.areas!.some(a=>r.areas.includes(a))))
+   const chosen:VisualReference[]=[],domains=new Set<string>(),covered=new Set<string>()
+   while(chosen.length<(query.limit||3)){
+    const ranked=candidates.filter(r=>!chosen.includes(r)&&!domains.has(new URL(r.url).hostname)).map(r=>({r,score:query.areas!.reduce((v,a,i)=>v+(r.areas.includes(a)?8/(i+1):0),0)+query.techniques!.filter(t=>r.techniques.includes(t)).length*4+r.techniques.filter(t=>!covered.has(t)).length,tie:sha256(query.contextSeed+'|'+r.id)})).sort((a,b)=>b.score-a.score||a.tie.localeCompare(b.tie))
+    if(!ranked.length)break;const next=ranked[0].r;chosen.push(next);domains.add(new URL(next.url).hostname);next.techniques.forEach(t=>covered.add(t))
+   }
+   if(chosen.length<2||!chosen.some(r=>query.techniques!.some(t=>r.techniques.includes(t))))throw Error('Recuperação contextual insuficiente; não usar fallback alfabético silencioso.')
+   return {version:1,query,retrievedAt:new Date().toISOString(),catalogHash:sha256(readFileSync(join(this.root,'catalog.json'))),references:chosen}
+  }
   if((query.area!==undefined&&typeof query.area!=='string')||[query.techniques,query.categories].some(a=>a!==undefined&&(!Array.isArray(a)||a.some(v=>typeof v!=='string'||!v.trim())))||(query.limit!==undefined&&(!Number.isInteger(query.limit)||query.limit<2||query.limit>8)))throw Error('Consulta de referências inválida; limite inteiro de 2–8.')
   const candidates=this.search({...query,techniques:undefined},true).sort((a,b)=>{
    const score=(r:VisualReference)=>(r.areas.includes(query.area||'')?4:0)+(query.techniques||[]).filter(t=>r.techniques.includes(t)).length*5
@@ -74,7 +85,7 @@ export function validateReferenceUsage(directory:string){
  const ids=packet.references.map(r=>r.id);if(new Set(ids).size!==ids.length)throw Error('Referências duplicadas.')
  if(trace.version!==1||trace.packetHash!==state.referencePacketHash||JSON.stringify([...trace.consultedIds].sort())!==JSON.stringify([...ids].sort()))throw Error('Manifesto não corresponde às referências consultadas.')
  if(!Array.isArray(trace.selectedIds)||new Set(trace.selectedIds).size<2||trace.selectedIds.some(id=>!ids.includes(id)))throw Error('Referência selecionada inexistente/insuficiente.')
- if(!trace.decisions?.length||trace.decisions.some(d=>!trace.selectedIds.includes(d.referenceId)||!packet.references.find(r=>r.id===d.referenceId)?.techniques.includes(d.technique)||[d.region,d.decision,d.fit,d.notCopied].some(v=>typeof v!=='string'||v.trim().length<12)))throw Error('Decisão sem referência/técnica válida ou justificativa concreta.')
+ if(!trace.decisions?.length||trace.decisions.some(d=>!trace.selectedIds.includes(d.referenceId)||!packet.references.find(r=>r.id===d.referenceId)?.techniques.includes(d.technique)||!d.region?.trim()||[...(state.pipelineVersion===3?[]:[d.region]),d.decision,d.fit,d.notCopied].some(v=>typeof v!=='string'||v.trim().length<12)))throw Error('Decisão sem referência/técnica válida ou justificativa concreta.')
  for(const id of trace.selectedIds)if(!trace.decisions.some(d=>d.referenceId===id))throw Error('Referência selecionada sem aplicação declarada.')
  for(const key of ['hero','services','images','professional','contact','cta'] as const)if(typeof trace.structure?.[key]!=='string'||trace.structure[key].trim().length<12)throw Error('Estrutura visual incompleta: '+key)
  if(!Array.isArray(trace.structure.sequence)||trace.structure.sequence.length<2)throw Error('Sequência visual incompleta.')
@@ -84,7 +95,33 @@ export function validateReferenceUsage(directory:string){
 }
 export function compareStructures(a:GenerationTrace,b:GenerationTrace){const keys=['hero','services','images','professional','contact','cta'] as const;const shared=keys.filter(k=>a.structure[k]===b.structure[k]);const sameSequence=JSON.stringify(a.structure.sequence)===JSON.stringify(b.structure.sequence);return {shared,sameSequence,requiresReview:shared.length>=3||(shared.includes('hero')&&shared.includes('services')),limitation:'Descrições declaradas não substituem comparação de capturas; características comuns não são rejeição automática.'}}
 export function persistReferencePlan(directory:string,context:ReturnType<typeof planReferenceContext>){mkdirSync(directory,{recursive:true});writeFileSync(join(directory,REFERENCE_PACKET),JSON.stringify(context.packet,null,2)+'\n');writeFileSync(join(directory,'REFERENCE-PLAN-BRIEF.json'),JSON.stringify(context.brief,null,2)+'\n');return sha256(readFileSync(join(directory,REFERENCE_PACKET)))}
-export function visualHistory(root:string){const folder=join(root,'clients','_visual-history');return existsSync(folder)?readdirSync(folder).filter(f=>/^[a-f0-9]{64}\.json$/.test(f)).map(f=>read(join(folder,f))).filter(r=>typeof r.run==='string'&&!relative(resolve(root),resolve(r.run)).startsWith('..')).sort((a,b)=>b.at.localeCompare(a.at)).slice(0,12).map(r=>{const stateFile=join(r.run,'factory.json');if(!existsSync(stateFile))return {...r,availability:'run-unavailable'};const s=read(stateFile),report=s.qa?.hash===r.hash&&s.qa?.report?join(r.run,s.qa.report):null;return {...r,composition:report&&existsSync(report)?read(report).views?.map((v:any)=>v.composition).filter(Boolean):null}}):[]}
+function recentVisualRecords(root:string){
+ const folder=join(root,'clients','_visual-history')
+ if(!existsSync(folder))return []
+ return readdirSync(folder).filter(file=>/^[a-f0-9]{64}\.json$/.test(file)).flatMap(file=>{
+  try{
+   const record=read(join(folder,file))
+   if(typeof record?.run!=='string'||typeof record.at!=='string')return []
+   const path=relative(resolve(root),resolve(record.run))
+   if(path.startsWith('..')||isAbsolute(path))return []
+   return [record]
+  }catch{return []}
+ }).sort((a,b)=>b.at.localeCompare(a.at)).slice(0,12)
+}
+export function visualHistory(root:string){return recentVisualRecords(root).map(r=>{const stateFile=join(r.run,'factory.json');if(!existsSync(stateFile))return {...r,availability:'run-unavailable'};const s=read(stateFile),report=s.qa?.hash===r.hash&&s.qa?.report?join(r.run,s.qa.report):null;return {...r,composition:report&&existsSync(report)?read(report).views?.map((v:any)=>v.composition).filter(Boolean):null}})}
+export function recentVisualMedia(root:string):string[]{
+ const knownRuns=new Set<string>()
+ return recentVisualRecords(root).flatMap(record=>{
+  try{
+   const run=realpathSync(record.run),path=relative(realpathSync(root),run)
+   if(path.startsWith('..')||isAbsolute(path)||knownRuns.has(run))return []
+   const state=read(join(run,'factory.json')),usage=read(join(run,'ASSET-USAGE.json'))
+   if(state.qa?.status!=='PASS'||state.qa.hash!==record.hash||usage.hash!==record.hash||usage.qa!==state.qa.report)return []
+   knownRuns.add(run)
+   return [...new Set<string>(usage.assets.filter((asset:any)=>/^[a-f0-9]{64}$/.test(asset.sha256)&&asset.viewports?.length).map((asset:any)=>asset.sha256))].slice(0,12)
+  }catch{return []}
+ })
+}
 export function recordVisualHistory(root:string,directory:string,hash:string){const state=read(join(directory,'factory.json'));if(!state.referenceRequired)return;const trace=read(join(directory,TRACE_FILE)),folder=join(root,'clients','_visual-history');mkdirSync(folder,{recursive:true});const file=join(folder,hash+'.json');if(!existsSync(file))writeFileSync(file,JSON.stringify({hash,at:new Date().toISOString(),run:directory,selectedIds:trace.selectedIds,structure:trace.structure,qa:'not-implied-by-build',visualApproval:'pending-human-review'},null,2)+'\n',{flag:'wx'})}
 export const VISUAL_REGIONS=['header','hero','services','professional','institutional','contact','map','footer'] as const
 export function validateReferenceCritique(directory:string,record:any,currentHash:string){
@@ -101,7 +138,7 @@ export function validateReferenceCritique(directory:string,record:any,currentHas
  for(const region of VISUAL_REGIONS){const r=record.regions?.[region];if(!r||!['pass','fix','omitted'].includes(r.status)||typeof r.observation!=='string'||r.observation.length<24||!r.captures?.length||r.captures.some((p:string)=>!valid.has(p))||!Array.isArray(r.referenceIds)||r.referenceIds.some((id:string)=>!trace.selectedIds.includes(id)))throw Error('Análise regional incompleta: '+region)}
  if(!Array.isArray(record.findings)||!Array.isArray(record.limitations)||!record.limitations.length||!Number.isInteger(record.refinementCycle)||record.refinementCycle<0||record.refinementCycle>3)throw Error('Crítica exige achados, limites e até três ciclos.')
  if(record.disposition==='ship'&&(record.findings.length||VISUAL_REGIONS.some(r=>record.regions[r].status==='fix')))throw Error('Achados abertos impedem disposição ship.')
- if(state.pipelineVersion===2)validateVisualComparison(directory,record,currentHash)
+ if(state.pipelineVersion>=2)validateVisualComparison(directory,record,currentHash)
  return {result:'PASS',scope:'critique-evidence-shape-only',humanApproval:'pending'}
 }
 export function recordReferenceCritique(directory:string,record:any,currentHash:string){validateReferenceCritique(directory,record,currentHash);const folder=join(directory,'visual-critiques');mkdirSync(folder,{recursive:true});writeFileSync(join(folder,record.id+'.json'),JSON.stringify({...record,recordedAt:new Date().toISOString()},null,2)+'\n',{flag:'wx'});const state=read(join(directory,'factory.json'));state.referenceCritique={path:`visual-critiques/${record.id}.json`,hash:currentHash,disposition:record.disposition};writeFileSync(join(directory,'factory.json'),JSON.stringify(state,null,2)+'\n')}

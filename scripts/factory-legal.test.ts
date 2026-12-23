@@ -11,7 +11,7 @@ import {normalizeBusiness} from '../src/studio/data/normalize-business.ts'
 import {buildBusinessBriefing} from '../src/studio/data/business-briefing.ts'
 const root=process.cwd(),base=mkdtempSync(join(tmpdir(),'factory-legal-'))
 const brief=buildBusinessBriefing(normalizeBusiness({placeId:'legal',title:'Advocacia de teste',categories:['Advogado de família'],description:'Tema educativo: inventário'}))
-assert.equal(Object.keys(LEGAL_CONTEXT).length,10)
+assert.equal(Object.keys(LEGAL_CONTEXT).length,11)
 const missing=professionalBrief(brief)
 assert.equal(missing.confirmed.services.length,0);assert.equal(missing.confirmed.areas.length,0);assert(missing.pending.includes('Confirmar registration'))
 const profile:ProfessionalBrief={version:1,businessId:brief.businessId,fields:{},areas:[],services:[],credentials:[],media:[]}
@@ -46,4 +46,4 @@ recordLegalReview(approvedDir,withRisk,current);requireLegalApproval(approvedDir
 assert.throws(()=>recordLegalReview(approvedDir,withRisk,current),/EEXIST/)
 assert.throws(()=>recordLegalReview(approvedDir,{...withRisk,id:'old-policy',policyVersion:'old'},current),/atuais/)
 assert.throws(()=>requireLegalApproval(approvedDir,'changed'),/atuais/)
-console.log('factory-legal: PASS evidence states, ten discovery contexts, five legal paths, no inferred services, policy risks, pending/stale/role release gates; no legal compliance certification')
+console.log('factory-legal: PASS evidence states, eleven discovery contexts, five legal paths, no inferred services, policy risks, pending/stale/role release gates; no legal compliance certification')

@@ -20,9 +20,10 @@ mkdirSync(join(sandbox,'public/fonts'),{recursive:true});cpSync('public/fonts',j
 prepareFactory(sandbox,directory,{title:'Synthetic advocacia blocker fixture'})
 cpSync('scripts/fixtures/art-direction.json',join(directory,'ART-DIRECTION.json'))
 // This suite exercises legacy export/security compatibility; the strict new art gate is covered by factory-art.test.ts.
-const legacyState=JSON.parse(readFileSync(join(directory,'factory.json'),'utf8'));legacyState.referenceRequired=false;legacyState.artDirectionRequired=false;legacyState.legalReviewRequired=false;legacyState.contentMode='legacy-json';writeFileSync(join(directory,'factory.json'),JSON.stringify(legacyState))
+const legacyState=JSON.parse(readFileSync(join(directory,'factory.json'),'utf8'));delete legacyState.pipelineVersion;delete legacyState.commercialMatrixHash;delete legacyState.mapPolicyVersion;delete legacyState.mapScaffoldHash;legacyState.referenceRequired=false;legacyState.artDirectionRequired=false;legacyState.legalReviewRequired=false;legacyState.contentMode='legacy-json';writeFileSync(join(directory,'factory.json'),JSON.stringify(legacyState))
 writeFileSync(join(directory,'site/README.md'),readFileSync(join(directory,'site/README.md'),'utf8').replace(CONTENT_FREE_CONTRACT,CONTENT_CONTRACT))
 const site=join(directory,'site'),source=join(site,'src')
+cpSync('scripts/fixtures/LocationMap.tsx',join(source,'LocationMap.tsx'))
 writeFileSync(join(source,'App.tsx'),"import data from './content.json';import LocationMap from './LocationMap';import './styles.css';export default function App(){return <main><h1>{data.title}</h1><LocationMap address={data.address} embedUrl={data.embedUrl} timeoutMs={3000}/></main>}")
 writeFileSync(join(source,'styles.css'),'body{margin:0;font-family:Arial}');const content={title:'First editable title',address:'Fictional street, 10',embedUrl:'https://www.google.com/maps?q=Fictional%20street%2C%2010&output=embed'}
 writeFileSync(join(site,CONTENT_FILE),JSON.stringify(content));symlinkSync(join(root,'node_modules'),join(site,'node_modules'),'junction')

@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "commercial": "exports/central-sete-acabamento-20261221-v2",
+  "project": "landing-page-gallery",
+  "team": "soarees-projects",
+  "domain": "jurisatto.com.br",
+  "clients": [
+    { "slug": "acs-advocacia", "source": "exports/central-sete-acabamento-20261221-v2/acs-advocacia", "portfolio": true },
+    { "slug": "advogada-pinheiros", "source": "exports/central-sete-acabamento-20261221-v2/advogada-pinheiros", "portfolio": true },
+    { "slug": "advogado-zona-norte-sp", "source": "exports/central-sete-acabamento-20261221-v2/advogado-zona-norte-sp", "portfolio": true },
+    { "slug": "debora-roman-advogada", "source": "exports/central-sete-acabamento-20261221-v2/debora-roman-advogada", "portfolio": true },
+    { "slug": "fernandes-augusto", "source": "exports/central-sete-acabamento-20261221-v2/fernandes-augusto", "portfolio": true },
+    { "slug": "jacinto-piovesan", "source": "exports/central-sete-acabamento-20261221-v2/jacinto-piovesan", "portfolio": true },
+    { "slug": "larissa-oliveira-advocacia", "source": "exports/central-sete-acabamento-20261221-v2/larissa-oliveira-advocacia", "portfolio": true },
+    { "slug": "margarete-advocacia", "source": "exports/central-sete-acabamento-20261221-v2/margarete-advocacia", "portfolio": true },
+    { "slug": "marleide-advocacia", "source": "exports/central-sete-acabamento-20261221-v2/marleide-advocacia", "portfolio": true },
+    { "slug": "matheus-william-advocacia", "source": "exports/central-sete-acabamento-20261221-v2/matheus-william-advocacia", "portfolio": true },
+    { "slug": "santos-yazaki", "source": "exports/central-sete-acabamento-20261221-v2/santos-yazaki", "portfolio": true },
+    { "slug": "vg-advocacia-e-consultoria-juridica-advo", "source": "exports/central-sete-acabamento-20261221-v2/vg-advocacia-e-consultoria-juridica-advo", "portfolio": true }
+  ]
+}

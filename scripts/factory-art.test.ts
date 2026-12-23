@@ -13,7 +13,7 @@ import {exportPreview} from './lib/factory-batch.ts'
 const dir=join(mkdtempSync(join(tmpdir(),'factory-art-')),'run')
 prepareFactory(process.cwd(),dir,{title:'Synthetic advocacia art-contract fixture'})
 // This suite isolates the existing art gate. Mandatory reference critique is tested in factory-references.
-const isolatedState=read(join(dir,'factory.json'));isolatedState.referenceRequired=false;writeFileSync(join(dir,'factory.json'),JSON.stringify(isolatedState))
+const isolatedState=read(join(dir,'factory.json'));isolatedState.referenceRequired=false;delete isolatedState.pipelineVersion;writeFileSync(join(dir,'factory.json'),JSON.stringify(isolatedState))
 assert(factoryPrompt(dir).includes('ART-DIRECTION.json'));assert(factoryPrompt(dir).includes('Conteúdo curto não reduz a ambição visual'))
 assert.throws(()=>validateArtDirection(dir),/ausente/)
 writeFileSync(join(dir,'ART-DIRECTION.json'),JSON.stringify({version:1,concept:{thesis:'premium'}}));assert.throws(()=>validateArtDirection(dir),/incompleta/)

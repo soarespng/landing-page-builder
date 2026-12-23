@@ -33,7 +33,7 @@ export function repeatedComposition(signature:CompositionSignature,history:Retur
 }
 export function recordGenerationHistory(root:string,directory:string,currentHash:string){
  const state=read(join(directory,'factory.json'))
- if(state.pipelineVersion!==2||state.generation.status!=='completed'||state.qa?.status!=='PASS'||state.qa.hash!==currentHash)return
+ if(!(state.pipelineVersion>=2)||state.generation.status!=='completed'||state.qa?.status!=='PASS'||state.qa.hash!==currentHash)return
  const signature=safeSignature(read(join(directory,'GENERATION-TRACE.json')).compositionSignature)
  const folder=join(root,'clients','_composition-history');mkdirSync(folder,{recursive:true})
  // One entry per run, updated after refinement; path is a one-way key and is never in the payload.

@@ -2,30 +2,63 @@ import {readFileSync,writeFileSync,existsSync,mkdirSync} from 'node:fs'
 import {join,dirname} from 'node:path'
 import {createHash} from 'node:crypto'
 import {requireReferenceCritique} from './visual-references.ts'
+import {validateV4Direction} from './visual-quality-v4.ts'
+import {validateV5Direction} from './visual-quality-v5.ts'
 
 const read=(file:string)=>JSON.parse(readFileSync(file,'utf8').replace(/^\uFEFF/,''))
 const sha=(value:string|Buffer)=>createHash('sha256').update(value).digest('hex')
 export const ART_FILE='ART-DIRECTION.json'
 export const ART_CRITERIA=['identity','composition','hierarchy','visualResources','typography','rhythm','coherence','originality','finish','segmentFit'] as const
-export const ART_CONTRACT=`Antes de escrever React/CSS, grave ART-DIRECTION.json com version:1; concept:{thesis,visitorScene,memorableElement}; visual:{medium,meaning,implementation,provenance}; composition:{opening,readingOrder,interaction}; typography:{display,body,reason}; palette:[{role,color,reason}]; rhythm:[{region,treatment,transition}]; responsive:{desktop,tablet,mobile}; references:[{source,influence,notCopied}] (pode ser vazio sem pesquisa); rejectedAlternatives:[string]. Strings devem explicar decisões concretas, não rótulos como premium/minimalista. Não há estrutura de seções obrigatória. O plano fica privado e orienta a implementação e a revisão das capturas.`
+const artGroups={concept:['thesis','visitorScene','memorableElement'],visual:['medium','meaning','implementation','provenance'],composition:['opening','readingOrder','interaction'],typography:['display','body','reason'],responsive:['desktop','tablet','mobile']}
+const artLists={palette:['role','color','reason'],rhythm:['region','treatment','transition']}
+const referenceFields=['source','influence','notCopied']
+const minimumDecisionLength=12
+export const ART_CONTRACT=`Antes de escrever React/CSS, grave ${ART_FILE} com version:1; ${Object.entries(artGroups).map(([group,keys])=>group+':{'+keys.join(',')+'}').join('; ')}; ${Object.entries(artLists).map(([group,keys])=>group+':[{'+keys.join(',')+'}]').join('; ')}; references:[{${referenceFields.join(',')}}] (pode ser vazio); rejectedAlternatives:[string]. composition.readingOrder é uma string na ordem de leitura; use frases ou uma sequência separada por setas. Decisões textuais exigem pelo menos ${minimumDecisionLength} caracteres, com exceção dos rótulos de região e papel da cor na V3. Use cores #rrggbb. O plano privado orienta a implementação e a revisão das capturas.`
 
-function text(value:unknown,path:string){if(typeof value!=='string'||value.trim().length<12)throw Error('Direção de arte incompleta: '+path)}
-export function validateArtDirection(directory:string){
-  const file=join(directory,ART_FILE)
-  if(!existsSync(file))throw Error('Direção de arte ausente: '+ART_FILE)
-  const d=read(file)
-  if(d.version!==1)throw Error('Versão da direção de arte inválida.')
-  const groups:Record<string,string[]>={concept:['thesis','visitorScene','memorableElement'],visual:['medium','meaning','implementation','provenance'],composition:['opening','readingOrder','interaction'],typography:['display','body','reason'],responsive:['desktop','tablet','mobile']}
-  for(const [group,keys] of Object.entries(groups))for(const key of keys)text(d[group]?.[key],`${group}.${key}`)
-  for(const [field,keys] of Object.entries({palette:['role','color','reason'],rhythm:['region','treatment','transition']})){
-    if(!Array.isArray(d[field])||!d[field].length)throw Error('Direção de arte incompleta: '+field)
-    for(const item of d[field])for(const key of keys){if(key==='color'){if(typeof item.color!=='string'||!/^#[0-9a-f]{6}$/i.test(item.color))throw Error('Cor deve ser hexadecimal #rrggbb.')}else text(item[key],field+'.'+key)}
+export function normalizeArtDirection(candidate:any){
+  const order=candidate?.composition?.readingOrder,regions=candidate?.composition?.regions
+  if(!Array.isArray(order)||!Array.isArray(regions)||order.length!==regions.length||
+    !order.every((name,index)=>typeof name==='string'&&name.trim()&&name===regions[index]?.region)||
+    new Set(order).size!==order.length)return candidate
+  return {...candidate,composition:{...candidate.composition,readingOrder:order.join(' → ')}}
+}
+
+export function artDirectionIssues(directory:string,d:any):string[]{
+  const issues:string[]=[]
+  const add=(message:string)=>{issues.push(message)}
+  const state=existsSync(join(directory,'factory.json'))?read(join(directory,'factory.json')):{}
+  const check=(value:unknown,path:string)=>{
+    if(typeof value!=='string'||value.trim().length<minimumDecisionLength)add('Direção de arte incompleta: '+path)
   }
-  if(!Array.isArray(d.references))throw Error('Referências devem registrar origem/influência ou lista vazia.')
-  for(const r of d.references)for(const key of ['source','influence','notCopied'])text(r[key],'references.'+key)
-  if(!Array.isArray(d.rejectedAlternatives)||!d.rejectedAlternatives.length)throw Error('Documente alternativas recusadas.')
-  for(const r of d.rejectedAlternatives)text(r,'rejectedAlternatives')
-  return {result:'PASS',hash:sha(readFileSync(file)),scope:'decision-record-shape-only',aestheticApproval:false}
+  if(d?.version!==1)add('Versão da direção de arte inválida.')
+  for(const [group,keys] of Object.entries(artGroups))for(const key of keys)check(d?.[group]?.[key],group+'.'+key)
+  for(const [field,keys] of Object.entries(artLists)){
+    const items=d?.[field]
+    if(!Array.isArray(items)||!items.length){add('Direção de arte incompleta: '+field);continue}
+    for(const [index,item] of items.entries())for(const key of keys){
+      const path=field+'['+index+'].'+key
+      if(key==='color'){
+        if(typeof item?.color!=='string'||!/^#[0-9a-f]{6}$/i.test(item.color))add(path+': Cor deve ser hexadecimal #rrggbb.')
+      }else if(state.pipelineVersion===3&&['role','region'].includes(key)){
+        if(typeof item?.[key]!=='string'||!item[key].trim())add(path+': Rótulo visual ausente.')
+      }else check(item?.[key],path)
+    }
+  }
+  if(!Array.isArray(d?.references))add('Referências devem registrar origem/influência ou lista vazia.')
+  else for(const [index,r] of d.references.entries())for(const key of referenceFields)check(r?.[key],'references['+index+'].'+key)
+  if(!Array.isArray(d?.rejectedAlternatives)||!d.rejectedAlternatives.length)add('Documente alternativas recusadas.')
+  else for(const [index,r] of d.rejectedAlternatives.entries())check(r,'rejectedAlternatives['+index+']')
+  if(state.visualQualityVersion>=4)validateV4Direction(d,add)
+  if(state.visualQualityVersion===5)validateV5Direction(d,existsSync(join(directory,'VISUAL-ASSETS.json'))?read(join(directory,'VISUAL-ASSETS.json')).assets:[],add)
+  return issues
+}
+
+export function validateArtDirection(directory:string,candidate?:unknown){
+  const file=join(directory,ART_FILE)
+  if(candidate===undefined&&!existsSync(file))throw Error('Direção de arte ausente: '+ART_FILE)
+  const issues=artDirectionIssues(directory,candidate===undefined?read(file):candidate)
+  if(issues.length)throw Error(issues.join('\n'))
+  return {result:'PASS',hash:sha(candidate===undefined?readFileSync(file):JSON.stringify(candidate)),scope:'decision-record-shape-only',aestheticApproval:false}
 }
 
 /** Evidence-bound review; software verifies provenance/freshness, never claims to see aesthetic quality. */
@@ -54,6 +87,7 @@ export function validateArtReview(directory:string,record:any,currentHash:string
 }
 export function recordArtReview(directory:string,record:any,currentHash:string){
   validateArtReview(directory,record,currentHash)
+  if(read(join(directory,'factory.json')).pipelineVersion>=2&&record.decision==='approve')requireReferenceCritique(directory,currentHash)
   const folder=join(directory,'art-reviews');mkdirSync(folder,{recursive:true})
   const file=join(folder,record.id+'.json')
   writeFileSync(file,JSON.stringify({...record,recordedAt:new Date().toISOString()},null,2)+'\n',{flag:'wx'})

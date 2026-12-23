@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "billingMode": "unknown",
+  "rates": [
+    {
+      "provider": "openai",
+      "model": "gpt-6-astra",
+      "effectiveAt": "2026-11-11",
+      "source": "https://developers.openai.com/api/docs/models/gpt-6-astra",
+      "currency": "USD",
+      "input": 10,
+      "cachedInput": 1,
+      "output": 50,
+      "scenario": "Standard short-context API-equivalent scenario only. Long-context (>272k per request), fast/service tiers, cache writes and additional services excluded; CLI cumulative turn input is not a per-request context length. Never treat as a subscription invoice.",
+      "additionalModalities": []
+    }
+  ]
+}

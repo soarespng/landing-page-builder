@@ -1,3 +1,4 @@
+import {describeRun,runDiagnostics} from './lib/run-evidence.ts'
 import {referenceFixture,completeReferenceFixture} from './fixtures/reference-fixture.ts'
 import assert from 'node:assert/strict'
 import {mkdtempSync,mkdirSync,writeFileSync,cpSync,existsSync,readFileSync} from 'node:fs'
@@ -12,7 +13,7 @@ const input=join(root,'input.json');writeFileSync(input,JSON.stringify({title:'A
 const fixture=join(root,'fixture');mkdirSync(join(fixture,'src'),{recursive:true});writeFileSync(join(fixture,'src/App.tsx'),'export default function App(){return <h1>Teste</h1>}');writeFileSync(join(fixture,'src/styles.css'),'body{margin:0}');writeFileSync(join(fixture,'src/content.json'),'{}')
 let active=0,peak=0,builds=0,qas=0,fail=true
 // These mock jobs model legacy imported deliveries. New direction/capture gates are tested separately, with no fake aesthetic proof.
-function legacyFixture(dir:string){const state=read(join(dir,'factory.json'));state.referenceRequired=false;state.artDirectionRequired=false;state.legalReviewRequired=false;writeFileSync(join(dir,'factory.json'),JSON.stringify(state))}
+function legacyFixture(dir:string){const state=read(join(dir,'factory.json'));delete state.pipelineVersion;delete state.commercialMatrixHash;state.referenceRequired=false;state.artDirectionRequired=false;state.legalReviewRequired=false;writeFileSync(join(dir,'factory.json'),JSON.stringify(state))}
 const dependencies={build:async(_root:string,dir:string)=>{legacyFixture(dir);active++;peak=Math.max(peak,active);builds++;await new Promise(r=>setTimeout(r,15));active--;if(fail&&dir.endsWith('bad')){fail=false;throw Error('build failure isolated')};mkdirSync(join(dir,'site/dist'),{recursive:true});cpSync(join(dir,'site/index.html'),join(dir,'site/dist/index.html'));return {result:'PASS'}},qa:async(dir:string,label:string)=>{qas++;const output=join(dir,'qa',label);mkdirSync(output,{recursive:true});const report={result:'PASS',hash:siteHash(dir),views:[]};writeFileSync(join(output,'report.json'),JSON.stringify(report));return report}}
 const jobs=[{id:'a',client:'test',run:'good',input,existingSite:fixture},{id:'b',client:'test',run:'bad',input,existingSite:fixture}]
 const batch=initBatch(root,{id:'test-batch',jobs,budget:{maxDeployCalls:1}});assert.throws(()=>initBatch(root,{id:'test-batch',jobs}),/existente/)
@@ -24,13 +25,41 @@ await assert.rejects(()=>retryJob(batch,'b','build'),/etapa falha/)
 const job=state.jobs[0]
 const approval={job:'a',hash:siteHash(job.directory),decision:'approve',reviewer:'test-only',observations:'Mock visual approval; not an actual design assessment.',findings:[],factualChecked:true,privacyChecked:true,unofficialDemoChecked:true}
 await assert.rejects(()=>recordReview(batch,{...approval,hash:'stale'}),/hash atuais/)
+const manifest=join(job.directory,'factory.json'), legacyRecord=readFileSync(manifest)
+const withCommercial={...JSON.parse(legacyRecord.toString()),commercialMatrixHash:createHash('sha256').update(readFileSync(join(job.directory,'COMMERCIAL-MATRIX.json'))).digest('hex')}
+writeFileSync(manifest,JSON.stringify(withCommercial))
+await assert.rejects(()=>recordReview(batch,approval),/Cobertura comercial pendente/)
+writeFileSync(manifest,legacyRecord)
 await recordReview(batch,approval)
+const approvedEvidence=runDiagnostics(root,job.directory)[0]
+assert.equal(approvedEvidence.execution.origin,'imported-existing')
+assert.equal(approvedEvidence.stages.commercialReview.status,'passed')
+assert.equal(approvedEvidence.stages.professionalApproval.status,'not-applicable')
+assert(approvedEvidence.stages.professionalApproval.reason)
+assert.equal(approvedEvidence.stages.publicationAuthorization.status,'pending')
 let deployCalls=0
 const auth={job:'a',hash:approval.hash,mode:'preview',authorized:true,authorizedBy:'test-only',note:'mock only',scope:'test',projectId:'prj_a',orgId:'team_a'}
 const deploy={command:['fake-vercel'],verify:async()=>{},run:async(_command:any,args:any,opts:any)=>{deployCalls++;assert(!args.includes('--prod'));assert(args.includes('--target=preview'));assert.equal(opts.env.VERCEL_PROJECT_ID,'prj_a');assert(args.includes('--scope'));return {stdout:'https://isolated-test.vercel.app'}}}
 await assert.rejects(()=>publishJob(root,batch,'a',{...auth,mode:'production'},deploy),/Autorização/)
+await assert.rejects(()=>publishJob(root,batch,'a',{},deploy),/Autorização/)
+assert.equal(deployCalls,0)
+assert.equal(runDiagnostics(root,job.directory)[0].stages.publicationAuthorization.status,'pending')
 await publishJob(root,batch,'a',auth,deploy);await publishJob(root,batch,'a',auth,deploy);assert.equal(deployCalls,1)
 state=read(join(batch,'batch.json'));const delivery=state.jobs[0].stages.export.result
+const publishedEvidence=runDiagnostics(root,job.directory)[0]
+assert.equal(publishedEvidence.stages.commercialExport.status,'passed')
+assert.equal(publishedEvidence.stages.publicationAuthorization.status,'passed')
+assert.equal(publishedEvidence.stages.publication.status,'passed')
+const changedApp=join(job.directory,'site/src/App.tsx')
+const originalApp=readFileSync(changedApp)
+writeFileSync(changedApp,Buffer.concat([originalApp,Buffer.from('\n// changed after approval')]))
+const stale=describeRun(job.directory,{job:state.jobs[0],artifact:join(batch,'batch.json')})
+assert.equal(stale.stages.commercialReview.status,'pending')
+assert.equal(stale.stages.technicalQA.status,'pending')
+assert.equal(stale.stages.commercialExport.status,'pending')
+assert.equal(stale.stages.publicationAuthorization.status,'pending')
+assert.equal(stale.stages.publication.status,'pending')
+writeFileSync(changedApp,originalApp)
 assert(!existsSync(join(delivery.payload,'entrada.json')));assert(readFileSync(join(delivery.payload,'index.html'),'utf8').includes('Demonstração não oficial'))
 const poison=join(job.directory,'site/public/.env');writeFileSync(poison,'SECRET=value');const secretJob={...state.jobs[0],validatedHash:siteHash(job.directory),review:{...approval,hash:siteHash(job.directory)}};assert.throws(()=>exportPreview(secretJob),/sensível/)
 const fix=state.jobs[1];await recordReview(batch,{job:'b',hash:siteHash(fix.directory),decision:'fix',reviewer:'test-only',observations:'Concrete synthetic finding',findings:[{viewport:390,location:'hero',problem:'small type',impact:'hard to read'}]})

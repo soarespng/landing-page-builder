@@ -1,0 +1,6 @@
+Source: https://unsplash.com/license
+Verified: 2026-11-10
+
+Unsplash License permits downloading and using these photographs, including commercial use. Attribution is appreciated; this project retains it. Do not sell unmodified copies or compile a competing image service. Subject/property/trademark rights require separate consideration. These files are contextual architectural illustrations, never the client's professional premises or staff.
+
+This record summarizes provenance; authoritative license and photographer pages remain linked in catalog.json. It does not certify all third-party rights or authorize misrepresentation.

@@ -1,0 +1,75 @@
+import assert from 'node:assert/strict'
+import {cpSync, mkdirSync, mkdtempSync, writeFileSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {buildFactory, prepareFactory, read, siteHash} from './lib/factory.ts'
+import {describeRun, recordDraftExport, runDiagnostics} from './lib/run-evidence.ts'
+import {referenceFixture} from './fixtures/reference-fixture.ts'
+
+const root = mkdtempSync(join(tmpdir(),'factory-evidence-'))
+mkdirSync(join(root,'public'),{recursive:true})
+cpSync('public/fonts',join(root,'public/fonts'),{recursive:true})
+referenceFixture(root)
+const input = {title:'Advocacia de teste',placeId:'trace-fixture'}
+const draft = join(root,'clients','fixture','runs','assisted')
+prepareFactory(root,draft,input)
+const manifest = join(draft,'factory.json')
+const original = read(manifest)
+const initial = describeRun(draft)
+assert.equal(initial.execution.origin,'preparation')
+assert.equal(initial.stages.generation.status,'pending')
+assert.equal(initial.stages.planning.status,'pending')
+assert.equal(initial.stages.commercialReview.status,'pending')
+
+const app = join(draft,'site/src/App.tsx')
+writeFileSync(app,'export default function App(){return <h1>Local draft</h1>}')
+assert.equal(describeRun(draft).execution.origin,'direct-authorship')
+assert.deepEqual(read(manifest),original)
+assert.equal(describeRun(draft).stages.technicalQA.status,'pending')
+
+const archive = join(draft,'projeto.zip')
+const zip = Buffer.from('UEsDBBQAAAAAACcFcl3uQOUFBwAAAAcAAAAHAAAAQXBwLnRzeGZpeHR1cmVQSwECFAAUAAAAAAAnBXJd7kDlBQcAAAAHAAAABwAAAAAAAAAAAAAAgAEAAAAAQXBwLnRzeFBLBQYAAAAAAQABADUAAAAsAAAAAAA=','base64')
+writeFileSync(archive,zip)
+assert.equal(describeRun(draft).draftExports[0].status,'pending')
+const receipt = recordDraftExport(draft,archive)
+assert.deepEqual(recordDraftExport(draft,archive),receipt)
+const delivered = describeRun(draft)
+assert.equal(delivered.draftExports[0].status,'passed')
+assert.equal(delivered.stages.commercialExport.status,'pending')
+assert.equal(delivered.stages.commercialReview.status,'pending')
+assert.equal(delivered.stages.publicationAuthorization.status,'pending')
+assert.equal(delivered.stages.publication.status,'pending')
+writeFileSync(archive,Buffer.concat([zip,Buffer.from('changed bytes')]))
+assert.equal(describeRun(draft).draftExports[0].status,'failed')
+writeFileSync(archive,zip)
+writeFileSync(app,'export default function App(){return <h1>Changed draft</h1>}')
+assert.equal(describeRun(draft).draftExports[0].status,'pending')
+const outside = join(root,'outside.zip')
+writeFileSync(outside,zip)
+assert.throws(()=>recordDraftExport(draft,outside),/inside the run/)
+await assert.rejects(()=>buildFactory(root,draft),/Direção de arte/)
+assert.equal(read(manifest).authorship.origin,'direct-authorship')
+assert.equal(describeRun(draft).stages.build.status,'failed')
+
+const auto = join(root,'clients','fixture','runs','automatic')
+prepareFactory(root,auto,input)
+writeFileSync(join(auto,'site/src/App.tsx'),'export default function App(){return <h1>Automatic fixture</h1>}')
+const hash = siteHash(auto)
+const report = 'qa/fixture/report.json'
+mkdirSync(join(auto,'qa/fixture'),{recursive:true})
+writeFileSync(join(auto,report),JSON.stringify({result:'PASS',hash}))
+const autoManifest = join(auto,'factory.json')
+const state = read(autoManifest)
+Object.assign(state,{generation:{status:'completed'},build:{result:'PASS',hash},qa:{status:'PASS',hash,report}})
+writeFileSync(autoManifest,JSON.stringify(state))
+const automatic = runDiagnostics(root,auto)[0]
+assert.equal(automatic.execution.origin,'automatic')
+assert.equal(automatic.stages.generation.status,'passed')
+assert.equal(automatic.stages.technicalQA.status,'passed')
+assert.equal(automatic.stages.visualCritique.status,'pending')
+assert.equal(automatic.stages.professionalApproval.status,'pending')
+assert.equal(automatic.stages.commercialReview.status,'pending')
+for(const entry of Object.values(automatic.stages))if(entry.status==='not-applicable')assert(entry.reason)
+writeFileSync(join(auto,report),JSON.stringify({result:'FAIL',hash}))
+assert.equal(describeRun(auto).stages.technicalQA.status,'failed')
+console.log('run-evidence: PASS prepared/direct/automatic, historical ZIP, draft integrity and technical QA')

@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "file": "visual-assets/context/architectural-light.jpg",
+      "target": "architectural-light.jpg",
+      "sourceUrl": "https://unsplash.com/photos/a-modern-building-displays-concrete-staircases-and-windows-v7ZC8XrxMxU",
+      "author": "Diljot Singh",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "verifiedAt": "2026-11-10",
+      "usage": "Fotografia contextual ilustrativa da Scott Library, York University, Canadá. Luz, conexões e percursos; nunca sede, equipe ou instalação do cliente. Integrar apenas quando coerente com conceito, com indicação ilustrativa e autoria.",
+      "alt": "Percursos e escadas entre planos de concreto iluminados por luz natural",
+      "kind": "context",
+      "areas": [
+        "all"
+      ],
+      "fit": "concept-only",
+      "region": "Designer escolhe; candidata a composição editorial com percurso e profundidade",
+      "resolution": {
+        "width": 2200,
+        "height": 3300
+      },
+      "restrictions": [
+        "Foto ilustrativa; não é instalação do cliente",
+        "Não identificar pessoas como equipe",
+        "Preservar licença e autoria"
+      ]
+    },
+    {
+      "file": "visual-assets/context/revisao-documentos.jpg",
+      "target": "revisao-documentos.jpg",
+      "sourceUrl": "https://unsplash.com/photos/two-people-reviewing-documents-at-a-table-MhqUBTxQ3Hw",
+      "author": "Olena Kholina",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "verifiedAt": "2026-11-24",
+      "usage": "Ilustra a leitura de documentos na abordagem. Legenda ilustrativa, sem associar pessoas ou local ao cliente.",
+      "alt": "Pessoas revisam documentos em uma mesa",
+      "kind": "context"
+    },
+    {
+      "file": "visual-assets/context/conversa-profissional.jpg",
+      "target": "conversa-profissional.jpg",
+      "sourceUrl": "https://unsplash.com/photos/woman-gesturing-while-talking-to-two-people-bCdAVooTNm0",
+      "author": "Wafiq Raza",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "verifiedAt": "2026-11-24",
+      "usage": "Ilustra uma conversa em contexto profissional. Não representa o profissional, sua equipe, clientes ou instalações.",
+      "alt": "Pessoas conversam e uma delas gesticula",
+      "kind": "context"
+    },
+    {
+      "file": "visual-assets/context/organizing-notes.jpg",
+      "target": "organizing-notes.jpg",
+      "sourceUrl": "https://unsplash.com/photos/hand-writing-a-checklist-in-a-notebook-TB7aNN4blTQ",
+      "author": "Jakub Żerdzicki",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "verifiedAt": "2026-11-11",
+      "usage": "Mãos organizando anotações: candidata para explicar preparação de um relato ou reunião de informações. Não é profissional, cliente, equipe ou espaço real do escritório. Usar somente se a composição demonstrar essa função, com legenda ilustrativa; não apenas como imagem sofisticada de trabalho.",
+      "alt": "Mão registrando itens em um caderno de anotações",
+      "kind": "context",
+      "areas": [
+        "trabalhista",
+        "familia",
+        "civil",
+        "contratual"
+      ],
+      "generic": true,
+      "fit": "narrative",
+      "subject": "Anotações e materiais de trabalho",
+      "series": "work-notes",
+      "moments": [
+        "middle",
+        "support"
+      ],
+      "crop": "Preservar mão e caderno no recorte. No mobile, manter a ação de registrar em vez de isolar o papel.",
+      "region": "Preparação de informações ou visualização do relato; escolha livre se pertinente",
+      "resolution": {
+        "width": 2000,
+        "height": 1125
+      },
+      "restrictions": [
+        "Ilustrativa, não representa profissional ou cliente real",
+        "Não atribuir as anotações a um caso real",
+        "Preservar origem e autoria"
+      ]
+    }
+  ]
+}

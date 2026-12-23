@@ -1,0 +1,516 @@
+{
+  "version": 1,
+  "candidates": [
+    {
+      "file": "visual-assets/context/pexels-4623344.jpg",
+      "target": "pexels-4623344.jpg",
+      "sourceUrl": "https://www.pexels.com/photo/people-having-a-conversation-at-work-4623344/",
+      "author": "Ketut Subiyanto",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "verifiedAt": "2026-12-09",
+      "usage": "Conversa de trabalho ilustrativa, sem representar equipe ou local do cliente.",
+      "alt": "Pessoas conversam em uma reunião de trabalho",
+      "kind": "context",
+      "areas": [
+        "empresarial",
+        "trabalhista",
+        "civil"
+      ],
+      "generic": true,
+      "fit": "narrative",
+      "subject": "Discussão de trabalho em grupo",
+      "series": "pexels-4623344",
+      "moments": [
+        "opening",
+        "middle"
+      ],
+      "crop": "Preservar a conversa entre pessoas.",
+      "region": "Livre",
+      "sha256": "5ca6b804f5e2e70f24cac28db3b9f39169b214314d42fc5df5780158361cabaa",
+      "resolution": {
+        "width": 1800,
+        "height": 1170
+      }
+    },
+    {
+      "file": "visual-assets/context/pexels-9052581.jpg",
+      "target": "pexels-9052581.jpg",
+      "sourceUrl": "https://www.pexels.com/photo/man-and-woman-having-conversation-at-the-office-9052581/",
+      "author": "SHVETS production",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "verifiedAt": "2026-12-09",
+      "usage": "Conversa profissional ilustrativa, sem representar equipe ou local do cliente.",
+      "alt": "Duas pessoas conversam em um ambiente profissional",
+      "kind": "context",
+      "areas": [
+        "empresarial",
+        "trabalhista",
+        "civil"
+      ],
+      "generic": true,
+      "fit": "narrative",
+      "subject": "Diálogo profissional",
+      "series": "pexels-9052581",
+      "moments": [
+        "opening",
+        "middle"
+      ],
+      "crop": "Preservar o diálogo entre as pessoas.",
+      "region": "Livre",
+      "sha256": "89034bda3a00f92004c5d22fcfdcf0f76081b6fa27fc0acb94ff71cc54ccb755",
+      "resolution": {
+        "width": 1800,
+        "height": 1200
+      }
+    },
+    {
+      "file": "visual-assets/context/pexels-8837579.jpg",
+      "target": "pexels-8837579.jpg",
+      "sourceUrl": "https://www.pexels.com/photo/people-sitting-and-talking-in-an-office-8837579/",
+      "author": "ANTONI SHKRABA production",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "verifiedAt": "2026-12-09",
+      "usage": "Diálogo ilustrativo, sem representar pessoas ou local do cliente.",
+      "alt": "Duas pessoas conversam sentadas",
+      "kind": "context",
+      "areas": [
+        "familia",
+        "civil",
+        "trabalhista"
+      ],
+      "generic": true,
+      "fit": "narrative",
+      "subject": "Diálogo entre duas pessoas",
+      "series": "pexels-8837579",
+      "moments": [
+        "opening",
+        "middle"
+      ],
+      "crop": "Preservar ambas as pessoas e o contexto.",
+      "region": "Livre",
+      "sha256": "7605fe5ba4365a74da0c849829764c039a4509a55b3c23f6ed83f3b318604869",
+      "resolution": {
+        "width": 1800,
+        "height": 1200
+      }
+    },
+    {
+      "file": "visual-assets/context/pexels-7414937.jpg",
+      "target": "pexels-7414937.jpg",
+      "sourceUrl": "https://www.pexels.com/photo/a-family-having-a-conversation-in-front-of-an-agent-7414937/",
+      "author": "MART PRODUCTION",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "verifiedAt": "2026-12-09",
+      "usage": "Conversa familiar ilustrativa; a cena original retrata encontro imobiliário, não representa cliente ou escritório real.",
+      "alt": "Uma família conversa com outra pessoa em um ambiente interno",
+      "kind": "context",
+      "areas": [
+        "familia",
+        "civil",
+        "contratual"
+      ],
+      "generic": true,
+      "fit": "narrative",
+      "subject": "Família em conversa",
+      "series": "pexels-7414937",
+      "moments": [
+        "opening",
+        "middle"
+      ],
+      "crop": "Preservar contexto familiar sem sugerir atendimento real.",
+      "region": "Livre",
+      "sha256": "6122499f8531b84170d29b0736766149773cf8c331187882e5dfe095cb982a24",
+      "resolution": {
+        "width": 1800,
+        "height": 1200
+      }
+    },
+    {
+      "file": "visual-assets/context/pexels-8056990.jpg",
+      "target": "pexels-8056990.jpg",
+      "sourceUrl": "https://www.pexels.com/photo/elderly-man-and-woman-talking-together-8056990/",
+      "author": "Pavel Danilyuk",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "verifiedAt": "2026-12-09",
+      "usage": "Conversa familiar ilustrativa; não representa pessoas ou instalações do cliente.",
+      "alt": "Pessoa idosa conversa com outra pessoa à mesa",
+      "kind": "context",
+      "areas": [
+        "familia",
+        "previdenciario",
+        "civil"
+      ],
+      "generic": true,
+      "fit": "narrative",
+      "subject": "Conversa entre gerações",
+      "series": "pexels-8056990",
+      "moments": [
+        "opening",
+        "middle"
+      ],
+      "crop": "Preservar as pessoas e o contexto da conversa.",
+      "region": "Livre",
+      "sha256": "98b0f244a57e07c3cc33ae4d1f0f0f005d12d9eeea252c0e076a492b7a09b164",
+      "resolution": {
+        "width": 1800,
+        "height": 1202
+      }
+    },
+    {
+      "file": "visual-assets/context/pexels-6950731.jpg",
+      "target": "pexels-6950731.jpg",
+      "sourceUrl": "https://www.pexels.com/photo/elderly-people-talking-to-each-other-6950731/",
+      "author": "Kampus Production",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "verifiedAt": "2026-12-09",
+      "usage": "Convivência ilustrativa; não representa pessoas ou instalações do cliente.",
+      "alt": "Pessoas idosas conversam em um ambiente interno",
+      "kind": "context",
+      "areas": [
+        "familia",
+        "previdenciario",
+        "civil"
+      ],
+      "generic": true,
+      "fit": "narrative",
+      "subject": "Conversa entre pessoas idosas",
+      "series": "pexels-6950731",
+      "moments": [
+        "opening",
+        "middle"
+      ],
+      "crop": "Preservar o grupo e o contexto da conversa.",
+      "region": "Livre",
+      "sha256": "7385a213f4565d4da66a2b8bbe04d80fff19f0feb537b155adacc7fe76c16ab2",
+      "resolution": {
+        "width": 1800,
+        "height": 1202
+      }
+    },
+    {
+      "file": "visual-assets/context/pexels-8068759.jpg",
+      "target": "pexels-8068759.jpg",
+      "sourceUrl": "https://www.pexels.com/photo/man-and-woman-looking-at-the-document-8068759/",
+      "author": "RDNE Stock project",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "verifiedAt": "2026-12-08",
+      "usage": "Reunião profissional ilustrativa; não representa pessoas ou instalações do cliente.",
+      "alt": "Pessoas examinam um documento em uma reunião profissional",
+      "kind": "context",
+      "areas": [
+        "empresarial",
+        "civil",
+        "trabalhista"
+      ],
+      "generic": true,
+      "fit": "narrative",
+      "subject": "Análise documental em reunião",
+      "series": "pexels-8068759",
+      "moments": [
+        "middle",
+        "support"
+      ],
+      "crop": "Preservar o documento e o contexto.",
+      "region": "Livre",
+      "resolution": {
+        "width": 1800,
+        "height": 1200
+      }
+    },
+    {
+      "file": "visual-assets/context/pexels-8297652.jpg",
+      "target": "pexels-8297652.jpg",
+      "sourceUrl": "https://www.pexels.com/photo/business-people-discussing-about-documents-8297652/",
+      "author": "Mikhail Nilov",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "verifiedAt": "2026-12-08",
+      "usage": "Análise documental ilustrativa; não representa profissionais ou clientes reais.",
+      "alt": "Duas pessoas discutem documentos",
+      "kind": "context",
+      "areas": [
+        "empresarial",
+        "contratual",
+        "civil"
+      ],
+      "generic": true,
+      "fit": "narrative",
+      "subject": "Discussão de documentos",
+      "series": "pexels-8297652",
+      "moments": [
+        "middle",
+        "support"
+      ],
+      "crop": "Preservar o gesto de leitura.",
+      "region": "Livre",
+      "resolution": {
+        "width": 1800,
+        "height": 1200
+      }
+    },
+    {
+      "file": "visual-assets/context/pexels-8112166.jpg",
+      "target": "pexels-8112166.jpg",
+      "sourceUrl": "https://www.pexels.com/photo/clients-and-lawyer-in-an-office-8112166/",
+      "author": "Pavel Danilyuk",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "verifiedAt": "2026-12-08",
+      "usage": "Encontro profissional ilustrativo; não representa equipe, clientes ou instalações reais.",
+      "alt": "Pessoas reunidas para conversar sobre documentos",
+      "kind": "context",
+      "areas": [
+        "familia",
+        "civil",
+        "contratual"
+      ],
+      "generic": true,
+      "fit": "narrative",
+      "subject": "Conversa profissional com documentos",
+      "series": "pexels-8112166",
+      "moments": [
+        "middle",
+        "support"
+      ],
+      "crop": "Preservar o contexto da conversa.",
+      "region": "Livre",
+      "resolution": {
+        "width": 1800,
+        "height": 1202
+      }
+    },
+    {
+      "file": "visual-assets/context/pexels-7841473.jpg",
+      "target": "pexels-7841473.jpg",
+      "sourceUrl": "https://www.pexels.com/photo/a-people-holding-documents-7841473/",
+      "author": "RDNE Stock project",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "verifiedAt": "2026-12-08",
+      "usage": "Documentos em encontro profissional ilustrativo; não representa pessoas ou instalações reais do cliente.",
+      "alt": "Pessoas examinando documentos em uma reunião",
+      "kind": "context",
+      "areas": [
+        "civil",
+        "contratual",
+        "trabalhista"
+      ],
+      "generic": true,
+      "fit": "narrative",
+      "subject": "Revisão e assinatura de documentos",
+      "series": "pexels-7841473",
+      "moments": [
+        "middle",
+        "support"
+      ],
+      "crop": "Preservar documentos e gestos.",
+      "region": "Livre",
+      "resolution": {
+        "width": 1800,
+        "height": 1200
+      }
+    },
+    {
+      "file": "visual-assets/context/pexels-12944685.jpg",
+      "target": "pexels-12944685.jpg",
+      "sourceUrl": "https://www.pexels.com/photo/a-man-and-a-woman-having-a-business-meeting-12944685/",
+      "author": "Atlantic Ambience",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "verifiedAt": "2026-12-08",
+      "usage": "Reunião profissional ilustrativa, sem associação a equipe ou instalações do cliente.",
+      "alt": "Profissionais em reunião com documentos",
+      "kind": "context",
+      "areas": [
+        "empresarial",
+        "contratual",
+        "trabalhista"
+      ],
+      "generic": true,
+      "fit": "narrative",
+      "subject": "Reunião profissional",
+      "series": "pexels-12944685",
+      "moments": [
+        "middle",
+        "support"
+      ],
+      "crop": "Preservar interação e contexto.",
+      "region": "Livre",
+      "resolution": {
+        "width": 1800,
+        "height": 1200
+      }
+    },
+    {
+      "file": "visual-assets/context/pexels-8134196.jpg",
+      "target": "pexels-8134196.jpg",
+      "sourceUrl": "https://www.pexels.com/photo/woman-showing-a-man-some-documents-8134196/",
+      "author": "Alena Darmel",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "verifiedAt": "2026-12-08",
+      "usage": "Análise de documentos ilustrativa; não representa pessoas ou instalações do cliente.",
+      "alt": "Duas pessoas examinam documentos em uma reunião",
+      "kind": "context",
+      "areas": [
+        "familia",
+        "civil",
+        "previdenciario"
+      ],
+      "generic": true,
+      "fit": "narrative",
+      "subject": "Análise conjunta de documentos",
+      "series": "pexels-8134196",
+      "moments": [
+        "middle",
+        "support"
+      ],
+      "crop": "Preservar os documentos e gestos.",
+      "region": "Livre",
+      "resolution": {
+        "width": 1800,
+        "height": 1200
+      }
+    },
+    {
+      "file": "visual-assets/context/organizing-notes.jpg",
+      "target": "organizing-notes.jpg",
+      "sourceUrl": "https://unsplash.com/photos/hand-writing-a-checklist-in-a-notebook-TB7aNN4blTQ",
+      "author": "Jakub Żerdzicki",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "verifiedAt": "2026-11-11",
+      "usage": "Mãos organizando anotações: candidata para explicar preparação de um relato ou reunião de informações. Não é profissional, cliente, equipe ou espaço real do escritório. Usar somente se a composição demonstrar essa função, com legenda ilustrativa; não apenas como imagem sofisticada de trabalho.",
+      "alt": "Mão registrando itens em um caderno de anotações",
+      "kind": "context",
+      "areas": [
+        "trabalhista",
+        "familia",
+        "civil",
+        "contratual",
+        "criminal"
+      ],
+      "generic": true,
+      "fit": "narrative",
+      "subject": "Anotações e materiais de trabalho",
+      "series": "work-notes",
+      "moments": [
+        "middle",
+        "support"
+      ],
+      "crop": "Preservar mão e caderno no recorte. No mobile, manter a ação de registrar em vez de isolar o papel.",
+      "region": "Preparação de informações ou visualização do relato; escolha livre se pertinente",
+      "resolution": {
+        "width": 2000,
+        "height": 1125
+      },
+      "restrictions": [
+        "Ilustrativa, não representa profissional ou cliente real",
+        "Não atribuir as anotações a um caso real",
+        "Preservar origem e autoria"
+      ]
+    },
+    {
+      "file": "visual-assets/context/architectural-light.jpg",
+      "target": "architectural-light.jpg",
+      "sourceUrl": "https://unsplash.com/photos/a-modern-building-displays-concrete-staircases-and-windows-v7ZC8XrxMxU",
+      "author": "Diljot Singh",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "verifiedAt": "2026-11-10",
+      "usage": "Fotografia contextual ilustrativa da Scott Library, York University, Canadá. Luz, conexões e percursos; nunca sede, equipe ou instalação do cliente. Integrar apenas quando coerente com conceito, com indicação ilustrativa e autoria.",
+      "alt": "Percursos e escadas entre planos de concreto iluminados por luz natural",
+      "kind": "context",
+      "areas": [
+        "all"
+      ],
+      "fit": "concept-only",
+      "region": "Designer escolhe; candidata a composição editorial com percurso e profundidade",
+      "resolution": {
+        "width": 2200,
+        "height": 3300
+      },
+      "restrictions": [
+        "Foto ilustrativa; não é instalação do cliente",
+        "Não identificar pessoas como equipe",
+        "Preservar licença e autoria"
+      ]
+    },
+    {
+      "file": "visual-assets/context/window-light.jpg",
+      "target": "window-light.jpg",
+      "sourceUrl": "https://unsplash.com/photos/sunlight-streams-through-windows-onto-concrete-wall-BwXP5oZUCRM",
+      "author": "Johnny Ho",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "verifiedAt": "2026-11-10",
+      "usage": "Fotografia contextual ilustrativa de luz natural na arquitetura; pausa ou recorte editorial quando relacionado à tese. Não representa escritório ou instalação do cliente.",
+      "alt": "Luz natural atravessando janelas sobre superfícies arquitetônicas",
+      "kind": "context",
+      "areas": [
+        "all"
+      ],
+      "fit": "concept-only",
+      "region": "Escolha livre pela direção, sem obrigação de usar ambas as candidatas",
+      "resolution": {
+        "width": 2200,
+        "height": 1467
+      },
+      "restrictions": [
+        "Foto ilustrativa; nunca sede real",
+        "Preservar licença e autoria"
+      ]
+    },
+    {
+      "file": "visual-assets/context/revisao-documentos.jpg",
+      "target": "revisao-documentos.jpg",
+      "sourceUrl": "https://unsplash.com/photos/two-people-reviewing-documents-at-a-table-MhqUBTxQ3Hw",
+      "author": "Olena Kholina",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "verifiedAt": "2026-11-24",
+      "usage": "Ilustra a leitura de documentos na abordagem. Legenda ilustrativa, sem associar pessoas ou local ao cliente.",
+      "alt": "Pessoas revisam documentos em uma mesa",
+      "kind": "context",
+      "areas": [
+        "criminal"
+      ],
+      "fit": "narrative",
+      "subject": "Leitura de documentos",
+      "moments": [
+        "middle",
+        "support"
+      ],
+      "crop": "Manter os documentos e o gesto de leitura no quadro."
+    },
+    {
+      "file": "visual-assets/context/conversa-profissional.jpg",
+      "target": "conversa-profissional.jpg",
+      "sourceUrl": "https://unsplash.com/photos/woman-gesturing-while-talking-to-two-people-bCdAVooTNm0",
+      "author": "Wafiq Raza",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "verifiedAt": "2026-11-24",
+      "usage": "Ilustra uma conversa em contexto profissional. Não representa o profissional, sua equipe, clientes ou instalações.",
+      "alt": "Pessoas conversam e uma delas gesticula",
+      "kind": "context",
+      "areas": [
+        "criminal"
+      ],
+      "fit": "narrative",
+      "subject": "Conversa e escuta inicial",
+      "moments": [
+        "opening",
+        "middle"
+      ],
+      "crop": "Manter o gesto de conversa sem retratar as pessoas como equipe ou clientes."
+    }
+  ]
+}

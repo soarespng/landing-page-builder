@@ -1,7 +1,10 @@
+import {LEGAL_CONTEXT,type LegalArea} from './legal-context.ts'
+export {LEGAL_CONTEXT,type LegalArea} from './legal-context.ts'
 import {readFileSync,writeFileSync,existsSync,mkdirSync} from 'node:fs'
 import {join} from 'node:path'
 import {createHash} from 'node:crypto'
 import type {BusinessBriefing} from '../../src/studio/data/business-briefing.ts'
+import {requireDemoContentApproval} from './demo-content.ts'
 
 const read=(path:string)=>JSON.parse(readFileSync(path,'utf8').replace(/^\uFEFF/,''))
 export const legalHash=(value:unknown)=>createHash('sha256').update(JSON.stringify(value)).digest('hex')
@@ -13,29 +16,16 @@ export const LEGAL_POLICY={version:'2026-11-03.1',consultedAt:'2026-11-03',sourc
   {id:'orientacao-sp',url:'https://www.oabsp.org.br/noticia/25-07-24-1612-marketing-juridico-sem-riscos-um-guia-da-publicidade-etica-na-advocacia',scope:'Orientação seccional sobre imagens e manifestações espontâneas; não é norma nacional autônoma.'}
 ],automation:'Triagem heurística; não certifica conformidade. Revisar vigência e contexto com profissional responsável antes de liberar.'}
 
-/** Questions for discovery, never an automatic list of services or legal advice. */
-export const LEGAL_CONTEXT={
-  familia:{label:'Direito de Família',questions:['Quais demandas familiares são atendidas?','Atende pessoas em negociação, processo ou ambos?','Como preserva a privacidade no contato inicial?'],topics:['organização familiar','documentação e atendimento reservado']},
-  sucessoes:{label:'Direito das Sucessões',questions:['Realiza inventários ou planejamento sucessório?','Quais modalidades foram confirmadas?'],topics:['patrimônio e sucessão','documentos e participantes']},
-  imobiliario:{label:'Direito Imobiliário',questions:['Atende proprietários, compradores, locadores ou empresas?','Quais operações ou conflitos são efetivamente atendidos?'],topics:['imóvel e documentação','etapas da operação']},
-  trabalhista:{label:'Direito Trabalhista',questions:['Atende trabalhadores, empregadores ou ambos?','Oferece orientação preventiva, atuação em processos ou ambos?'],topics:['relação de trabalho','cronologia e documentos']},
-  previdenciario:{label:'Direito Previdenciário',questions:['Atende RGPS, regime próprio ou ambos?','Quais benefícios e etapas são oferecidos?'],topics:['histórico contributivo','documentos e análise individual']},
-  empresarial:{label:'Direito Empresarial',questions:['Qual porte e perfil de empresa é atendido?','Há atuação consultiva, societária ou contenciosa confirmada?'],topics:['rotina da empresa','decisões e responsabilidades']},
-  tributario:{label:'Direito Tributário',questions:['Quais contribuintes e esferas tributárias são atendidos?','Quais serviços estão confirmados?'],topics:['obrigações tributárias','documentos e situação fiscal']},
-  civil:{label:'Direito Civil',questions:['Quais relações e conflitos civis são atendidos?','Qual público e modalidade de atuação?'],topics:['relações privadas','análise dos fatos e documentos']},
-  consumidor:{label:'Direito do Consumidor',questions:['Atende consumidores, fornecedores ou ambos?','Quais demandas foram confirmadas?'],topics:['relação de consumo','registros da contratação']},
-  contratual:{label:'Direito Contratual',questions:['Quais tipos de contratos são atendidos?','Elaboração, revisão e negociação foram confirmadas?'],topics:['obrigações e condições','contexto da contratação']}
-} as const
-export type LegalArea=keyof typeof LEGAL_CONTEXT
-export type Evidence={value:string,source:string,status:'declared'|'confirmed',confirmedBy?:string,confirmedAt?:string}
+export type Evidence={value:string,source:string,status:'declared'|'confirmed',confirmedBy?:string,confirmedAt?:string,confirmationRole?:'source-checker'|'client-responsible'|'responsible-professional'}
 export type ProfessionalBrief={version:1,businessId:string,fields:Partial<Record<'professionalName'|'region'|'audience'|'bio'|'registration'|'positioning'|'visualPreferences'|'primaryAction'|'contact'|'attendance',Evidence>>,areas:Array<Evidence&{key:LegalArea}>,services:Evidence[],credentials:Evidence[],media:Array<Evidence&{path:string,kind:'portrait'|'team'|'office'|'context',license:string,permission:string}>,synthetic?:boolean}
 export function assertLegalScope(raw:any,profile?:ProfessionalBrief){
-  if(!/advoga|advocacia|jur[ií]dic|direito\s+(?:de|do|civil|tribut|empres|imobil|contrat|previd|trabalh)/i.test(JSON.stringify([raw.title,raw.categoryName,raw.categories,raw.description]))&&!profile?.areas?.length)throw Error('Factory especializada em advocacia: segmento não jurídico ou identificação profissional insuficiente.')
+  if(!/advoga|advocacia|jur[ií]dic|direito\s+(?:de|do|civil|tribut|empres|imobil|contrat|previd|trabalh|penal)/i.test(JSON.stringify([raw.title,raw.categoryName,raw.categories,raw.description]))&&!profile?.areas?.length)throw Error('Factory especializada em advocacia: segmento não jurídico ou identificação profissional insuficiente.')
 }
 const fieldNames=['professionalName','region','audience','bio','registration','positioning','visualPreferences','primaryAction','contact','attendance'] as const
 function evidence(item:any){
   if(!item||typeof item.value!=='string'||!item.value.trim()||typeof item.source!=='string'||!item.source.trim()||!['declared','confirmed'].includes(item.status))throw Error('Evidência jurídica exige valor, origem e estado explícitos.')
   if(item.status==='confirmed'&&(!item.confirmedBy?.trim()||!/^\d{4}-\d{2}-\d{2}/.test(item.confirmedAt||'')||!Number.isFinite(Date.parse(item.confirmedAt))))throw Error('Confirmação exige responsável e data válida; não equivale a verificação automática.')
+  if(item.confirmationRole!==undefined&&!['source-checker','client-responsible','responsible-professional'].includes(item.confirmationRole))throw Error('Papel de confirmação inválido.')
 }
 export function professionalBrief(brief:BusinessBriefing,input?:ProfessionalBrief){
   const p:ProfessionalBrief=input?JSON.parse(JSON.stringify(input)):{version:1,businessId:brief.businessId,fields:{},areas:[],services:[],credentials:[],media:[]}
@@ -65,6 +55,7 @@ export function scanLegalText(text:string){
   return {policyVersion:LEGAL_POLICY.version,automatedApproval:false,findings:rules.flatMap(rule=>Array.from(text.matchAll(rule.pattern),m=>({rule:rule.id,excerpt:m[0],offset:m.index,disposition:'human-review-required'})))}
 }
 export function requireLegalApproval(directory:string,currentHash:string){
+  requireDemoContentApproval(directory,currentHash)
   const state=read(join(directory,'factory.json'));if(!state.legalReviewRequired)return
   const brief=read(join(directory,LEGAL_FILE)),review=state.legalReview
   if(brief.pending.length)throw Error('Briefing jurídico com pendências impede liberação comercial.')

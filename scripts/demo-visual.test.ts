@@ -29,6 +29,10 @@ const manifest=read(join(withAsset,'VISUAL-ASSETS.json'));assert.equal(manifest.
 await assert.rejects(()=>prepareDemoFactory(root,join(root,'forbidden'),source,{visualAssets:{version:1,assets:[{...asset,sourceUrl:'https://maps.google.com/photo'}]}}),/Origem visual/)
 assert.throws(()=>planDemoAssets(context,undefined,{version:1,candidates:new Array(101).fill(asset)}),/Catálogo/)
 const originalCatalog=read('visual-assets/catalog.json')
+const pool=planDemoAssets({visualContext:{areas:[{key:'civil',status:'responsible-confirmed'}]}},undefined,originalCatalog,5,process.cwd(),6)
+assert.equal(pool.plan.selection.length,6)
+assert(pool.plan.selection.every(asset=>asset.source&&asset.license))
+assert(new Set(pool.plan.selection.map(asset=>asset.subject)).size>=5)
 const catalog={...originalCatalog,candidates:originalCatalog.candidates.filter((a:{target:string})=>!a.target.startsWith('pexels-'))},notes=catalog.candidates[0]
 const history=join(root,'clients','_visual-history'),past=join(root,'clients','fixture','runs','past')
 mkdirSync(history,{recursive:true});mkdirSync(past,{recursive:true})
@@ -58,6 +62,13 @@ assert.equal(rejected.plan.mode,'authored-css-svg')
 assert.equal(planDemoAssets(g,undefined,catalog,5).plan.selection[0].target,'organizing-notes.jpg')
 assert.equal(planDemoAssets({visualContext:{areas:[{key:'tributario',status:'responsible-confirmed'}]}},undefined,catalog,5)
  .plan.curation.status,'no-eligible-media')
+const criminalContext={visualContext:{areas:[{key:'criminal',status:'source-indicated'}]}}
+const studioMedia=planDemoAssets(criminalContext,undefined,originalCatalog,5,process.cwd(),8,[],undefined,true)
+assert(studioMedia.plan.curation.limited)
+assert.equal(studioMedia.plan.selection.length,5)
+assert(studioMedia.plan.selection.some(i=>i.fit==='concept-only'))
+const studioFull=planDemoAssets(context,undefined,originalCatalog,5,process.cwd(),8,[],undefined,true)
+assert.equal(studioFull.plan.selection.length,8)
 const criminal=planDemoAssets({visualContext:{areas:[{key:'criminal',status:'source-indicated'}]}},undefined,catalog,5,process.cwd(),3)
 assert.deepEqual(criminal.plan.selection.map(a=>a.target).sort(),
  ['conversa-profissional.jpg','organizing-notes.jpg','revisao-documentos.jpg'])
@@ -84,7 +95,7 @@ for(const profile of profiles){
  const record={title:'Advocacia '+profile.id,placeId:profile.id,
   categoryName:'categoryName' in profile?profile.categoryName:undefined,description,
   reviews:[{text:'REVIEW_LITERAL_PRIVADO',name:'Fixture',stars:5}]}
- assert.equal((await runLite(library,directory,record,{visualAssets:liteAssets,professionalBrief})).status,'prepared')
+ assert.equal((await runLite(library,directory,record,{studio:false,visualAssets:liteAssets,professionalBrief})).status,'prepared')
  // Simulate an older prepared run; its previous briefing remains reproducible.
  const statePath=join(directory,'factory.json'),originalState=readFileSync(statePath,'utf8'),legacyState=JSON.parse(originalState)
  delete legacyState.liteBriefVariant;delete legacyState.contactPolicyVersion

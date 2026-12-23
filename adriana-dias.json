@@ -1,0 +1,461 @@
+[
+    {
+        "title":  "Advocacia Adriana Dias | Advogada de Família",
+        "subTitle":  null,
+        "description":  null,
+        "ownerDescription":  "Advocacia Adriana Dias é especialista como advogado de família no Tatuapé, atendendo clientes no Tatuapé, Vila Carrão, Anália Franco, Mooca e toda a Zona Leste de São Paulo. Com atuação desde 1997, oferece suporte completo em divórcio, inventário, pensão alimentícia, guarda de filhos e união estável, com atendimento humanizado e ágil. Se você procura advogado de divórcio no Tatuapé ou advogado de inventário na Zona Leste, conte com atendimento presencial e online. Também atua como advogado previdenciário (INSS), com análise e planejamento de aposentadoria para todo o Brasil.",
+        "price":  null,
+        "categoryName":  "Advogado de Direito de Família",
+        "address":  "R. Apucarana, 513 - Tatuapé, São Paulo - SP, 03311-000, Brasil",
+        "neighborhood":  "Tatuapé",
+        "street":  "R. Apucarana, 513",
+        "city":  "São Paulo",
+        "postalCode":  "03311-000",
+        "state":  "São Paulo",
+        "countryCode":  "BR",
+        "phone":  "+55 11 96954-6438",
+        "phoneUnformatted":  "+5511969546438",
+        "claimThisBusiness":  false,
+        "location":  {
+                         "lat":  -23.5427081,
+                         "lng":  -46.5640961
+                     },
+        "locatedIn":  null,
+        "floor":  null,
+        "plusCode":  "FC4P+W9 Tatuapé, São Paulo - SP, Brasil",
+        "menu":  null,
+        "servicesLink":  null,
+        "totalScore":  4.8,
+        "permanentlyClosed":  false,
+        "temporarilyClosed":  false,
+        "placeId":  "ChIJre38TD1fzpQRfqIVYBwKoYA",
+        "categories":  [
+                           "Advogado de Direito de Família"
+                       ],
+        "fid":  "0x94ce5f3d4cfcedad:0x80a10a1c6015a27e",
+        "cid":  "9268700625092584062",
+        "reviewsCount":  27,
+        "reviewsDistribution":  {
+                                    "oneStar":  1,
+                                    "twoStar":  0,
+                                    "threeStar":  0,
+                                    "fourStar":  1,
+                                    "fiveStar":  25
+                                },
+        "imagesCount":  16,
+        "imageCategories":  [
+                                "Tudo",
+                                "Exterior",
+                                "Vídeos",
+                                "Interior",
+                                "Do proprietário",
+                                "Street View e 360°"
+                            ],
+        "scrapedAt":  "2026-12-23T01:12:27.798Z",
+        "reserveTableUrl":  null,
+        "googleFoodUrl":  null,
+        "hotelStars":  null,
+        "hotelDescription":  null,
+        "checkInDate":  null,
+        "checkOutDate":  null,
+        "hotelAds":  [
+
+                     ],
+        "popularTimesLiveText":  null,
+        "popularTimesLivePercent":  null,
+        "popularTimesHistogram":  {
+
+                                  },
+        "openingHours":  [
+                             {
+                                 "day":  "terça-feira",
+                                 "hours":  "09:00 to 18:00"
+                             },
+                             {
+                                 "day":  "quarta-feira",
+                                 "hours":  "09:00 to 18:00"
+                             },
+                             {
+                                 "day":  "quinta-feira",
+                                 "hours":  "09:00 to 18:00"
+                             },
+                             {
+                                 "day":  "sexta-feira",
+                                 "hours":  "09:00 to 18:00"
+                             },
+                             {
+                                 "day":  "sábado",
+                                 "hours":  "Fechado"
+                             },
+                             {
+                                 "day":  "domingo",
+                                 "hours":  "Fechado"
+                             },
+                             {
+                                 "day":  "segunda-feira",
+                                 "hours":  "09:00 to 18:00"
+                             }
+                         ],
+        "wasOpenAtScrapeTime":  false,
+        "peopleAlsoSearch":  [
+                                 {
+                                     "category":  "Outras pessoas pesquisaram",
+                                     "title":  "Mariza Sossai - Advogada especialista em Direito de Família e Sucessões.",
+                                     "reviewsCount":  27,
+                                     "totalScore":  5
+                                 },
+                                 {
+                                     "category":  "Outras pessoas pesquisaram",
+                                     "title":  "Advocacia Daiana S Takeshita",
+                                     "reviewsCount":  0,
+                                     "totalScore":  0
+                                 },
+                                 {
+                                     "category":  "Outras pessoas pesquisaram",
+                                     "title":  "Daiana Takeshita Advocacia \u0026 Assessoria Empresarial",
+                                     "reviewsCount":  21,
+                                     "totalScore":  4.8
+                                 },
+                                 {
+                                     "category":  "Outras pessoas pesquisaram",
+                                     "title":  "Priscila Neri Advocacia",
+                                     "reviewsCount":  0,
+                                     "totalScore":  0
+                                 },
+                                 {
+                                     "category":  "Outras pessoas pesquisaram",
+                                     "title":  "Advocacia",
+                                     "reviewsCount":  0,
+                                     "totalScore":  0
+                                 }
+                             ],
+        "placesTags":  [
+
+                       ],
+        "reviewsTags":  [
+                            {
+                                "title":  "segurança",
+                                "count":  3
+                            },
+                            {
+                                "title":  "processo",
+                                "count":  3
+                            },
+                            {
+                                "title":  "agradecimento",
+                                "count":  3
+                            },
+                            {
+                                "title":  "humano",
+                                "count":  3
+                            },
+                            {
+                                "title":  "inventário",
+                                "count":  2
+                            },
+                            {
+                                "title":  "explicações",
+                                "count":  2
+                            },
+                            {
+                                "title":  "dedicação",
+                                "count":  2
+                            },
+                            {
+                                "title":  "estrelas",
+                                "count":  2
+                            },
+                            {
+                                "title":  "confiança",
+                                "count":  2
+                            },
+                            {
+                                "title":  "ética",
+                                "count":  2
+                            }
+                        ],
+        "additionalInfo":  {
+                               "Da empresa":  [
+                                                  {
+                                                      "Se identifica como uma empresa de empreendedoras":  true
+                                                  }
+                                              ],
+                               "Opções de serviço":  [
+
+                                                     ],
+                               "Acessibilidade":  [
+                                                      {
+                                                          "Entrada com acessibilidade para pessoas em cadeira de rodas":  true
+                                                      }
+                                                  ],
+                               "Comodidades":  [
+                                                   {
+                                                       "Banheiro":  true
+                                                   }
+                                               ],
+                               "Planejamento":  [
+                                                    {
+                                                        "Necessário fazer agendamento":  true
+                                                    },
+                                                    {
+                                                        "É recomendado marcar hora":  true
+                                                    }
+                                                ]
+                           },
+        "gasPrices":  [
+
+                      ],
+        "url":  "https://www.google.com/maps/search/?api=1\u0026query=Advocacia%20Adriana%20Dias%20%7C%20Advogada%20de%20Fam%C3%ADlia\u0026query_place_id=ChIJre38TD1fzpQRfqIVYBwKoYA",
+        "searchPageUrl":  "https://www.google.com/maps/search/Advogada/@-23.49336510084717,-46.526595358529136,13z?hl=pt-BR",
+        "searchString":  "Advogada",
+        "language":  "pt-BR",
+        "rank":  60,
+        "isAdvertisement":  false,
+        "imageUrl":  "https://gz0.googleusercontent.com/grass-cs/AL4_8WjsfeLwOkJc2F37_QSDRqxqkCfM5pM_J92zs3NQ3ginSObkNxQSunPrR1sqEY4-uDJlNgDwVW07K1Ao46W9-G41hf1KqchntXinm78Q_psMJ_CfF9KFNcWJIwPPn4p5sAWXZvk2DEFK0FyD=w411-h548-k-no",
+        "kgmid":  "/g/11z5zyhvhm",
+        "businessProfileId":  "2815709039294749218",
+        "questionsAndAnswers":  [
+
+                                ],
+        "webResults":  [
+                           {
+                               "title":  "Adriana Dias | Advogada / Divórcios/ Inventários/Previdenciário",
+                               "displayedUrl":  "https://www.instagram.com › advogada.adriana...",
+                               "url":  "https://www.instagram.com/advogada.adrianadias/",
+                               "description":  "8.5K+ followers · 7.7K+ following · 2152 posts · @advogada.adrianadias: “⚖️ Advogada especialista em conflitos complexos para proteger sua família, ..."
+                           },
+                           {
+                               "title":  "Sou a Dra. Adriana Dias, advogada há mais de 20 anos ...",
+                               "displayedUrl":  "https://www.instagram.com › reel9",
+                               "url":  "https://www.instagram.com/reel9/reel/Dg47BWbuxl2/",
+                               "description":  "Sou a Dra. Adriana Dias, advogada há mais de 20 anos. Trabalho com direito de família e direito previdenciário, com planejamento para a ..."
+                           },
+                           {
+                               "title":  "Advocacia Especializada Atendimento completo para ...",
+                               "displayedUrl":  "https://www.instagram.com › DYk4-EuvjKy",
+                               "url":  "https://www.instagram.com/p/DYk4-EuvjKy/",
+                               "description":  "Nosso escritório oferece atendimento e orientação jurídica em: Direito Cível e Família Direito Trabalhista Direito Previdenciário ..."
+                           }
+                       ],
+        "tableReservationLinks":  [
+
+                                  ],
+        "tableReservationProviders":  [
+
+                                      ],
+        "bookingLinks":  [
+
+                         ],
+        "restaurantData":  {
+                               "tableReservationProvider":  null
+                           },
+        "ownerUpdates":  [
+                             {
+                                 "text":  "Sair de casa antes do divórcio significa perder seus direitos? Nem sempre e acreditar nisso pode fazer você permanecer em uma situação que já não é saudável.\n\nA saída do lar, por si só, não apaga o direito à partilha dos bens. O chamado “abandono de lar” exige requisitos específicos e não pode ser confundido com uma decisão tomada por segurança, proteção ou preservação emocional.\n\nE quando existe violência doméstica, a prioridade é ainda mais clara: proteção primeiro, com orientação jurídica para resguardar patrimônio, filhos e demais direitos.\n\n⚖️ Divórcio não deve começar no impulso. Deve começar com informação e estratégia.\n\nEstá pensando em sair de casa e tem medo de perder seus direitos? Procure orientação antes de tomar uma decisão definitiva.\n\nAtendo na região da Zona Leste no Tatuapé de forma presencial e não fique com dúvidas sobre divorcio consensual ou o divórcio litigioso, esclareça quais passos precisa tomar.\n\n📲 Siga @advogada.adrianadias para mais conteúdos sobre Direito de Família.\n",
+                                 "buttonText":  "Saiba mais",
+                                 "buttonLink":  "http://wa.me/5511969546438",
+                                 "date":  "2026-09-07T00:43:35.000Z",
+                                 "imageUrl":  "https://gz0.googleusercontent.com/geougc-cs/AFwdto8oeNHTk8LdxllJ3-5ND9HABpePnKQHpHmMz28C5ibnYn2myxdDBS93OvfQjOJ4OFiFE8K-BaMwg7KiCRirOI0TyxyEQLTHozSKaa9DzqVbRDCWoJtaHsjnNdYa9yX0y_PB3fE4oaEuSWZM3aTPFgNmnvIxUb_kd1Bus4uE50F_53hX4kc4XdQtgbyHgPeX9IEk7ipiRX3u=h400-no"
+                             },
+                             {
+                                 "text":  "Muitas vezes, os sinais de que uma separação é inevitável começam muito antes do pedido formal. Se você notar esses comportamentos, é hora de buscar orientação jurídica para proteger seu patrimônio e seus direitos:\n\n1️⃣ Movimentações bancárias atípicas ou ocultação de extratos.\n2️⃣ Alteração repentina no regime de bens ou propostas de \u0027acordos\u0027 informais.\n3️⃣ Venda de bens (carros, imóveis) sem consulta prévia.\n4️⃣ Mudança brusca no comportamento e distanciamento afetivo.\n5️⃣ Gastos excessivos não justificados.\n6️⃣ Consultas frequentes a advogados sem o seu conhecimento.\n\n⚠️ O primeiro passo para não sair prejudicada em um divórcio é a informação. Não espere o conflito estourar para entender quais são os seus direitos sobre a partilha de bens e guarda dos filhos.\n\nVocê está passando por algo assim ou conhece alguém nessa situação? \n\nClique no link da bio para entender como proteger o seu futuro. ⚖️",
+                                 "buttonText":  "Saiba mais",
+                                 "buttonLink":  "https://wa.me/5511969546438",
+                                 "date":  "2026-09-04T14:56:46.000Z",
+                                 "imageUrl":  "https://gz0.googleusercontent.com/geougc-cs/AFwdto_QcfWR9rwa5FdcEP69K5LPM3m8ynx7bdNbem3b5_JEmEwc99ICQs8yXJ12BEensTY0vd_gVY-ayd83XCWjV32DyPdrbxVm98x-c4LFmNuCdMVJDdBAjudzO1LUIPcDfImQsp4FaaY1lYmWXSNJJqaCSFYN7q8kqq6iXpJ-nURyRdexTZou6cB_6HRYn60ymksTTgrpUoI=h400-no"
+                             },
+                             {
+                                 "text":  "*No divórcio, a pressa pode custar caro. E não estou falando só emocionalmente.* ⚠️\n\nTem acordo que parece “resolver tudo”, mas na prática pode deixar você presa a um bem, responsável por uma dívida que não é sua ou até impedida de discutir patrimônio que foi escondido.\n\nAntes de assinar uma partilha, atenção a três pontos: usufruto vitalício mal definido, divisão de dívidas que não beneficiaram a família e quitação plena quando ainda existem dúvidas sobre bens ocultos.\n\n📌 *Assinar para acabar logo pode ser o começo de um problema muito maior.*\n\nDivórcio exige estratégia, análise e segurança jurídica.\n\nSe você está passando por uma separação e tem dúvidas sobre a partilha, *procure orientação antes de assinar qualquer acordo.*\n\nSe você precisa de orientação sobre divórcio, guarda de filhos ou pensão alimentícia, conte com advogada de família da região do Tatuapé, atendendo toda a Zona Leste de São Paulo, e com atendimento humanizado e especializado.  \n\nAtendimentio presencial e online para todo o Brasil\n\n*Aproveite para seguir @advogada.adrianadias para mais informações sobre Direito de Família.* ⚖️✨",
+                                 "buttonText":  "Saiba mais",
+                                 "buttonLink":  "https://wa.me/5511969546438",
+                                 "date":  "2026-09-04T14:39:02.000Z",
+                                 "imageUrl":  "https://gz0.googleusercontent.com/geougc-cs/AFwdto_7b-QpFTq825n8CUmGZSIZ9vDISbYm5J-kHo09I7KQe0_CDmhBB1r9RjUtWjHThn_kQ3ggXeYg3w0N5oh5mrI9FlGPVH0c1gZvbjvcFUsGSKRtveQoKLkzjl1rKSzR1nfFuWtVc0W-ayryHX5fNgW440okzWd3eDX0_8rBbFMGrdVh1J2QUzEzU51YuRAm5BlButQXi5Hq=h400-no"
+                             },
+                             {
+                                 "text":  "*O INSS negou seu benefício mesmo com todos os documentos? Isso não significa que o seu direito acabou.*\n\nMuitos indeferimentos acontecem por erros no CNIS, ausência de documentos específicos ou falhas na análise administrativa.\n\nAntes de fazer um novo pedido, é importante entender exatamente o motivo da negativa. Em alguns casos, uma análise técnica correta pode evitar perda de tempo e até de valores retroativos.\n\n📌 Solicite a cópia do processo administrativo.\n📌 Verifique o motivo do indeferimento.\n📌 Analise documentos, CNIS e eventuais exigências.\n📌 Busque orientação antes de tomar a próxima decisão.\n\n*Benefício negado não é sinônimo de caso perdido. Estratégia faz diferença.*\n\n⚖️Se você precisa de orientação conta com uma advogada especializada na região do Tatuapé, atendendo toda a Zona Leste de São Paulo e também online para todo o Brasil",
+                                 "buttonText":  "Saiba mais",
+                                 "buttonLink":  "https://wa.me/55119695467438",
+                                 "date":  "2026-09-04T14:04:47.000Z",
+                                 "imageUrl":  "https://gz0.googleusercontent.com/geougc-cs/AFwdto_d1f4ZXKDswQWWWKEnrAytPBVgVbO7t16rchp_1RqkSINHuoRfUU0Vzy5wGU_QTfcrVkjmhj0ZaUYfFG3k4UE5nrRUaAaRB91aM-kfvLy8mfJDhpYykpklJv8Tu502YatiCBLyemrvxxiM6_XEE791FIXgXlGiUisdQ6ZbsgUeV_irJ8pz7aDBaogdhwgLHL8gsgZNwdhH=h400-no"
+                             },
+                             {
+                                 "text":  "O BPC/LOAS não é um favor nem um benefício concedido por boa vontade. Ele é um direito assistencial garantido por lei para idosos com 65 anos ou mais e pessoas com deficiência que atendem aos requisitos legais de renda familiar.\n\nMuitas famílias deixam de solicitar o benefício por falta de informação ou acreditam, de forma equivocada, que não têm direito ao BPC.\n\nPor isso, é importante analisar cada caso com atenção, verificar os critérios exigidos e buscar orientação adequada antes de fazer o pedido.\n\nSe você tem dúvidas sobre BPC/LOAS, CadÚnico, benefícios assistenciais ou outros benefícios do INSS, conte com uma advogada previdenciária no Tatuapé, atendendo toda a Zona Leste de São Paulo e também online para todo o Brasil.\n\nInformação é proteção de direitos. Compartilhe este conteúdo com uma família que precisa conhecer esse benefício.",
+                                 "buttonText":  "Saiba mais",
+                                 "buttonLink":  "https://wa.me/5511969546438?text=Ol%C3%A1,+vim+pelo+Google+e+gostaria+de+agendar+uma+consulta+sobre+meu+caso.+Poderia+me+orientar?",
+                                 "date":  "2026-07-31T03:00:00.000Z",
+                                 "imageUrl":  "https://gz0.googleusercontent.com/geougc-cs/AFwdto-3hIaiwh0_5Hfq31gaaH8sHGHgAj9cDGzdg9sfr2_wv6uj7-knf56-d3oEyCJfd27o5lgByqFi2KpK5Sw-1WJfOh4ZtGVy7dymEc4CJFYf1iGX9ALScRj3TOUg1LHvageMiinFqg_VUoFbaNFiyTsJOkiiNMWdMOxgdQXtJfSVg7HnEp3KyIHSZ5QnXn_T0zEY3LDo55dP=h400-no"
+                             },
+                             {
+                                 "text":  "Vai se aposentar em 2026? Antes de dar entrada no pedido de aposentadoria no INSS, é fundamental analisar o seu CNIS.\n\nMuitos segurados descobrem tarde demais problemas como vínculos de trabalho não registrados, contribuições abaixo do mínimo, salários incorretos ou períodos de contribuição ausentes. Esses erros podem atrasar a concessão do benefício ou até reduzir o valor da aposentadoria.\n\nO planejamento previdenciário permite identificar e corrigir essas pendências antes do pedido, trazendo mais segurança e ajudando a buscar a aposentadoria mais vantajosa.\n\nAposentadoria não é apenas cumprir um requisito de tempo. É uma decisão que exige análise, estratégia e orientação especializada.\n\nSe você tem dúvidas sobre aposentadoria, CNIS, planejamento previdenciário ou benefícios do INSS, conte com uma advogada previdenciária no Tatuapé, atendendo toda a Zona Leste de São Paulo e também online para todo o Brasil.\n\nPlaneje hoje para se aposentar com mais tranquilidade amanhã.",
+                                 "buttonText":  "Saiba mais",
+                                 "buttonLink":  "https://wa.me/5511969546438?text=Ol%C3%A1,+vim+pelo+Google+e+gostaria+de+agendar+uma+consulta+sobre+meu+caso.+Poderia+me+orientar?",
+                                 "date":  "2026-07-27T12:00:00.000Z",
+                                 "imageUrl":  "https://gz0.googleusercontent.com/geougc-cs/AFwdto_ShKpJvD53qDHjBMBrXv7MrMjYnHNhIFqHaUJnGmFUIyrc5uy1cGaxlBGMEANnZzFePXpqpmTwYOf7w1pH7u7iP5z8KS0aq538aOcOrHM9xN8p5oUvD3hdaOaGRj5vZNEWr7g_dEBO73Xq65nH2ZVt0Vy5FLkVFZzfBzafxAC15z_8kXaT7GrGhQaMmuVcSxHgQQrs_9my=h400-no"
+                             },
+                             {
+                                 "text":  "O divórcio consensual é uma forma mais rápida e menos desgastante de encerrar o casamento, mas isso não significa que ele deva ser feito sem planejamento e segurança jurídica.\n\nPara iniciar o processo, geralmente é necessário reunir documentos como RG e CPF das partes, certidão de casamento atualizada, comprovante de endereço, documentos dos filhos, além de informações sobre imóveis, veículos, financiamentos e demais bens a serem partilhados.\n\nQuando existem filhos, também é importante definir questões relacionadas à guarda compartilhada, pensão alimentícia e convivência familiar.\n\nMesmo quando há acordo entre as partes, um divórcio mal elaborado pode gerar conflitos e prejuízos no futuro. Por isso, contar com orientação jurídica especializada faz toda a diferença.\n\nSe você precisa de orientação sobre divórcio consensual, partilha de bens, guarda de filhos ou pensão alimentícia, conte com uma advogada de família no Tatuapé, atendendo toda a Zona Leste de São Paulo e também online para todo o Brasil.\n\nDivórcio consensual é sinônimo de acordo, mas também de proteção e segurança jurídica.",
+                                 "buttonText":  "Saiba mais",
+                                 "buttonLink":  "https://wa.me/5511969546438?text=Ol%C3%A1,+vim+pelo+Google+e+gostaria+de+agendar+uma+consulta+sobre+meu+caso.+Poderia+me+orientar?",
+                                 "date":  "2026-07-24T12:00:00.000Z",
+                                 "imageUrl":  "https://gz0.googleusercontent.com/geougc-cs/AFwdto8Z3EDK3TNW13GHafisscbcf-XUgt2hO7OeLwwZrdDQdjjAWUOLorFeh45AqowpT_M-iH7ugvz7Pvx_m4ckCmM12A4ASpmjAp57qlZlKi1iQoRSYwI28pnBq_whw2T7SIguDZdKk-vqwWRb3Z-Xz63HtAGfhpNfxnsVqWhyMFXQWgVljIzY0kHpDMErulGAlLjunRTKwzYY=h400-no"
+                             },
+                             {
+                                 "text":  "Se você precisa de orientação sobre inventário, herança, partilha de bens ou direito das sucessões, conte com uma advogada especializada em inventário no Tatuapé, atendendo toda a Zona Leste de São Paulo e também online para todo o Brasil.\n\n",
+                                 "buttonText":  "Saiba mais",
+                                 "buttonLink":  "https://wa.me/5511969546438?text=Ol%C3%A1,+vim+pelo+Google+e+gostaria+de+agendar+uma+consulta+sobre+meu+caso.+Poderia+me+orientar?",
+                                 "date":  "2026-07-20T17:13:41.000Z",
+                                 "imageUrl":  "https://gz0.googleusercontent.com/geougc-cs/AFwdto8SRW1gaQ1G6pW4Yn0DO3uiZ8e_ozkOhiP5IrBwFBEq_24WUJUBM70Seb_q2zqQJ-mhm1RBHzuFedjj-YtoONx6XYLb6366gEyIsrnShTAeMdvirk8nxHvvMu3YIaAUBMJgTwsNVuVutL8OGY8ZGnHZkhO5DI4-LQCXGSumEhok-3CZdtCOk7KtMHjNt7gnvmX3BWjncrML=h400-no"
+                             },
+                             {
+                                 "text":  "Comprar um imóvel de leilão pode ser uma excelente oportunidade, mas também pode gerar prejuízos quando a compra é feita sem uma análise jurídica adequada.\n\nAntes de participar de um leilão de imóveis, é importante verificar se o imóvel está ocupado, a existência de dívidas de condomínio ou IPTU, as regras do edital, as condições de pagamento e a possibilidade de registro da arrematação.\n\nQuestões relacionadas a imóveis de leilão, regularização imobiliária, escritura e registro de imóveis exigem atenção e uma análise técnica para evitar problemas futuros e proteger o seu patrimônio.\n\nNem todo imóvel abaixo do valor de mercado representa um bom negócio. Cada caso deve ser avaliado com cautela para garantir mais segurança jurídica na compra.\n\nSe você tem dúvidas sobre leilão de imóveis, regularização de imóveis ou Direito Imobiliário, conte com orientação jurídica especializada no Tatuapé, Vila Carrão, Anália Franco e toda a Zona Leste de São Paulo, além de atendimento online para todo o Brasil.\n\nPatrimônio não combina com improviso. Combina com estratégia e segurança jurídica.",
+                                 "buttonText":  "Saiba mais",
+                                 "buttonLink":  "https://wa.me/5511969546438?text=Ol%C3%A1,+vim+pelo+Google+e+gostaria+de+agendar+uma+consulta+sobre+meu+caso.+Poderia+me+orientar?",
+                                 "date":  "2026-07-20T03:00:00.000Z",
+                                 "imageUrl":  "https://gz0.googleusercontent.com/geougc-cs/AFwdto_caivR6Ex1VqwW7S1iIk7K7Wnu1GSjfIgAwvHC6rMlnEhdXy7F0an0OUmvDiETZpvsOqrwG9dFgQmYHjebhPuNi2v3KKGCAQ4PCqB-hNKBtlZntgVox8uN_UxApmT5XUjgXmiRf5HzlhUoA4MuZgke2cn6t-7lqKOCpuOExekUXlPr1lITtnt8dCokMpMxyt9AvlmxHhM=h400-no"
+                             },
+                             {
+                                 "text":  "Estamos no meio das férias escolares e, para muitas famílias, esse período acaba trazendo dúvidas e até conflitos sobre a convivência com os filhos.\n\nQuem fica com a criança? É possível viajar? O outro responsável precisa ser avisado? O que fazer quando um dos pais dificulta as visitas?\n\nQuestões relacionadas à guarda compartilhada, regulamentação de visitas e convivência familiar devem ser tratadas com diálogo e organização, sempre priorizando o bem-estar da criança e do adolescente.\n\nAs férias escolares devem ser um momento de afeto, convivência e criação de boas memórias, e não motivo de disputa entre os pais.\n\nSe você está enfrentando dificuldades relacionadas à guarda de filhos, visitas ou convivência familiar, conte com uma advogada de família no Tatuapé, atendendo toda a Zona Leste de São Paulo com orientação jurídica humanizada e estratégica.\n\nAtendimento presencial e online para todo o Brasil.",
+                                 "buttonText":  "Saiba mais",
+                                 "buttonLink":  "https://wa.me/5511969546438?text=Ol%C3%A1,+vim+pelo+Google+e+gostaria+de+agendar+uma+consulta+sobre+meu+caso.+Poderia+me+orientar?",
+                                 "date":  "2026-07-16T03:17:28.000Z",
+                                 "imageUrl":  "https://gz0.googleusercontent.com/geougc-cs/AFwdto86ytvfAVUP6kQF-lQmUpqidfCmFhqbweIxciSusE8DKTsaNcm_J9OG_GCGzkq87UUF3GnVZGjPMN6186vVaCs80TseqSF3DXB2iZ5CHqhkSvZl52Bi-nUyqPd46l5jZZ9QZOV2WWcPseQz3lfH9twTJ1h6mhvJ4RGzRXMzvKeRUZGOYQastIvFalwZYCmii7env505Fu1C=h400-no"
+                             }
+                         ],
+        "imageUrls":  [
+
+                      ],
+        "reviews":  [
+                        {
+                            "textTranslated":  null,
+                            "translatedLanguage":  "pt-BR",
+                            "text":  "Gostaria de deixar registrado minha gratidão e satisfação com a Dra. Adriana! Ela cuidou de todos os detalhes do meu divórcio, foi super atenciosa e aconselhadora com os detalhes que eu nem imaginava que seriam importantes. Obrigada Dra. Adriana!!! Super recomendo!!!",
+                            "originalLanguage":  "pt",
+                            "publishAt":  "4 meses atrás",
+                            "publishedAtDate":  "2026-08-10T23:18:25.444Z",
+                            "likesCount":  0,
+                            "reviewId":  "Ci9DQUlRQUNvZENodHljRjlvT204M1RYUjRiRVkxY0c5WU1FOW5RazV3WW5FNWJGRRAB",
+                            "reviewUrl":  "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT204M1RYUjRiRVkxY0c5WU1FOW5RazV3WW5FNWJGRRAB!2m1!1s0x0:0x80a10a1c6015a27e!3m1!1s2@1:CAIQACodChtycF9oOm83TXR4bEY1cG9YME9nQk5wYnE5bFE%7C%7C?hl=pt-BR",
+                            "reviewOrigin":  "Google",
+                            "stars":  5,
+                            "rating":  null,
+                            "responseFromOwnerDate":  null,
+                            "responseFromOwnerText":  "Luciana, muito obrigada pelas palavras e pela confiança no meu trabalho! 💛\u003cbr\u003eFico muito feliz em saber que pude contribuir para que seus direitos fossem reconhecidos e garantidos. Cada atendimento é conduzido com dedicação, responsabilidade e atenção aos detalhes, sempre buscando a melhor solução para cada cliente. Agradeço pela recomendação e pela confiança em nosso trabalho no Tatuapé e em toda a Zona Leste de São Paulo. 🙏⚖️",
+                            "reviewImageUrls":  [
+
+                                                ],
+                            "reviewContext":  {
+
+                                              },
+                            "reviewDetailedRating":  {
+
+                                                     },
+                            "visitedIn":  null,
+                            "reviewerNumberOfReviews":  3,
+                            "isLocalGuide":  false,
+                            "reviewerId":  "100900624362483578102",
+                            "reviewerPhotoUrl":  "https://lh3.googleusercontent.com/a/ACg8ocKZfXbesoQ5TyrLxanvHDsy3nrfnn9AMvCTvrhPMbc2PS-v1A=s64-c-rp-mo-br100",
+                            "reviewerUrl":  "https://www.google.com/maps/contrib/100900624362483578102/reviews?hl=pt-BR",
+                            "name":  "Luciana Martins Lemes"
+                        },
+                        {
+                            "textTranslated":  null,
+                            "translatedLanguage":  "pt-BR",
+                            "text":  "A Dra. Adriana é uma excelente advogada! Muito competente, atenciosa e dedicada. Sempre me orientou com clareza e profissionalismo, transmitindo segurança em todos os momentos. Sou muito grata pelo atendimento e recomendo seu trabalho com toda confiança.",
+                            "originalLanguage":  "pt",
+                            "publishAt":  "6 meses atrás",
+                            "publishedAtDate":  "2026-06-17T22:11:51.629Z",
+                            "likesCount":  0,
+                            "reviewId":  "Ci9DQUlRQUNvZENodHljRjlvT2xGMk1ubGpTVGxJUkVScE16aEtXRXQzZW14V1NuYxAB",
+                            "reviewUrl":  "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2xGMk1ubGpTVGxJUkVScE16aEtXRXQzZW14V1NuYxAB!2m1!1s0x0:0x80a10a1c6015a27e!3m1!1s2@1:CAIQACodChtycF9oOlF2MnljSTlIRERpMzhKWEt3emxWSnc%7C%7C?hl=pt-BR",
+                            "reviewOrigin":  "Google",
+                            "stars":  5,
+                            "rating":  null,
+                            "responseFromOwnerDate":  null,
+                            "responseFromOwnerText":  "Claudio, muito obrigada pelas palavras e pela confiança depositada em meu trabalho! 💛\u003cbr\u003eFico muito feliz em saber que as orientações transmitiram a segurança e a tranquilidade que você precisava. Meu objetivo é sempre prestar um atendimento claro, responsável e humanizado, acompanhando cada cliente com dedicação e profissionalismo. Agradeço pela recomendação e pela oportunidade de atuar em sua demanda. Seguimos à disposição no Tatuapé, Zona Leste de São Paulo, para auxiliar sempre que necessário. 🙏⚖️",
+                            "reviewImageUrls":  [
+
+                                                ],
+                            "reviewContext":  {
+
+                                              },
+                            "reviewDetailedRating":  {
+
+                                                     },
+                            "visitedIn":  null,
+                            "reviewerNumberOfReviews":  1,
+                            "isLocalGuide":  false,
+                            "reviewerId":  "114881829168715471515",
+                            "reviewerPhotoUrl":  "https://lh3.googleusercontent.com/a/ACg8ocLasb15TTUzjKgrSKA6SJBcgY7DOD2xr-hTbx4jGty8AQpvbg=s64-c-rp-mo-br100",
+                            "reviewerUrl":  "https://www.google.com/maps/contrib/114881829168715471515/reviews?hl=pt-BR",
+                            "name":  "Claudio Roberto Lima dos Santos Me"
+                        },
+                        {
+                            "textTranslated":  null,
+                            "translatedLanguage":  "pt-BR",
+                            "text":  "Advogada muito competente e organizada,  ela fez o inventário da minha mãe muito rápido.\u003cbr\u003eAtendimento sempre pronto e muita educada, sempre deu retorno sobre o andamento dos processos.\u003cbr\u003eSó tenho a agradecer Dra Adriana.",
+                            "originalLanguage":  "pt",
+                            "publishAt":  "7 meses atrás",
+                            "publishedAtDate":  "2026-05-15T16:57:26.138Z",
+                            "likesCount":  0,
+                            "reviewId":  "Ci9DQUlRQUNvZENodHljRjlvT21zNWNVWkdNVWRFY2s5V1VUSnVUVVF3YkZSNU9XYxAB",
+                            "reviewUrl":  "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT21zNWNVWkdNVWRFY2s5V1VUSnVUVVF3YkZSNU9XYxAB!2m1!1s0x0:0x80a10a1c6015a27e!3m1!1s2@1:CAIQACodChtycF9oOms5cUZGMUdEck9WUTJuTUQwbFR5OWc%7C%7C?hl=pt-BR",
+                            "reviewOrigin":  "Google",
+                            "stars":  5,
+                            "rating":  null,
+                            "responseFromOwnerDate":  null,
+                            "responseFromOwnerText":  "Joana, muito obrigada pelo carinho, pela confiança e pelas palavras! 💛\u003cbr\u003eFico muito feliz em saber que teve uma boa experiência durante o processo de inventário. Nosso compromisso como advogado de família no Tatuapé é oferecer um atendimento organizado, transparente e ágil, sempre mantendo o cliente informado sobre cada etapa do processo.\u003cbr\u003e\u003cbr\u003eAgradeço pela confiança no nosso trabalho em Direito de Família e Inventário na Zona Leste de São Paulo. Seguimos à disposição para o que precisar! 🙏\u003cbr\u003e",
+                            "reviewImageUrls":  [
+                                                    "https://lh3.googleusercontent.com/grass-cs/AL4_8WiH0CMdFQIE5LJpKluw6FuD9lGusQZXb7QqMFNIMhr9Sw6bbn8oASdFV8DAJ2Vu3A1-e-KBTI3ZNWCQUoIrCXSqU_XjATFMslyYVVRUZi4f_k20gJvfEGcQZKpFcAfpC4ukKz5_5sCuvnan=k-no"
+                                                ],
+                            "reviewContext":  {
+
+                                              },
+                            "reviewDetailedRating":  {
+
+                                                     },
+                            "visitedIn":  null,
+                            "reviewerNumberOfReviews":  1,
+                            "isLocalGuide":  false,
+                            "reviewerId":  "106631855765181790339",
+                            "reviewerPhotoUrl":  "https://lh3.googleusercontent.com/a/ACg8ocKFsZtQ0kX97vA94cpwQkwjmmim_PnYzUVAiic_1TGwfOGzbQ=s64-c-rp-mo-br100",
+                            "reviewerUrl":  "https://www.google.com/maps/contrib/106631855765181790339/reviews?hl=pt-BR",
+                            "name":  "Joana DArc Yamaya"
+                        },
+                        {
+                            "textTranslated":  null,
+                            "translatedLanguage":  "pt-BR",
+                            "text":  "Profissional e ser humano incrível! Me deixou muito tranquila com suas orientações, obrigada por tudo Dra Adriana. Indico de olhos fechados!",
+                            "originalLanguage":  "pt",
+                            "publishAt":  "6 meses atrás",
+                            "publishedAtDate":  "2026-05-25T20:12:22.491Z",
+                            "likesCount":  0,
+                            "reviewId":  "Ci9DQUlRQUNvZENodHljRjlvT2tKNExXWnRaWEJuY3pGWWNHMUhjVEZhVjFoNE5YYxAB",
+                            "reviewUrl":  "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2tKNExXWnRaWEJuY3pGWWNHMUhjVEZhVjFoNE5YYxAB!2m1!1s0x0:0x80a10a1c6015a27e!3m1!1s2@1:CAIQACodChtycF9oOkJ4LWZtZXBnczFYcG1HcTFaV1h4NXc%7C%7C?hl=pt-BR",
+                            "reviewOrigin":  "Google",
+                            "stars":  5,
+                            "rating":  null,
+                            "responseFromOwnerDate":  null,
+                            "responseFromOwnerText":  "Leticia, muito obrigada pelo carinho, pela confiança e pelas palavras tão especiais! 💛\u003cbr\u003eFico muito feliz em saber que minhas orientações trouxeram mais tranquilidade para você. Nosso compromisso como advogado de família no Tatuapé é justamente oferecer um atendimento humanizado, claro e seguro em cada etapa.\u003cbr\u003e\u003cbr\u003eAgradeço imensamente pela recomendação e pela confiança no nosso trabalho. Seguimos à disposição na Zona Leste de São Paulo e também no atendimento online para o que precisar! 🙏\u003cbr\u003e",
+                            "reviewImageUrls":  [
+
+                                                ],
+                            "reviewContext":  {
+
+                                              },
+                            "reviewDetailedRating":  {
+
+                                                     },
+                            "visitedIn":  null,
+                            "reviewerNumberOfReviews":  31,
+                            "isLocalGuide":  true,
+                            "reviewerId":  "103453584174305753803",
+                            "reviewerPhotoUrl":  "https://lh3.googleusercontent.com/a-/ALV-UjXI6n--fN0DTFk9PA_Wy1E9dFsgShY_hwtpuTwnXiJJWNlVGPgJpA=s64-c-rp-mo-ba12-br100",
+                            "reviewerUrl":  "https://www.google.com/maps/contrib/103453584174305753803/reviews?hl=pt-BR",
+                            "name":  "Leticia Santos Nascimento"
+                        }
+                    ],
+        "leadsEnrichment":  [
+
+                            ]
+    }
+]

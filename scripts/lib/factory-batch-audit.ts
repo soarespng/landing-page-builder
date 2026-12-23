@@ -16,7 +16,7 @@ type Capture=keyof typeof captures
 type Job={name:string;client:string;directory:string;businessId:string;status:string;attempted:boolean;generated:boolean;build:string|null;qa:string|null;qaReport?:string|null;tokens:number|null;generationMs:number|null;failures?:{stage:string;message:string}[]}
 type Batch={id:string;model?:string;jobs:Job[]}
 type QA={result?:string;productFindings?:{problem?:string}[];errors?:string[];views?:{errors?:string[]}[]}
-type Run={generation?:{model?:string;executor?:{model?:string};status?:string;startedAt?:string;usage?:unknown;durationMs?:number};qa?:{report?:string;status?:string};build?:{result?:string}}
+type Run={liteStrategy?:string;generation?:{model?:string;executor?:{model?:string};status?:string;startedAt?:string;usage?:unknown;durationMs?:number};qa?:{report?:string;status?:string};build?:{result?:string}}
 type Screens=Partial<Record<Capture,{image:string;thumb?:string}>>
 export type AuditRow={key:string;name:string;category:string|null;run:string;status:string;model:string|null;requestedModel:string|null;tokens:number|null;generationMs:number|null;build:string|null;qa:string|null;initialQA:string|null;firstReportAvailable:boolean;qaAttempt:string|null;captureAttempt:string|null;findings:string[]|null;reason:string|null;screens:Screens;report:string;attempted:boolean;generated:boolean}
 const read=<T>(path:string):T=>JSON.parse(readFileSync(path,'utf8'))
@@ -131,7 +131,7 @@ export async function auditLiteBatch(root:string,id:string,exportZip=false){
   const reason=!Object.keys(screens).length?job.failures?.at(-1)?.message??(run?'A run ainda não tem capturas de QA.':'Diretório da run indisponível.'):null
   return {key,name:job.name,category:strings([record?.categoryName,...(Array.isArray(record?.categories)?record.categories:[])])[0]??null,
    run:expected,status:job.status,model:state?.generation?.model??null,requestedModel:state?.generation?.executor?.model??(job.attempted?batch.model??null:null),
-   tokens:numeric(job.tokens)??normalizeUsage(state?.generation?.usage).totalTokens,
+   tokens:numeric(job.tokens)??(state?.liteStrategy==='studio'?null:normalizeUsage(state?.generation?.usage).totalTokens),
    generationMs:numeric(job.generationMs)??numeric(state?.generation?.durationMs),build:state?.build?.result??job.build??(job.status==='build-failed'?'FAIL':null),
    qa:state?.qa?.status==='stale'?null:report?.result??state?.qa?.status??job.qa??(job.status==='qa-failed'?'FAIL':null),
    initialQA:initial?.result??null,firstReportAvailable:['PASS','FAIL'].includes(initial?.result??''),qaAttempt,captureAttempt,findings,reason,screens,

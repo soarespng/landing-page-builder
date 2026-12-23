@@ -1,0 +1,1043 @@
+[
+    {
+        "title":  "Advogado Criminal na Zona Leste - Dr. André Leitão",
+        "subTitle":  null,
+        "description":  null,
+        "ownerDescription":  "Advogado Criminal e Advogado de Inventário e Divorcio.",
+        "price":  null,
+        "categoryName":  "Advogado criminal",
+        "address":  "R. Antônio de Lucena - Tatuapé, São Paulo - SP, 03507-050, Brasil",
+        "neighborhood":  "Tatuapé",
+        "street":  "R. Antônio de Lucena",
+        "city":  "São Paulo",
+        "postalCode":  "03507-050",
+        "state":  "São Paulo",
+        "countryCode":  "BR",
+        "phone":  "+55 11 94000-7331",
+        "phoneUnformatted":  "+5511940007331",
+        "claimThisBusiness":  false,
+        "location":  {
+                         "lat":  -23.5437041,
+                         "lng":  -46.55052
+                     },
+        "locatedIn":  null,
+        "floor":  null,
+        "plusCode":  "FC4X+GQ Tatuapé, São Paulo - SP, Brasil",
+        "menu":  null,
+        "servicesLink":  null,
+        "totalScore":  5,
+        "permanentlyClosed":  false,
+        "temporarilyClosed":  false,
+        "placeId":  "ChIJY8RJlGFfzpQRkHYzNxCOEqY",
+        "categories":  [
+                           "Advogado criminal"
+                       ],
+        "fid":  "0x94ce5f619449c463:0xa6128e1037337690",
+        "cid":  "11966783360173569680",
+        "reviewsCount":  32,
+        "reviewsDistribution":  {
+                                    "oneStar":  0,
+                                    "twoStar":  0,
+                                    "threeStar":  0,
+                                    "fourStar":  0,
+                                    "fiveStar":  32
+                                },
+        "imagesCount":  5,
+        "imageCategories":  [
+                                "Tudo",
+                                "Do proprietário",
+                                "Street View e 360°"
+                            ],
+        "scrapedAt":  "2026-12-23T01:13:12.175Z",
+        "reserveTableUrl":  null,
+        "googleFoodUrl":  null,
+        "hotelStars":  null,
+        "hotelDescription":  null,
+        "checkInDate":  null,
+        "checkOutDate":  null,
+        "hotelAds":  [
+
+                     ],
+        "popularTimesLiveText":  "Agora: Geralmente não muito movimentado",
+        "popularTimesLivePercent":  null,
+        "popularTimesHistogram":  {
+                                      "Su":  [
+                                                 {
+                                                     "hour":  4,
+                                                     "occupancyPercent":  57
+                                                 },
+                                                 {
+                                                     "hour":  5,
+                                                     "occupancyPercent":  71
+                                                 },
+                                                 {
+                                                     "hour":  6,
+                                                     "occupancyPercent":  57
+                                                 },
+                                                 {
+                                                     "hour":  7,
+                                                     "occupancyPercent":  42
+                                                 },
+                                                 {
+                                                     "hour":  8,
+                                                     "occupancyPercent":  57
+                                                 },
+                                                 {
+                                                     "hour":  9,
+                                                     "occupancyPercent":  64
+                                                 },
+                                                 {
+                                                     "hour":  10,
+                                                     "occupancyPercent":  71
+                                                 },
+                                                 {
+                                                     "hour":  11,
+                                                     "occupancyPercent":  57
+                                                 },
+                                                 {
+                                                     "hour":  12,
+                                                     "occupancyPercent":  50
+                                                 },
+                                                 {
+                                                     "hour":  13,
+                                                     "occupancyPercent":  57
+                                                 },
+                                                 {
+                                                     "hour":  14,
+                                                     "occupancyPercent":  85
+                                                 },
+                                                 {
+                                                     "hour":  15,
+                                                     "occupancyPercent":  85
+                                                 },
+                                                 {
+                                                     "hour":  16,
+                                                     "occupancyPercent":  100
+                                                 },
+                                                 {
+                                                     "hour":  17,
+                                                     "occupancyPercent":  85
+                                                 },
+                                                 {
+                                                     "hour":  18,
+                                                     "occupancyPercent":  71
+                                                 },
+                                                 {
+                                                     "hour":  19,
+                                                     "occupancyPercent":  57
+                                                 },
+                                                 {
+                                                     "hour":  20,
+                                                     "occupancyPercent":  57
+                                                 },
+                                                 {
+                                                     "hour":  21,
+                                                     "occupancyPercent":  57
+                                                 },
+                                                 {
+                                                     "hour":  22,
+                                                     "occupancyPercent":  78
+                                                 },
+                                                 {
+                                                     "hour":  23,
+                                                     "occupancyPercent":  64
+                                                 },
+                                                 {
+                                                     "hour":  0,
+                                                     "occupancyPercent":  64
+                                                 },
+                                                 {
+                                                     "hour":  1,
+                                                     "occupancyPercent":  50
+                                                 },
+                                                 {
+                                                     "hour":  2,
+                                                     "occupancyPercent":  50
+                                                 },
+                                                 {
+                                                     "hour":  3,
+                                                     "occupancyPercent":  50
+                                                 }
+                                             ],
+                                      "Mo":  [
+                                                 {
+                                                     "hour":  4,
+                                                     "occupancyPercent":  42
+                                                 },
+                                                 {
+                                                     "hour":  5,
+                                                     "occupancyPercent":  50
+                                                 },
+                                                 {
+                                                     "hour":  6,
+                                                     "occupancyPercent":  42
+                                                 },
+                                                 {
+                                                     "hour":  7,
+                                                     "occupancyPercent":  42
+                                                 },
+                                                 {
+                                                     "hour":  8,
+                                                     "occupancyPercent":  28
+                                                 },
+                                                 {
+                                                     "hour":  9,
+                                                     "occupancyPercent":  28
+                                                 },
+                                                 {
+                                                     "hour":  10,
+                                                     "occupancyPercent":  28
+                                                 },
+                                                 {
+                                                     "hour":  11,
+                                                     "occupancyPercent":  28
+                                                 },
+                                                 {
+                                                     "hour":  12,
+                                                     "occupancyPercent":  42
+                                                 },
+                                                 {
+                                                     "hour":  13,
+                                                     "occupancyPercent":  50
+                                                 },
+                                                 {
+                                                     "hour":  14,
+                                                     "occupancyPercent":  57
+                                                 },
+                                                 {
+                                                     "hour":  15,
+                                                     "occupancyPercent":  35
+                                                 },
+                                                 {
+                                                     "hour":  16,
+                                                     "occupancyPercent":  35
+                                                 },
+                                                 {
+                                                     "hour":  17,
+                                                     "occupancyPercent":  50
+                                                 },
+                                                 {
+                                                     "hour":  18,
+                                                     "occupancyPercent":  50
+                                                 },
+                                                 {
+                                                     "hour":  19,
+                                                     "occupancyPercent":  35
+                                                 },
+                                                 {
+                                                     "hour":  20,
+                                                     "occupancyPercent":  21
+                                                 },
+                                                 {
+                                                     "hour":  21,
+                                                     "occupancyPercent":  14
+                                                 },
+                                                 {
+                                                     "hour":  22,
+                                                     "occupancyPercent":  7
+                                                 },
+                                                 {
+                                                     "hour":  23,
+                                                     "occupancyPercent":  14
+                                                 },
+                                                 {
+                                                     "hour":  0,
+                                                     "occupancyPercent":  21
+                                                 },
+                                                 {
+                                                     "hour":  1,
+                                                     "occupancyPercent":  28
+                                                 },
+                                                 {
+                                                     "hour":  2,
+                                                     "occupancyPercent":  28
+                                                 },
+                                                 {
+                                                     "hour":  3,
+                                                     "occupancyPercent":  42
+                                                 }
+                                             ],
+                                      "Tu":  [
+                                                 {
+                                                     "hour":  4,
+                                                     "occupancyPercent":  28
+                                                 },
+                                                 {
+                                                     "hour":  5,
+                                                     "occupancyPercent":  35
+                                                 },
+                                                 {
+                                                     "hour":  6,
+                                                     "occupancyPercent":  50
+                                                 },
+                                                 {
+                                                     "hour":  7,
+                                                     "occupancyPercent":  78
+                                                 },
+                                                 {
+                                                     "hour":  8,
+                                                     "occupancyPercent":  78
+                                                 },
+                                                 {
+                                                     "hour":  9,
+                                                     "occupancyPercent":  85
+                                                 },
+                                                 {
+                                                     "hour":  10,
+                                                     "occupancyPercent":  71
+                                                 },
+                                                 {
+                                                     "hour":  11,
+                                                     "occupancyPercent":  85
+                                                 },
+                                                 {
+                                                     "hour":  12,
+                                                     "occupancyPercent":  85
+                                                 },
+                                                 {
+                                                     "hour":  13,
+                                                     "occupancyPercent":  78
+                                                 },
+                                                 {
+                                                     "hour":  14,
+                                                     "occupancyPercent":  64
+                                                 },
+                                                 {
+                                                     "hour":  15,
+                                                     "occupancyPercent":  50
+                                                 },
+                                                 {
+                                                     "hour":  16,
+                                                     "occupancyPercent":  42
+                                                 },
+                                                 {
+                                                     "hour":  17,
+                                                     "occupancyPercent":  64
+                                                 },
+                                                 {
+                                                     "hour":  18,
+                                                     "occupancyPercent":  71
+                                                 },
+                                                 {
+                                                     "hour":  19,
+                                                     "occupancyPercent":  85
+                                                 },
+                                                 {
+                                                     "hour":  20,
+                                                     "occupancyPercent":  71
+                                                 },
+                                                 {
+                                                     "hour":  21,
+                                                     "occupancyPercent":  57
+                                                 },
+                                                 {
+                                                     "hour":  22,
+                                                     "occupancyPercent":  35
+                                                 },
+                                                 {
+                                                     "hour":  23,
+                                                     "occupancyPercent":  42
+                                                 },
+                                                 {
+                                                     "hour":  0,
+                                                     "occupancyPercent":  64
+                                                 },
+                                                 {
+                                                     "hour":  1,
+                                                     "occupancyPercent":  64
+                                                 },
+                                                 {
+                                                     "hour":  2,
+                                                     "occupancyPercent":  50
+                                                 },
+                                                 {
+                                                     "hour":  3,
+                                                     "occupancyPercent":  42
+                                                 }
+                                             ],
+                                      "We":  [
+                                                 {
+                                                     "hour":  4,
+                                                     "occupancyPercent":  57
+                                                 },
+                                                 {
+                                                     "hour":  5,
+                                                     "occupancyPercent":  35
+                                                 },
+                                                 {
+                                                     "hour":  6,
+                                                     "occupancyPercent":  21
+                                                 },
+                                                 {
+                                                     "hour":  7,
+                                                     "occupancyPercent":  7
+                                                 },
+                                                 {
+                                                     "hour":  8,
+                                                     "occupancyPercent":  21
+                                                 },
+                                                 {
+                                                     "hour":  9,
+                                                     "occupancyPercent":  50
+                                                 },
+                                                 {
+                                                     "hour":  10,
+                                                     "occupancyPercent":  78
+                                                 },
+                                                 {
+                                                     "hour":  11,
+                                                     "occupancyPercent":  78
+                                                 },
+                                                 {
+                                                     "hour":  12,
+                                                     "occupancyPercent":  42
+                                                 },
+                                                 {
+                                                     "hour":  13,
+                                                     "occupancyPercent":  28
+                                                 },
+                                                 {
+                                                     "hour":  14,
+                                                     "occupancyPercent":  35
+                                                 },
+                                                 {
+                                                     "hour":  15,
+                                                     "occupancyPercent":  64
+                                                 },
+                                                 {
+                                                     "hour":  16,
+                                                     "occupancyPercent":  100
+                                                 },
+                                                 {
+                                                     "hour":  17,
+                                                     "occupancyPercent":  71
+                                                 },
+                                                 {
+                                                     "hour":  18,
+                                                     "occupancyPercent":  71
+                                                 },
+                                                 {
+                                                     "hour":  19,
+                                                     "occupancyPercent":  57
+                                                 },
+                                                 {
+                                                     "hour":  20,
+                                                     "occupancyPercent":  85
+                                                 },
+                                                 {
+                                                     "hour":  21,
+                                                     "occupancyPercent":  78
+                                                 },
+                                                 {
+                                                     "hour":  22,
+                                                     "occupancyPercent":  64
+                                                 },
+                                                 {
+                                                     "hour":  23,
+                                                     "occupancyPercent":  57
+                                                 },
+                                                 {
+                                                     "hour":  0,
+                                                     "occupancyPercent":  42
+                                                 },
+                                                 {
+                                                     "hour":  1,
+                                                     "occupancyPercent":  35
+                                                 },
+                                                 {
+                                                     "hour":  2,
+                                                     "occupancyPercent":  50
+                                                 },
+                                                 {
+                                                     "hour":  3,
+                                                     "occupancyPercent":  57
+                                                 }
+                                             ],
+                                      "Th":  [
+                                                 {
+                                                     "hour":  4,
+                                                     "occupancyPercent":  85
+                                                 },
+                                                 {
+                                                     "hour":  5,
+                                                     "occupancyPercent":  78
+                                                 },
+                                                 {
+                                                     "hour":  6,
+                                                     "occupancyPercent":  64
+                                                 },
+                                                 {
+                                                     "hour":  7,
+                                                     "occupancyPercent":  42
+                                                 },
+                                                 {
+                                                     "hour":  8,
+                                                     "occupancyPercent":  42
+                                                 },
+                                                 {
+                                                     "hour":  9,
+                                                     "occupancyPercent":  64
+                                                 },
+                                                 {
+                                                     "hour":  10,
+                                                     "occupancyPercent":  57
+                                                 },
+                                                 {
+                                                     "hour":  11,
+                                                     "occupancyPercent":  64
+                                                 },
+                                                 {
+                                                     "hour":  12,
+                                                     "occupancyPercent":  50
+                                                 },
+                                                 {
+                                                     "hour":  13,
+                                                     "occupancyPercent":  35
+                                                 },
+                                                 {
+                                                     "hour":  14,
+                                                     "occupancyPercent":  21
+                                                 },
+                                                 {
+                                                     "hour":  15,
+                                                     "occupancyPercent":  21
+                                                 },
+                                                 {
+                                                     "hour":  16,
+                                                     "occupancyPercent":  28
+                                                 },
+                                                 {
+                                                     "hour":  17,
+                                                     "occupancyPercent":  35
+                                                 },
+                                                 {
+                                                     "hour":  18,
+                                                     "occupancyPercent":  42
+                                                 },
+                                                 {
+                                                     "hour":  19,
+                                                     "occupancyPercent":  35
+                                                 },
+                                                 {
+                                                     "hour":  20,
+                                                     "occupancyPercent":  42
+                                                 },
+                                                 {
+                                                     "hour":  21,
+                                                     "occupancyPercent":  57
+                                                 },
+                                                 {
+                                                     "hour":  22,
+                                                     "occupancyPercent":  50
+                                                 },
+                                                 {
+                                                     "hour":  23,
+                                                     "occupancyPercent":  50
+                                                 },
+                                                 {
+                                                     "hour":  0,
+                                                     "occupancyPercent":  50
+                                                 },
+                                                 {
+                                                     "hour":  1,
+                                                     "occupancyPercent":  57
+                                                 },
+                                                 {
+                                                     "hour":  2,
+                                                     "occupancyPercent":  71
+                                                 },
+                                                 {
+                                                     "hour":  3,
+                                                     "occupancyPercent":  64
+                                                 }
+                                             ],
+                                      "Fr":  [
+                                                 {
+                                                     "hour":  4,
+                                                     "occupancyPercent":  35
+                                                 },
+                                                 {
+                                                     "hour":  5,
+                                                     "occupancyPercent":  42
+                                                 },
+                                                 {
+                                                     "hour":  6,
+                                                     "occupancyPercent":  28
+                                                 },
+                                                 {
+                                                     "hour":  7,
+                                                     "occupancyPercent":  35
+                                                 },
+                                                 {
+                                                     "hour":  8,
+                                                     "occupancyPercent":  42
+                                                 },
+                                                 {
+                                                     "hour":  9,
+                                                     "occupancyPercent":  57
+                                                 },
+                                                 {
+                                                     "hour":  10,
+                                                     "occupancyPercent":  50
+                                                 },
+                                                 {
+                                                     "hour":  11,
+                                                     "occupancyPercent":  35
+                                                 },
+                                                 {
+                                                     "hour":  12,
+                                                     "occupancyPercent":  28
+                                                 },
+                                                 {
+                                                     "hour":  13,
+                                                     "occupancyPercent":  35
+                                                 },
+                                                 {
+                                                     "hour":  14,
+                                                     "occupancyPercent":  50
+                                                 },
+                                                 {
+                                                     "hour":  15,
+                                                     "occupancyPercent":  50
+                                                 },
+                                                 {
+                                                     "hour":  16,
+                                                     "occupancyPercent":  35
+                                                 },
+                                                 {
+                                                     "hour":  17,
+                                                     "occupancyPercent":  42
+                                                 },
+                                                 {
+                                                     "hour":  18,
+                                                     "occupancyPercent":  57
+                                                 },
+                                                 {
+                                                     "hour":  19,
+                                                     "occupancyPercent":  50
+                                                 },
+                                                 {
+                                                     "hour":  20,
+                                                     "occupancyPercent":  64
+                                                 },
+                                                 {
+                                                     "hour":  21,
+                                                     "occupancyPercent":  50
+                                                 },
+                                                 {
+                                                     "hour":  22,
+                                                     "occupancyPercent":  42
+                                                 },
+                                                 {
+                                                     "hour":  23,
+                                                     "occupancyPercent":  42
+                                                 },
+                                                 {
+                                                     "hour":  0,
+                                                     "occupancyPercent":  35
+                                                 },
+                                                 {
+                                                     "hour":  1,
+                                                     "occupancyPercent":  28
+                                                 },
+                                                 {
+                                                     "hour":  2,
+                                                     "occupancyPercent":  28
+                                                 },
+                                                 {
+                                                     "hour":  3,
+                                                     "occupancyPercent":  42
+                                                 }
+                                             ],
+                                      "Sa":  [
+                                                 {
+                                                     "hour":  4,
+                                                     "occupancyPercent":  21
+                                                 },
+                                                 {
+                                                     "hour":  5,
+                                                     "occupancyPercent":  28
+                                                 },
+                                                 {
+                                                     "hour":  6,
+                                                     "occupancyPercent":  42
+                                                 },
+                                                 {
+                                                     "hour":  7,
+                                                     "occupancyPercent":  57
+                                                 },
+                                                 {
+                                                     "hour":  8,
+                                                     "occupancyPercent":  42
+                                                 },
+                                                 {
+                                                     "hour":  9,
+                                                     "occupancyPercent":  35
+                                                 },
+                                                 {
+                                                     "hour":  10,
+                                                     "occupancyPercent":  21
+                                                 },
+                                                 {
+                                                     "hour":  11,
+                                                     "occupancyPercent":  21
+                                                 },
+                                                 {
+                                                     "hour":  12,
+                                                     "occupancyPercent":  21
+                                                 },
+                                                 {
+                                                     "hour":  13,
+                                                     "occupancyPercent":  28
+                                                 },
+                                                 {
+                                                     "hour":  14,
+                                                     "occupancyPercent":  35
+                                                 },
+                                                 {
+                                                     "hour":  15,
+                                                     "occupancyPercent":  42
+                                                 },
+                                                 {
+                                                     "hour":  16,
+                                                     "occupancyPercent":  57
+                                                 },
+                                                 {
+                                                     "hour":  17,
+                                                     "occupancyPercent":  78
+                                                 },
+                                                 {
+                                                     "hour":  18,
+                                                     "occupancyPercent":  85
+                                                 },
+                                                 {
+                                                     "hour":  19,
+                                                     "occupancyPercent":  64
+                                                 },
+                                                 {
+                                                     "hour":  20,
+                                                     "occupancyPercent":  42
+                                                 },
+                                                 {
+                                                     "hour":  21,
+                                                     "occupancyPercent":  42
+                                                 },
+                                                 {
+                                                     "hour":  22,
+                                                     "occupancyPercent":  57
+                                                 },
+                                                 {
+                                                     "hour":  23,
+                                                     "occupancyPercent":  71
+                                                 },
+                                                 {
+                                                     "hour":  0,
+                                                     "occupancyPercent":  64
+                                                 },
+                                                 {
+                                                     "hour":  1,
+                                                     "occupancyPercent":  78
+                                                 },
+                                                 {
+                                                     "hour":  2,
+                                                     "occupancyPercent":  50
+                                                 },
+                                                 {
+                                                     "hour":  3,
+                                                     "occupancyPercent":  35
+                                                 }
+                                             ]
+                                  },
+        "openingHours":  [
+                             {
+                                 "day":  "terça-feira",
+                                 "hours":  "Atendimento 24 horas"
+                             },
+                             {
+                                 "day":  "quarta-feira",
+                                 "hours":  "Atendimento 24 horas"
+                             },
+                             {
+                                 "day":  "quinta-feira",
+                                 "hours":  "Atendimento 24 horas"
+                             },
+                             {
+                                 "day":  "sexta-feira",
+                                 "hours":  "Atendimento 24 horas"
+                             },
+                             {
+                                 "day":  "sábado",
+                                 "hours":  "Atendimento 24 horas"
+                             },
+                             {
+                                 "day":  "domingo",
+                                 "hours":  "Atendimento 24 horas"
+                             },
+                             {
+                                 "day":  "segunda-feira",
+                                 "hours":  "Atendimento 24 horas"
+                             }
+                         ],
+        "wasOpenAtScrapeTime":  true,
+        "peopleAlsoSearch":  [
+                                 {
+                                     "category":  "Outras pessoas pesquisaram",
+                                     "title":  "r.esteves.adv - Advogado Criminalista",
+                                     "reviewsCount":  225,
+                                     "totalScore":  5
+                                 },
+                                 {
+                                     "category":  "Outras pessoas pesquisaram",
+                                     "title":  "Leandro Dias - Advocacia Criminal",
+                                     "reviewsCount":  4,
+                                     "totalScore":  5
+                                 },
+                                 {
+                                     "category":  "Outras pessoas pesquisaram",
+                                     "title":  "Dra Tais silva Santos | Advogada Criminalista",
+                                     "reviewsCount":  45,
+                                     "totalScore":  5
+                                 },
+                                 {
+                                     "category":  "Outras pessoas pesquisaram",
+                                     "title":  "️ Ivan Carvalho Neto Advogado Criminalista em São Paulo",
+                                     "reviewsCount":  11,
+                                     "totalScore":  4.9
+                                 },
+                                 {
+                                     "category":  "Outras pessoas pesquisaram",
+                                     "title":  "André Dias Advogados",
+                                     "reviewsCount":  17,
+                                     "totalScore":  4.6
+                                 }
+                             ],
+        "placesTags":  [
+
+                       ],
+        "reviewsTags":  [
+                            {
+                                "title":  "olhos",
+                                "count":  2
+                            },
+                            {
+                                "title":  "processo",
+                                "count":  2
+                            },
+                            {
+                                "title":  "ética",
+                                "count":  2
+                            },
+                            {
+                                "title":  "honestidade",
+                                "count":  2
+                            },
+                            {
+                                "title":  "atenção",
+                                "count":  2
+                            }
+                        ],
+        "additionalInfo":  {
+                               "Acessibilidade":  [
+                                                      {
+                                                          "Estacionamento com acessibilidade para pessoas em cadeira de rodas":  true
+                                                      }
+                                                  ],
+                               "Comodidades":  [
+                                                   {
+                                                       "Banheiro":  true
+                                                   }
+                                               ],
+                               "Planejamento":  [
+                                                    {
+                                                        "É recomendado marcar hora":  true
+                                                    }
+                                                ]
+                           },
+        "gasPrices":  [
+
+                      ],
+        "url":  "https://www.google.com/maps/search/?api=1\u0026query=Advogado%20Criminal%20na%20Zona%20Leste%20-%20Dr.%20Andr%C3%A9%20Leit%C3%A3o\u0026query_place_id=ChIJY8RJlGFfzpQRkHYzNxCOEqY",
+        "searchPageUrl":  "https://www.google.com/maps/search/Advogado/@-23.49336510084717,-46.526595358529136,13z?hl=pt-BR",
+        "searchString":  "Advogado",
+        "language":  "pt-BR",
+        "rank":  11,
+        "isAdvertisement":  false,
+        "imageUrl":  "https://gz0.googleusercontent.com/grass-cs/AL4_8Wh1uo6uPJsg6eFcB7mcREkCgj5DI5a2r9ULOWK3Yu8buowZQe9AYm1Lp1bmN2gPHid2swo-lUTVoKu6B09JURaEdikB5PFJubm_Cp5RlYYDoB86aZsN83viglf_jluOQv24S_RG=w411-h657-k-no",
+        "kgmid":  "/g/11h0bktyjt",
+        "businessProfileId":  "13842859120741844546",
+        "questionsAndAnswers":  [
+
+                                ],
+        "webResults":  [
+                           {
+                               "title":  "‍ Advogado Criminal,Família e Sucessões (@adv.andreleitao)",
+                               "displayedUrl":  "https://www.instagram.com › adv.andreleitao",
+                               "url":  "https://www.instagram.com/adv.andreleitao/",
+                               "description":  "Andre Leitao - ‍  Advogado Criminal,Família e Sucessões · @adv.andreleitao."
+                           },
+                           {
+                               "title":  "Advogado Criminal na Zona Leste - Dr. André Leitão",
+                               "displayedUrl":  "https://wanderboat.ai › brazil",
+                               "url":  "https://wanderboat.ai/local-businesses/brazil/regi%C3%A3o-imediata-de-s%C3%A3o-paulo/advogado-criminal-na-zona-leste---dr.-andr%C3%A9-leit%C3%A3o/huNNg66iSxKLd1CrF5WKIg",
+                               "description":  "Plan your visit to Advogado Criminal na Zona Leste - Dr. André Leitão in R. Antônio de Lucena - Tatuapé, São Paulo - SP, 03507-050, Brazil."
+                           },
+                           {
+                               "title":  "Andre Leitao - ‍  Advogado Criminal,Família e Sucessões",
+                               "displayedUrl":  "https://www.instagram.com › ...",
+                               "url":  "https://www.instagram.com/p/CqbTR_DpiXd/?hl\\u003dgu",
+                               "description":  "Olá, prazer em conhecê-lo em meu conselho. Fiquei profundamente comovido depois de ler sua postagem. Posso sentir que ele é uma pessoa que ..."
+                           }
+                       ],
+        "tableReservationLinks":  [
+
+                                  ],
+        "tableReservationProviders":  [
+
+                                      ],
+        "bookingLinks":  [
+
+                         ],
+        "restaurantData":  {
+                               "tableReservationProvider":  null
+                           },
+        "ownerUpdates":  [
+
+                         ],
+        "imageUrls":  [
+
+                      ],
+        "reviews":  [
+                        {
+                            "textTranslated":  null,
+                            "translatedLanguage":  "pt-BR",
+                            "text":  "Dr Andre, extremamente competente e comprometido, indico de olhos fechados.",
+                            "originalLanguage":  "pt",
+                            "publishAt":  "3 semanas atrás",
+                            "publishedAtDate":  "2026-11-30T15:12:24.026Z",
+                            "likesCount":  0,
+                            "reviewId":  "Ci9DQUlRQUNvZENodHljRjlvT21WcFdqQnJaakUzTFhsaWN6YzJTbHBYWVVnNWJtYxAB",
+                            "reviewUrl":  "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT21WcFdqQnJaakUzTFhsaWN6YzJTbHBYWVVnNWJtYxAB!2m1!1s0x0:0xa6128e1037337690!3m1!1s2@1:CAIQACodChtycF9oOmVpWjBrZjE3LXliczc2SlpXYUg5bmc%7C%7C?hl=pt-BR",
+                            "reviewOrigin":  "Google",
+                            "stars":  5,
+                            "rating":  null,
+                            "responseFromOwnerDate":  null,
+                            "responseFromOwnerText":  null,
+                            "reviewImageUrls":  [
+
+                                                ],
+                            "reviewContext":  {
+
+                                              },
+                            "reviewDetailedRating":  {
+
+                                                     },
+                            "visitedIn":  null,
+                            "reviewerNumberOfReviews":  5,
+                            "isLocalGuide":  true,
+                            "reviewerId":  "103066934240474191025",
+                            "reviewerPhotoUrl":  "https://lh3.googleusercontent.com/a-/ALV-UjWtY6MUmPpYYgdXFkUcwzPnqsJ_kN0jahu78J_R1IYqqq6sOsw=s64-c-rp-mo-ba12-br100",
+                            "reviewerUrl":  "https://www.google.com/maps/contrib/103066934240474191025/reviews?hl=pt-BR",
+                            "name":  "marcelo cruz"
+                        },
+                        {
+                            "textTranslated":  null,
+                            "translatedLanguage":  "pt-BR",
+                            "text":  "Gostaria de expressar minha satisfação em relação ao atendimento prestado pelo advogado André. Sua dedicação e presteza foram notáveis, especialmente nos momentos em que mais precisei de suporte jurídico. Sua expertise nos campos de inventário e direito criminal demonstram seu profissionalismo e competência, proporcionando-me a segurança necessária durante o processo.\u003cbr\u003e\u003cbr\u003eAgradeço pelo excelente serviço prestado e recomendo os serviços dele sem hesitação.",
+                            "originalLanguage":  "pt",
+                            "publishAt":  "2 anos atrás",
+                            "publishedAtDate":  "2024-02-21T15:11:48.893Z",
+                            "likesCount":  0,
+                            "reviewId":  "ChZDSUhNMG9nS0VJQ0FnSURkN0tDZUxBEAE",
+                            "reviewUrl":  "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sChZDSUhNMG9nS0VJQ0FnSURkN0tDZUxBEAE!2m1!1s0x0:0xa6128e1037337690!3m1!1s2@1:CIHM0ogKEICAgIDd7KCeLA%7C%7C?hl=pt-BR",
+                            "reviewOrigin":  "Google",
+                            "stars":  5,
+                            "rating":  null,
+                            "responseFromOwnerDate":  null,
+                            "responseFromOwnerText":  null,
+                            "reviewImageUrls":  [
+
+                                                ],
+                            "reviewContext":  {
+
+                                              },
+                            "reviewDetailedRating":  {
+
+                                                     },
+                            "visitedIn":  null,
+                            "reviewerNumberOfReviews":  39,
+                            "isLocalGuide":  true,
+                            "reviewerId":  "117943395354330904571",
+                            "reviewerPhotoUrl":  "https://lh3.googleusercontent.com/a-/ALV-UjW9z4YhgcdfU6Q8Mch8qa3z2-x6v3rQHIm5jNwyvUnPCD6mA-T3TQ=s64-c-rp-mo-ba12-br100",
+                            "reviewerUrl":  "https://www.google.com/maps/contrib/117943395354330904571/reviews?hl=pt-BR",
+                            "name":  "Tatiane Lopes"
+                        },
+                        {
+                            "textTranslated":  null,
+                            "translatedLanguage":  "pt-BR",
+                            "text":  "Seu comprometimento com os clientes e sua habilidade em apresentar argumentos convincentes destacam-no como um advogado excepcional. Parabéns pelo seu trabalho dedicado e ético. Parabéns Dr André Leitão",
+                            "originalLanguage":  "pt",
+                            "publishAt":  "2 anos atrás",
+                            "publishedAtDate":  "2024-02-16T14:44:22.060Z",
+                            "likesCount":  0,
+                            "reviewId":  "ChZDSUhNMG9nS0VJQ0FnSUNkdWFXR2J3EAE",
+                            "reviewUrl":  "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sChZDSUhNMG9nS0VJQ0FnSUNkdWFXR2J3EAE!2m1!1s0x0:0xa6128e1037337690!3m1!1s2@1:CIHM0ogKEICAgICduaWGbw%7C%7C?hl=pt-BR",
+                            "reviewOrigin":  "Google",
+                            "stars":  5,
+                            "rating":  null,
+                            "responseFromOwnerDate":  null,
+                            "responseFromOwnerText":  null,
+                            "reviewImageUrls":  [
+
+                                                ],
+                            "reviewContext":  {
+
+                                              },
+                            "reviewDetailedRating":  {
+
+                                                     },
+                            "visitedIn":  null,
+                            "reviewerNumberOfReviews":  14,
+                            "isLocalGuide":  false,
+                            "reviewerId":  "115041258812856641904",
+                            "reviewerPhotoUrl":  "https://lh3.googleusercontent.com/a/ACg8ocK3mCfScXXecEOqTPj_B-2gJ7N9_CpiUHdmNJHYfrNEZZL03w=s64-c-rp-mo-br100",
+                            "reviewerUrl":  "https://www.google.com/maps/contrib/115041258812856641904/reviews?hl=pt-BR",
+                            "name":  "Carlos Alberto"
+                        },
+                        {
+                            "textTranslated":  null,
+                            "translatedLanguage":  "pt-BR",
+                            "text":  "Toda a gestão do meu processo foi excelente. O Dr. André tem muita experiência e conhecimento na área e tudo correu de forma muito tranquila e ágil!",
+                            "originalLanguage":  "pt",
+                            "publishAt":  "2 anos atrás",
+                            "publishedAtDate":  "2024-02-16T19:32:28.635Z",
+                            "likesCount":  0,
+                            "reviewId":  "ChZDSUhNMG9nS0VJQ0FnSUNkcFp6VEp3EAE",
+                            "reviewUrl":  "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sChZDSUhNMG9nS0VJQ0FnSUNkcFp6VEp3EAE!2m1!1s0x0:0xa6128e1037337690!3m1!1s2@1:CIHM0ogKEICAgICdpZzTJw%7C%7C?hl=pt-BR",
+                            "reviewOrigin":  "Google",
+                            "stars":  5,
+                            "rating":  null,
+                            "responseFromOwnerDate":  null,
+                            "responseFromOwnerText":  null,
+                            "reviewImageUrls":  [
+
+                                                ],
+                            "reviewContext":  {
+
+                                              },
+                            "reviewDetailedRating":  {
+
+                                                     },
+                            "visitedIn":  null,
+                            "reviewerNumberOfReviews":  6,
+                            "isLocalGuide":  false,
+                            "reviewerId":  "109559710354110843569",
+                            "reviewerPhotoUrl":  "https://lh3.googleusercontent.com/a/ACg8ocKyxAsCudYNe9enUZgfdnhqiljmMf12HxvIWUpDaciZpoww=s64-c-rp-mo-br100",
+                            "reviewerUrl":  "https://www.google.com/maps/contrib/109559710354110843569/reviews?hl=pt-BR",
+                            "name":  "Fabio Luis"
+                        }
+                    ],
+        "leadsEnrichment":  [
+
+                            ]
+    }
+]

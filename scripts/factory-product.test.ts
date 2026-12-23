@@ -1,3 +1,6 @@
+import {prepareCreationVisuals} from './lib/creation-visuals.ts'
+import {structuralPeerReview} from './lib/structural-peer-review.ts'
+import {resolveBusinessMap} from './fixtures/BusinessMap.tsx'
 import assert from 'node:assert/strict'
 import {mkdtempSync,mkdirSync,readFileSync,writeFileSync,existsSync,copyFileSync,symlinkSync,cpSync} from 'node:fs'
 import {tmpdir} from 'node:os'
@@ -28,6 +31,7 @@ import {exportPreview,initBatch} from './lib/factory-batch.ts'
 import {digestContent,recordDemoContentApproval,unsupportedRenderedCredentials} from './lib/demo-content.ts'
 import {ART_CRITERIA,recordArtReview,normalizeArtDirection} from './lib/art-direction.ts'
 import {LEGAL_FILE,LEGAL_POLICY,legalHash,recordLegalReview,type ProfessionalBrief} from './lib/legal-factory.ts'
+import {directionSchema,selectKnowledge,validateDirection} from './lib/lite-studio.ts'
 import {recordReferenceCritique} from './lib/visual-references.ts'
 import {digest,REVIEW_REGIONS,demoQualityCriteria} from './lib/visual-review-contract.ts'
 
@@ -304,6 +308,28 @@ try{
  },offer)
  assert.deepEqual((await inspectProductPage(page,unconfirmed,plan,offerOptions)).errors,[])
  assert.deepEqual((await inspectProductPage(page,matrix,plan,offerOptions)).errors,[])
+ // Two independent offers plus one contextual region must reconcile once.
+ const distributed=await browser.newPage()
+ await distributed.setContent(markup)
+ await distributed.evaluate(([first,second])=>{
+  const group=document.querySelector('[data-product-proposal]')!
+  group.innerHTML='<article data-product-offer>'+first+'</article>'
+  const region=document.querySelector('[data-product-region="institucional"]')!
+  region.setAttribute('data-product-region','atuacao complementar')
+  region.insertAdjacentHTML('beforeend','<div data-product-proposal><article data-product-offer>'+second+'</article></div>')
+  document.querySelector('[data-product-region="abordagem"]')!.setAttribute('data-product-region','atuacao contexto')
+ },[proposalText,offer])
+ const coverage=async(labels=[proposalText,offer])=>(await inspectProductPage(distributed,unconfirmed,plan,
+  {...offerOptions,free:true,direct:true,proposedOffers:labels})).errors.filter(e=>/ofertas|registro editorial|proposta exibida/.test(e))
+ assert.deepEqual(await coverage(),[])
+ assert((await coverage([offer])).length)
+ assert((await coverage([proposalText,offer,'Serviço ausente'])).length)
+ const last=distributed.locator('[data-product-proposal]').last()
+ await last.evaluate(el=>el.setAttribute('hidden',''))
+ assert((await coverage()).length)
+ await last.evaluate(el=>{el.removeAttribute('hidden');document.querySelector('footer')!.append(el)})
+ assert((await coverage()).length)
+ await distributed.close()
  await page.getByText(offer,{exact:true}).evaluate(element=>element.remove())
  assert((await inspectProductPage(page,matrix,plan,offerOptions)).errors.some(error=>error.includes('bloco identificado')))
  await page.locator('[data-product-wa="navbar"]').evaluate(element=>element.setAttribute('href','tel:+551139990100'))
@@ -388,12 +414,53 @@ assert.throws(()=>liteCodexOptions({FACTORY_CODEX_MODEL:'fixture',FACTORY_CODEX_
 const priorModel=process.env.FACTORY_CODEX_MODEL,priorEffort=process.env.FACTORY_CODEX_REASONING_EFFORT
 process.env.FACTORY_CODEX_MODEL='fixture-terra'
 process.env.FACTORY_CODEX_REASONING_EFFORT='low'
-const liteOptions:NonNullable<Parameters<typeof runLite>[3]>={...options,professionalBrief:profile,visualAssets:{version:1,assets},performance:{version:1,rates:[]}}
+const liteOptions:NonNullable<Parameters<typeof runLite>[3]>={...options,studio:false,professionalBrief:{...profile,fields:{...profile.fields,contact:{...confirmed,value:wa}}},visualAssets:{version:1,assets},performance:{version:1,rates:[]}}
 assert.equal((await runLite(root,lite,raw,liteOptions)).status,'prepared')
+const adrianaIndex=process.argv.indexOf('--adriana-fixture')
+if(adrianaIndex!==-1){
+ const input=read(process.argv[adrianaIndex+1])
+ const [record]=input
+ const fixtureRun=join(temp,'clients','fixture','runs','adriana-input')
+ const fixtureOptions={...liteOptions,professionalBrief:undefined,mapIntegration:undefined}
+ assert.equal((await runLite(root,fixtureRun,input,fixtureOptions)).status,'prepared')
+ const prompt=factoryPrompt(fixtureRun)
+ const client=JSON.parse(prompt.split('\nDADOS DO CLIENTE\n')[1])
+ assert.equal(client.contact,null)
+ assert.equal(client.address,record.address)
+ assert.equal(client.proposed.scenario,'declared-offer')
+ assert(client.facts.some((f:any)=>f.kind==='owner-profile'&&f.sourcePath==='ownerDescription'&&
+  f.status==='source-declared'&&/1997.*divórcio.*inventário.*aposentadoria/i.test(f.value)))
+ assert.equal(read(join(fixtureRun,'site/src/business-location.json')).placeId,record.placeId)
+ assert.deepEqual(read(join(fixtureRun,'site/src/business-location.json')).location,record.location)
+ const map=resolveBusinessMap(read(join(fixtureRun,'site/src/business-location.json')))
+ assert(map&&new URL(map.src).searchParams.get('output')==='embed')
+ assert(map&&new URL(map.external).searchParams.get('query_place_id')===record.placeId)
+ assert(!existsSync(join(fixtureRun,'site/src/App.tsx')))
+ const confirmedRun=join(temp,'clients','fixture','runs','adriana-confirmation-test')
+ assert.equal((await runLite(root,confirmedRun,[{...record,confirmedWhatsapp:record.phoneUnformatted}],fixtureOptions)).status,'prepared')
+ const contact=read(join(confirmedRun,'VISUAL-CONTEXT.json')).contacts
+ assert.equal(contact.primary.sourcePath,'confirmedWhatsapp')
+ assert.equal(contact.verification,'confirmed')
+ assert.equal(read(join(confirmedRun,'factory.json')).publication,'blocked')
+ console.log('Adriana real input: PASS (preparation and prompt only, simulated channel confirmation)')
+}
+
 const litePrompt=factoryPrompt(lite)
+assert(litePrompt.includes("position:'navbar'|'hero'|'contextual'|'final'|'footer'|'flutuante'"))
+assert(litePrompt.includes('Não passe href'))
+assert(litePrompt.includes('<WhatsAppAction position="hero" className="cta">Conversar pelo WhatsApp</WhatsAppAction>'))
+assert(litePrompt.includes('<WhatsAppAction position="flutuante" className="floating" />'))
+assert(litePrompt.includes('businessMapRoute(business:MapBusiness): string | null'))
 assert(!litePrompt.includes('COMMERCIAL-PLAN.json')&&!litePrompt.includes('CREATION-CONTEXT.json'))
 assert(Buffer.byteLength(litePrompt)<12000)
 assert.equal(litePrompt.split(wa).length,2)
+assert.equal(read(join(lite,'factory.json')).liteContractVersion,2)
+const protectedAction=join(lite,'site/src/WhatsAppAction.tsx')
+const actionSource=readFileSync(protectedAction)
+try{
+ writeFileSync(protectedAction,'export default function Broken(){return null}')
+ assert.throws(()=>factoryPrompt(lite),/Componente de contato protegido alterado/)
+}finally{writeFileSync(protectedAction,actionSource)}
 const protectedMap=readFileSync(join(lite,'site/src/BusinessMap.tsx'))
 // The mobile control is injected into the fixture navbar and toggles its real link group.
 const menuHeader=header.replace('<strong>'+raw.title+'</strong><nav>',`<nav data-product-navbar><strong>${raw.title}</strong><button aria-controls="lite-links" aria-expanded="false" type="button">Menu</button><div id="lite-links">`)
@@ -406,18 +473,47 @@ const legacyDirectApp=app.replace(JSON.stringify(header),JSON.stringify(menuHead
  .replace(proposalText,'<span data-product-proposed>'+proposalText+'</span>')
  .replace('import BusinessMap', "import {useEffect} from 'react'\nimport BusinessMap")
  .replace('function App(){return',`function App(){useEffect(()=>{const menu=document.querySelector('button[aria-controls="lite-links"]')!;const toggle=()=>menu.setAttribute('aria-expanded',menu.getAttribute('aria-expanded')==='true'?'false':'true');const escape=(event:Event)=>{if((event as KeyboardEvent).key==='Escape')menu.setAttribute('aria-expanded','false')};menu.addEventListener('click',toggle);menu.addEventListener('keydown',escape);return ()=>{menu.removeEventListener('click',toggle);menu.removeEventListener('keydown',escape)}},[]);return`)
-// Candidate destination is active for the demonstrative contact policy.
-const directApp=legacyDirectApp
+const baseApp=legacyDirectApp
+ .replace(JSON.stringify(actions('contextual')).slice(1,-1),'')
+ .replace(JSON.stringify(footer),JSON.stringify(footer.replace(actions('flutuante'),
+  actions('flutuante').replace('<a ','<a aria-label="Conversar pelo WhatsApp" ').replace('>WhatsApp</a>','></a>'))))
+ .replace("import BusinessMap from", "import BusinessMap, {resolveBusinessMap} from")
+ .replace('<BusinessMap business={location}/>','<BusinessMap business={location}/><a href={resolveBusinessMap(location)?.external}>Traçar rota</a>')
+const encode=(html:string)=>JSON.stringify(html).slice(1,-1)
+const figures=photos.map((p:any)=>`<figure><img src="./assets/${p.target}" alt="Ilustração"><figcaption>Imagem ilustrativa</figcaption></figure>`)
+function composeFixture(layout:string){
+ const from=baseApp.indexOf(encode('<section id="atuacao"'))
+ const to=baseApp.indexOf('}}/>',from)
+ return (baseApp.slice(0,from)+encode(layout)+baseApp.slice(to-1))
+  .replace(encode('<a href="#institucional">institucional</a>'),'')
+  .replace(encode('<a href="#abordagem">abordagem</a>'),'')
+  .replace(encode(actions('navbar')),'').replace(encode(actions('footer')),'')
+}
+const service=`<article id="atuacao" data-product-region="institucional atuacao"><h2>${raw.title}</h2><p data-product-proposed>${proposalText}</p></article>`
+const guide=`<section id="jornada" data-product-region="documentos"><h2>Documentos</h2><p>Identifique os documentos relacionados ao acordo familiar e as datas que precisam de esclarecimento.</p></section>`
+const contextBlock='<div id="acordo" data-product-region="acordo"><h2>Acordos</h2><p>Um acordo já assinado pode ajudar a delimitar quais pontos ainda precisam de orientação.</p></div>'
+const directApp=composeFixture(service+figures[0]+guide+figures[1]+contextBlock+figures[2])
+const alternative=composeFixture('<aside>'+figures.join('')+'</aside>'+contextBlock+guide+service)
 let liteCalls=0
 const directCss=readFileSync(join(run,'site/src/styles.css'),'utf8')+`
+html {scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html {scroll-behavior:auto}}
+[data-product-wa="flutuante"] {width:56px;height:56px;border-radius:50%;display:grid;place-items:center}
 nav[data-product-navbar] { align-items:center }
 #lite-links { display:flex; flex-wrap:wrap; gap:12px }
 @media(max-width:480px){[aria-controls="lite-links"][aria-expanded="false"] + #lite-links { display:none }}
 `
-const liteResponse=JSON.stringify({appTsx:directApp,stylesCss:directCss})
+const litePlan={audience:'Pessoas em reorganização familiar',offer:'Orientação jurídica em direito de família',
+ opening:'Relacionar a atuação ao contexto familiar',nextStep:'Conversar pelo WhatsApp confirmado'}
+const liteResponse=JSON.stringify({appTsx:directApp,stylesCss:directCss,commercialPlan:litePlan})
 const liteDependencies={
  generation:{check:async()=>({command:['fake'],version:'fixture',billingMode:'chatgpt-plan-or-credits'}),
-  prepareVisuals:async(cwd:string)=>[join(cwd,'fixture.png')],
+  prepareVisuals:async(cwd:string,groups:Parameters<typeof prepareCreationVisuals>[1])=>{
+   const cards=groups.find(g=>g.name==='references')!.cards
+   assert.equal(cards.length,4)
+   assert(cards.every(c=>existsSync(join(cwd,c.original))))
+   return liteCalls?[]:prepareCreationVisuals(cwd,groups)
+  },
   run:async(_command:string,args:string[],call:{cwd:string;stdin:string;timeoutMs:number;log:string;env:NodeJS.ProcessEnv})=>{
    liteCalls++
    assert.equal(args[args.indexOf('--cd')+1],call.cwd)
@@ -428,10 +524,12 @@ const liteDependencies={
    assert.equal(call.env.CODEX_HOME,process.env.CODEX_HOME)
    assert.equal(call.env.CODEX_API_KEY,undefined)
    assert.equal(call.env.OPENAI_API_KEY,undefined)
-   assert.equal(args[args.indexOf('--image')+1],join(call.cwd,'fixture.png'))
+   assert.deepEqual(args.flatMap((a,i)=>a==='--image'?[args[i+1]]:[]),['references.jpg','photos.jpg'].map(file=>join(call.cwd,'visual-context',file)))
    assert.deepEqual(read(args[args.indexOf('--output-schema')+1]),{
-    type:'object',properties:{appTsx:{type:'string'},stylesCss:{type:'string'}},
-    required:['appTsx','stylesCss'],additionalProperties:false,
+    type:'object',properties:{appTsx:{type:'string'},stylesCss:{type:'string'},commercialPlan:{type:'object',
+     properties:Object.fromEntries(Object.keys(litePlan).map(field=>[field,{type:'string'}])),
+     required:Object.keys(litePlan),additionalProperties:false}},
+    required:['appTsx','stylesCss','commercialPlan'],additionalProperties:false,
    })
    assert(args.includes('--ignore-user-config'))
    assert.equal(args[args.indexOf('--model')+1],'fixture-terra')
@@ -443,6 +541,14 @@ const liteDependencies={
    assert(!existsSync(join(call.cwd,'site/src/App.tsx')))
    assert(!existsSync(join(call.cwd,'site/src/styles.css')))
    assert.equal(call.stdin,litePrompt)
+   assert.match(call.stdin,/DIREÇÃO INDIVIDUAL/)
+   const clientData=JSON.parse(call.stdin.split('\nDADOS DO CLIENTE\n')[1])
+   assert.equal(clientData.direction.audience,'Informações jurídicas')
+   assert.equal(clientData.direction.positioning,positioning)
+   assert(clientData.direction.creative.includes(raw.title)&&clientData.direction.creative.includes('atuacao'))
+   assert.equal(new Set(clientData.references.map((r:any)=>r.id)).size,2)
+   assert(!/seis regiões|regionOrders|heroCandidate/.test(call.stdin))
+   console.log('Lite prompt bytes',Buffer.byteLength(call.stdin))
    for(const absent of ['COMMERCIAL-MATRIX.json','CHECK-PLANS.cjs','entrada.json','CREATION-CONTEXT.json'])
     assert(!existsSync(join(call.cwd,absent)))
    assert.equal(args[args.indexOf('--output-last-message')+1],join(lite,'creation-result.json'))
@@ -453,6 +559,98 @@ const liteDependencies={
  install:async(directory:string)=>{symlinkSync(join(root,'node_modules'),join(directory,'site/node_modules'),'junction')},
  qa:(directory:string,label?:string)=>qaFactory(directory,label,mockMap),
 }
+// Studio: two synthetic turns, real workspace, typecheck, bundle and browser with routed tiles.
+{
+ const studio=join(temp,'clients','fixture','runs','studio')
+ const {studio:legacyFixture,...setup}=liteOptions
+ const criminal=selectKnowledge(['criminal'],['escada'])
+ const family=selectKnowledge(['familia','civil'],['família'])
+ assert(criminal.criminal&&criminal.space&&family.family&&family.many&&!family.criminal)
+ assert.equal((await runLite(root,studio,raw,setup)).status,'prepared')
+ assert.equal(read(join(studio,'factory.json')).liteStrategy,'studio')
+ assert.deepEqual(read(join(studio,'factory.json')).studioBudget,{direction:17000,implementation:23000})
+ let count=0
+ const deps={...liteDependencies,generation:{...liteDependencies.generation,prepareVisuals:prepareCreationVisuals,
+  run:async(_:string,args:string[],call:{stdin:string;onLine:(line:string)=>void})=>{
+   count++
+   const context=JSON.parse(call.stdin.split('\n').at(-1)!)
+   const output=args[args.indexOf('--output-last-message')+1]
+   assert.equal(args.filter(a=>a==='--image').length,2)
+   if(count===1){
+    assert(context.knowledge&&!call.stdin.includes('WhatsAppAction'))
+    assert(call.stdin.length<10000)
+    const draft={
+     audience:'Famílias que precisam distinguir acordos e decisões urgentes',
+     positioning:'Explicar o alcance das questões familiares sem prometer desfechos',
+     personality:'Voz serena com linguagem direta para momentos de mudança',
+     narrative:'Relacionar situações familiares a decisões e possibilidades de orientação',
+     hero:'Título amplo atravessando a margem de uma fotografia familiar',
+     composition:'Contraste de escala entre relato e questões recorrentes',
+     typography:'Títulos humanistas e legendas pequenas de traço regular',
+     color:'Azul noturno sobre branco e notas de coral nos links',
+     photography:'Reuso justificado por recortes de gestos para sugerir proximidade sem identificar clientes',
+     interactions:'Revelar detalhes dos acordos por controles com teclado',
+     ctas:'Reservar destaque ao contato após explicar os acordos',
+     navbar:'Assinatura central legível entre links de navegação',
+     footer:'Retomar o motivo da margem em dados de localização',
+     mobile:'Preservar o gesto principal e antecipar o título na leitura',
+     difference:'Usar profundidade em vez de dividir a abertura ao meio',
+     avoid:'Evitar roteiro de documentos e repetição de conversas'
+    }
+    assert.deepEqual(new Set(directionSchema.required),new Set([...Object.keys(draft),'concept','anchor','photos']))
+    const direction={...draft,anchor:context.anchors[0],concept:context.anchors[0]+' em planos de distância para traduzir vínculos familiares',
+     photos:context.images.slice(0,3).map((a:any)=>a.path)}
+    const penal={...direction,anchor:'Direito Penal',concept:'Direito Penal com leitura imediata porque o público precisa de discrição',
+     hero:'Pergunta em texto compacto e silêncio visual na primeira dobra',
+     composition:'Eixo vertical de leitura com contraste de peso e ritmo',
+     color:'Grafite e verde frio organizam o contraste de urgência'}
+    assert.notEqual(validateDirection(penal,{...context,anchors:['Direito Penal']}).hero,direction.hero)
+    assert.throws(()=>validateDirection({...direction,concept:direction.anchor},context))
+    assert.throws(()=>validateDirection({...direction,hero:undefined},context))
+    assert.throws(()=>validateDirection({...direction,photos:['/assets/false.jpg']},context))
+    writeFileSync(output,JSON.stringify(direction))
+   }else{
+    assert.equal(count,2)
+    assert(context.direction.concept.includes('vínculos familiares'))
+    assert(!context.knowledge&&!context.alerts&&call.stdin.includes('WhatsAppAction'))
+    assert.equal(context.images.filter((a:any)=>a.kind!=='font').length,3)
+    writeFileSync(output,liteResponse)
+   }
+   call.onLine(JSON.stringify({type:'turn.completed',usage:{input_tokens:100,output_tokens:50,cached_input_tokens:0}}))
+  }}}
+ await assert.rejects(()=>runLite(root,studio,undefined,{authorizeAI:true},deps),/authorize-direction/)
+ await assert.rejects(()=>runLite(root,studio,undefined,{authorizeAI:true,authorizeDirection:true,agentBudget:{maxReportedTokens:25000}},deps),/Orçamento diferente/)
+ assert.equal(count,0)
+ for(const reason of ['budget','generic']){
+  const interrupted=studio+'-'+reason
+  let calls=0
+  const fail={...deps,generation:{...deps.generation,prepareVisuals:async()=>[],
+   run:async(_:string,args:string[],call:{onLine:(line:string)=>void})=>{
+    calls++
+    writeFileSync(args[args.indexOf('--output-last-message')+1],'{}')
+    call.onLine(JSON.stringify({type:'turn.completed',usage:{input_tokens:reason==='budget'?17000:20,output_tokens:100}}))
+   }}}
+  await assert.rejects(()=>runLite(root,interrupted,raw,{...setup,authorizeAI:true,authorizeDirection:true},fail),
+   reason==='budget'?/Orçamento observado/:/Direção incompleta/)
+  assert.equal(calls,1)
+  assert(existsSync(join(interrupted,'direction-result.json')))
+  assert(!existsSync(join(interrupted,'creation-result.json')))
+  assert(!existsSync(join(interrupted,'site/src/App.tsx')))
+ }
+ const result=await runLite(root,studio,undefined,{authorizeAI:true,authorizeDirection:true},deps)
+ assert.equal(count,2)
+ assert.equal(result.status,'qa-simulated',JSON.stringify(result))
+ const state=read(join(studio,'factory.json')),summary=read(join(studio,'PERFORMANCE-SUMMARY.json'))
+ assert.equal(state.build.result,'PASS')
+ assert.equal(state.generation.direction.status,'validated')
+ assert.equal(summary.agentTurns,2)
+ assert.equal(summary.tokens.totalTokens,300)
+ assert(summary.stages.some((s:any)=>s.stage==='art-direction'&&s.outputTokens===50))
+ assert.equal(read(join(studio,state.qa.report)).views[0].mapProbe.providerEvidence,'configured-test')
+ assert.equal(read(join(studio,'direction-visual/index.json'))[0].sheet,'references.jpg')
+ assert.equal(read(join(studio,'creation-visual/index.json'))[1].cards.length,3)
+ console.log('Studio: PASS two simulated turns, budget, visual context, build and browser')
+}
 const priorCodexKey=process.env.CODEX_API_KEY
 process.env.CODEX_API_KEY='fixture-key-not-for-executor'
 const liteResult=await runLite(root,lite,undefined,{authorizeAI:true,draftZip:true},liteDependencies).finally(()=>{
@@ -460,11 +658,15 @@ const liteResult=await runLite(root,lite,undefined,{authorizeAI:true,draftZip:tr
  else process.env.CODEX_API_KEY=priorCodexKey
 })
 const liteState=read(join(lite,'factory.json'))
+assert.equal(liteState.generation.workspace.sessions,1)
+assert.equal(liteState.generation.workspace.visualAttachments,2)
+assert.equal(liteState.generation.workspace.promptBytes,Buffer.byteLength(litePrompt))
 assert.equal(liteState.generation.status,'completed')
+assert.equal(read(join(lite,'site/src/whatsapp-contact.json')).status,'confirmed')
 assert.deepEqual(liteState.generation.response,{bytes:Buffer.byteLength(liteResponse),parsing:'valid'})
 assert.equal(liteState.generation.usage.cached_input_tokens,70)
 assert.equal(liteState.build.result,'PASS')
-assert.equal(liteState.qa.status,'PASS')
+assert.equal(liteState.qa.status,'SIMULATED')
 assert.equal(readFileSync(join(lite,'creation-result.json'),'utf8'),liteResponse)
 const liteTrace=readFileSync(join(lite,'PERFORMANCE-TRACE.jsonl'),'utf8').trim().split('\n').map(line=>JSON.parse(line))
 assert(liteTrace.some(event=>event.stage==='generation'&&event.executor?.reasoningEffort==='low'&&event.executor.timeoutMs===180_000))
@@ -475,43 +677,84 @@ assert(!existsSync(join(lite,'site/src/unrequested.ts')))
 assert.equal(liteCalls,1)
 assert('qa' in liteResult&&liteResult.qa)
 const liteReport=read(join(lite,liteResult.qa))
-assert.equal(liteResult.status,'awaiting-human-review',JSON.stringify(liteReport.productFindings))
+assert.equal(liteResult.status,'qa-simulated',JSON.stringify(liteReport.productFindings))
 assert.equal(liteReport.commercial.status,'pending')
+assert.deepEqual(liteReport.pendingInputs,[])
 assert(liteReport.contentEvidence.items.some((item:any)=>item.text===proposalText&&item.requiresClientApproval))
 assert.equal(liteReport.views.length,3)
 assert(liteReport.views.every((view:any)=>view.product.status==='passed'))
-assert('draft' in liteResult&&liteResult.draft&&existsSync(join(lite,liteResult.draft.archive.path)))
+assert.equal(liteReport.captureSource,'playwright-browser-configured')
+assert(!liteResult.draft)
+const peer=join(temp,'clients','other','runs','unindexed')
+mkdirSync(join(peer,'qa','initial'),{recursive:true})
+writeFileSync(join(peer,'factory.json'),JSON.stringify({mode:'factory-lite',qa:{status:'PASS',hash:liteReport.hash,report:'qa/initial/report.json'}}))
+writeFileSync(join(peer,'qa/initial/report.json'),JSON.stringify(liteReport))
+const peerComparison=structuralPeerReview(temp,lite,liteReport)
+assert.equal(peerComparison.status,'measured')
+assert.equal(peerComparison.peers[0].alerts.length,2)
+assert.equal(peerComparison.peers[0].automaticRejection,false)
+assert.deepEqual(read(join(lite,'LITE-COMMERCIAL-PLAN.json')),litePlan)
 assert.equal(liteResult.publication,'blocked')
-assert.throws(()=>exportPreview({directory:lite,validatedHash:siteHash(lite)}),/aprovação do conteúdo Lite pendente/)
-writeFileSync(join(lite,'site/src/App.tsx'),directApp.replace(/data-product-region=\\"jornada\\"/,''))
+assert.throws(()=>exportPreview({directory:lite,validatedHash:siteHash(lite)}),/QA|aprovação do conteúdo Lite pendente/)
+writeFileSync(join(lite,'site/src/App.tsx'),alternative)
+writeFileSync(join(lite,'site/src/styles.css'),directCss+'aside{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}')
+const second=await runLite(root,lite,undefined,{},liteDependencies)
+assert('qa' in second&&second.qa)
+const secondReport=read(join(lite,second.qa))
+assert(secondReport.views.every((view:any)=>view.product.status==='passed'&&view.product.photos===3))
+assert.notDeepEqual(secondReport.views[0].composition.regions,liteReport.views[0].composition.regions)
+assert.equal(second.status,'qa-simulated',JSON.stringify('findings' in second&&second.findings))
+writeFileSync(join(lite,'site/src/App.tsx'),directApp.replace(encode(contextBlock),'').replace('#jornada','#invalido').replace('Documentos','OAB/SP nº 123.456'))
+const brokenLocation=readFileSync(join(lite,'site/src/App.tsx'),'utf8').replace('<BusinessMap business={location}/><a href={resolveBusinessMap(location)?.external}>Traçar rota</a>','')
+writeFileSync(join(lite,'site/src/App.tsx'),brokenLocation)
+writeFileSync(join(lite,'site/src/styles.css'),directCss.replace('scroll-behavior:smooth','scroll-behavior:auto'))
+writeFileSync(join(lite,'LITE-COMMERCIAL-PLAN.json'),'{}')
 const liteFailure=await runLite(root,lite,undefined,{},liteDependencies)
+assert('findings' in liteFailure&&liteFailure.findings?.some((finding:any)=>finding.problem.includes('Plano comercial')))
 assert.equal(liteFailure.status,'qa-failed')
-assert('findings' in liteFailure&&liteFailure.findings.some((finding:any)=>finding.region.endsWith('jornada')))
+assert('findings' in liteFailure&&liteFailure.findings.some((finding:any)=>finding.problem.includes('três blocos')))
+assert(liteFailure.findings?.some((finding:any)=>finding.problem.includes('credencial')))
+assert(liteFailure.findings?.some((finding:any)=>finding.problem.includes('Geometry')))
+assert(liteFailure.findings?.some((finding:any)=>/iframe|BusinessMap/i.test(finding.problem)))
+assert(liteFailure.findings?.some((finding:any)=>finding.problem.includes('rota visível')))
+assert(liteFailure.findings?.some((finding:any)=>finding.problem.includes('smooth scroll ausente')))
 assert.equal(liteCalls,1)
 for(const [minutes,cap] of [[5,undefined],[10,undefined],[5,120_000]] as const){
  const target=join(temp,'clients','fixture','runs',`lite-timeout-${minutes}-${cap??'default'}`)
  await assert.rejects(()=>runLite(root,target,raw,{...liteOptions,minutes,authorizeAI:true,
   agentBudget:cap===undefined?undefined:{timeoutMs:cap}},{
+  install:liteDependencies.install,
   generation:{...liteDependencies.generation,run:async(_command:string,args:string[],call:{cwd:string;timeoutMs:number})=>{
    assert.equal(call.timeoutMs,cap??minutes*60_000)
    assert.equal(read(join(target,'factory.json')).generation.executor.timeoutMs,call.timeoutMs)
    writeFileSync(args[args.indexOf('--output-last-message')+1],liteResponse)
-   return runProcess(process.execPath,['-e','setInterval(()=>{},1000)'],{...call,timeoutMs:100})
+   return runProcess(process.execPath,['-e','setTimeout(()=>{},1500)'],{...call,timeoutMs:100})
   }},
  }),/limite de tempo/)
  assert.equal(read(join(target,'factory.json')).generation.status,'interrupted-or-failed')
  assert(!existsSync(join(target,'site/src/App.tsx')))
  assert(!existsSync(join(target,'site/src/styles.css')))
  assert.equal(readFileSync(join(target,'creation-result.json'),'utf8'),liteResponse)
+ if(minutes===5&&cap===undefined){
+  await runLite(root,target,undefined,{recoverResponse:true},{
+   generation:{run:async()=>assert.fail('Recuperação local consumiu uma chamada.')},
+   qa:async()=>({result:'PASS',views:[],captureSource:'simulated'}),
+  })
+  assert.equal(readFileSync(join(target,'site/src/App.tsx'),'utf8'),directApp)
+  assert.deepEqual(read(join(target,'LITE-COMMERCIAL-PLAN.json')),litePlan)
+  assert.equal(read(join(target,'factory.json')).generation.localRecovery.source,'creation-result.json')
+ }
 }
 const invalidLiteCases=[
  ['truncated','{"appTsx":"abc","stylesCss":','invalid-json',/JSON inválida/],
  ['invalid','plain text','invalid-json',/JSON inválida/],
- ['missing',JSON.stringify({appTsx:directApp}),'invalid-output',/somente appTsx/],
- ['additional',JSON.stringify({appTsx:directApp,stylesCss:directCss,path:'outside.ts'}),'invalid-output',/somente appTsx/],
- ['empty',JSON.stringify({appTsx:directApp,stylesCss:' '}),'invalid-output',/somente appTsx/],
- ['invalid-app',JSON.stringify({appTsx:'export default function App(){',stylesCss:directCss}),'invalid-output',/App.tsx inválido/],
- ['invalid-css',JSON.stringify({appTsx:directApp,stylesCss:'.opening {'}),'invalid-output',/styles.css inválido/],
+ ['missing',JSON.stringify({appTsx:directApp}),'invalid-output',/deve conter App/],
+ ['additional',JSON.stringify({appTsx:directApp,stylesCss:directCss,commercialPlan:litePlan,path:'outside.ts'}),'invalid-output',/deve conter App/],
+ ['empty',JSON.stringify({appTsx:directApp,stylesCss:' '}),'invalid-output',/deve conter App/],
+ ['invalid-app',JSON.stringify({appTsx:'export default function App(){',stylesCss:directCss,commercialPlan:litePlan}),'invalid-output',/App.tsx inválido/],
+ ['invalid-css',JSON.stringify({appTsx:directApp,stylesCss:'.opening {',commercialPlan:litePlan}),'invalid-output',/styles.css inválido/],
+ ['missing-commercial-plan',JSON.stringify({appTsx:directApp,stylesCss:directCss}),'invalid-output',/deve conter App/],
+ ['incompatible-model',liteResponse,'not-attempted',/modelo fixture-terra foi rejeitado/],
  ['exit-error',liteResponse,'not-attempted',/synthetic interruption/],
  ['budget',liteResponse,'not-attempted',/Limiar de tokens observáveis/],
  ['tool',liteResponse,'not-attempted',/Ferramenta não permitida/],
@@ -528,9 +771,13 @@ for(const [name,response,parsing,error] of invalidLiteCases){
    if(name==='concurrent-edit')writeFileSync(localCss,'body { color: teal }')
    if(name==='budget')call.onLine(JSON.stringify({type:'turn.completed',usage:{input_tokens:79_900,output_tokens:100}}))
    if(name==='tool')assert.equal(call.onLine(JSON.stringify({type:'item.started',item:{type:'command_execution',id:'cmd'}})),false)
+   if(name==='incompatible-model'){
+    call.onLine(JSON.stringify({type:'turn.failed',error:{message:'model_not_in_accessible_catalog'}}))
+    throw Error('exit code 1')
+   }
    if(name==='exit-error')return runProcess(process.execPath,['-e','console.error("synthetic interruption");process.exitCode=1'],call)
   }},
-  install:async()=>assert.fail('Falha de geração deve interromper antes da instalação.'),
+  install:liteDependencies.install,
   qa:async()=>assert.fail('Falha de geração deve interromper antes do QA.'),
  }),error)
  assert.equal(readFileSync(join(target,'creation-result.json'),'utf8'),response)

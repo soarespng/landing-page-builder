@@ -17,8 +17,9 @@ import {recordGenerationHistory} from './generation-history.ts'
 import {REGISTER_FILE,unsupportedRenderedCredentials} from './demo-content.ts'
 import {inspectExperience,inspectContentPanels} from './experience-qa.ts'
 import {sourcedWhatsappLink,whatsappDestination} from './contact-location.ts'
-import {canvasTileEvidence,captureFullPage,inspectBusinessMap} from './map-capture.ts'
+import {canvasTileEvidence,captureFullPage,inspectBusinessMap,mapPixels} from './map-capture.ts'
 import {startPerformance,writePerformanceReport,measurePerformance} from './performance.ts'
+import {LITE_COMMERCIAL_PLAN,validLiteCommercialPlan} from './lite-output.ts'
 import {minimumImages,productFailure,PRODUCT} from './factory-product.ts'
 import {unlabeledContextualMedia} from './visual-assets.ts'
 
@@ -27,6 +28,8 @@ export async function qaFactory(directory:string,label='initial',configurePage?:
   const state=read(join(directory,'factory.json')),fingerprint=siteHash(directory)
   if(state.build?.result!=='PASS'||state.build.hash!==fingerprint)throw Error('Build ausente/desatualizado; execute build antes de QA.')
   const lite=state.mode==='factory-lite'
+  const individual=lite&&state.contactPolicyVersion===4
+  const location=individual?resolveBusinessMap(read(join(directory,'site/src/business-location.json'))):null
   const commercial=readCommercialContract(directory,state.commercialMatrixHash), hints=compositionHints(commercial?.plan)
   const resolved=state.commercialStrategyVersion||state.visualQualityVersion>=4?read(join(directory,'VISUAL-CONTEXT.json')).contacts:null
   const channels=resolved?[resolved.primary,...resolved.secondary]:[]
@@ -34,8 +37,31 @@ export async function qaFactory(directory:string,label='initial',configurePage?:
   const contextualTargets=state.mapPolicyVersion&&existsSync(join(directory,'VISUAL-ASSETS.json'))
     ?read(join(directory,'VISUAL-ASSETS.json')).assets.filter((a:any)=>a.kind==='context').map((a:any)=>a.target):[]
   const output=join(directory,'qa',label);if(existsSync(output))throw Error('Captura existente preservada; escolha outro --label.')
-  mkdirSync(output,{recursive:true});const report:any={result:'FAIL',hash:fingerprint,captureSource:'playwright-browser',captures:[],visualApproval:'pending-human-review',views:[],errors:[],limitations:['No semantic factual or aesthetic approval. Contrast requires visual review.']}
+  mkdirSync(output,{recursive:true});const report:any={result:'FAIL',hash:fingerprint,captureSource:lite&&configurePage?'playwright-browser-configured':'playwright-browser',captures:[],visualApproval:'pending-human-review',views:[],errors:[],limitations:['No semantic factual or aesthetic approval. Contrast requires visual review.']}
+  if(lite){
+    const path=join(directory,LITE_COMMERCIAL_PLAN)
+    report.liteCommercialPlan='missing'
+    if(existsSync(path)){
+      try{report.liteCommercialPlan=validLiteCommercialPlan(read(path))?'recorded':'invalid'}
+      catch{report.liteCommercialPlan='invalid'}
+    }
+    if(state.litePlanRequired&&report.liteCommercialPlan!=='recorded')
+      report.errors.push('Plano comercial da criação Lite ausente ou inválido.')
+  }
   if(state.product)report.productVersion=state.product.version
+  if(individual){
+    const proposal=read(join(directory,'CONTENT-PROPOSAL.json'))
+    const source=read(join(directory,'entrada.json'))
+    const preparedLocation=read(join(directory,'site/src/business-location.json'))
+    report.pendingInputs=[
+      ...(resolved?.pending??[]),
+      ...(['whatsapp','whatsappUrl'].some(key=>source[key]!=null&&source[key]!==''&&
+        (typeof source[key]!=='string'||!whatsappDestination(source[key])))?['WhatsApp inválido no cadastro. Revisar a fonte.']:[]),
+      ...(!location?['Endereço ausente ou insuficiente para integrar o Google Maps. Confirmar localização.']:[]),
+      ...(source.googleMapsEmbedUrl&&!preparedLocation.googleMapsEmbedUrl?['Embed Google Maps inválido no cadastro. Revisar URL e localização.']:[]),
+      ...(proposal.conflicts??[]),
+    ]
+  }
   const perf=startPerformance(directory,'technical-qa',{operationId:'qa:'+fingerprint}),browserPerf=startPerformance(directory,'browser-screenshots',{parentId:perf.id,operationId:'browser:'+fingerprint})
   const server=await preview({root:join(directory,'site'),configFile:false,preview:{host:'127.0.0.1',port:0},logLevel:'error'})
   let browser:Browser|undefined
@@ -51,9 +77,21 @@ export async function qaFactory(directory:string,label='initial',configurePage?:
       const failedResources:string[]=[]
       page.on('response',r=>{if(r.status()>=400&&['image','font','stylesheet','script'].includes(r.request().resourceType())&&(!state.mapPolicyVersion||r.url().startsWith('http://127.0.0.1:'+(server.httpServer!.address() as any).port+'/')))failedResources.push(`${r.status()} ${r.url()}`)})
       const navigationPerf=startPerformance(directory,'browser-navigation',{parentId:browserPerf.id,operationId:'navigation-'+width+':'+fingerprint})
-      await page.goto(`http://127.0.0.1:${(server.httpServer!.address() as any).port}`,{waitUntil:'networkidle'})
+      await page.goto(`http://127.0.0.1:${(server.httpServer!.address() as any).port}`,{waitUntil:state.mapPolicyVersion?'domcontentloaded':'networkidle'})
       await page.evaluate(()=>document.fonts.ready)
       await page.locator('h1').waitFor()
+      if(individual){
+        const scrollBehavior=()=>page.evaluate(()=>getComputedStyle(document.documentElement).scrollBehavior)
+        if(await scrollBehavior()!=='auto')errors.push('navegação: respeite prefers-reduced-motion no scroll')
+        await page.emulateMedia({reducedMotion:'no-preference'})
+        if(await scrollBehavior()!=='smooth')errors.push('navegação: smooth scroll ausente')
+        await page.emulateMedia({reducedMotion:'reduce'})
+        if(location){
+          const route=page.locator('main [data-product-contact] a').filter({visible:true})
+          const hrefs=await route.evaluateAll(links=>links.map(link=>link.getAttribute('href')))
+          if(!hrefs.includes(location.external))errors.push('mapa: link de rota visível para o endereço preparado é obrigatório')
+        }
+      }
       const mapInitiallyMounted=state.product?await page.locator('[data-location-map] iframe').count():null
       navigationPerf.finish()
       await page.evaluate('globalThis.__name = (value) => value')
@@ -90,7 +128,7 @@ export async function qaFactory(directory:string,label='initial',configurePage?:
       await page.evaluate(async()=>{document.documentElement.style.scrollBehavior='auto';for(let y=0;y<document.documentElement.scrollHeight;y+=700){scrollTo({top:y,behavior:'instant'});await new Promise<void>(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done())))}})
       // Lazy media starts after scrolling; networkidle from the initial navigation does not cover it.
       await page.waitForFunction(()=>[...document.images].every(e=>e.complete),null,{timeout:12000}).catch(()=>{})
-      const metrics=await page.evaluate(()=>({height:document.documentElement.scrollHeight,overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),h1:document.querySelectorAll('h1').length,robots:document.querySelector('meta[name="robots"]')?.getAttribute('content'),links:[...document.querySelectorAll<HTMLAnchorElement>('a[href]')].map(e=>e.getAttribute('href')||''),quotes:[...document.querySelectorAll('blockquote')].map(e=>e.textContent?.trim()),images:[...document.images].map(e=>({src:e.currentSrc,loaded:e.complete&&e.naturalWidth>0,alt:e.alt})),emptySections:[...document.querySelectorAll('section')].filter(e=>!e.textContent?.trim()&&!e.querySelector('svg,img,iframe')).length,brokenAnchors:[...document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')].filter(e=>e.hash.length>1&&!document.getElementById(decodeURIComponent(e.hash.slice(1)))).map(e=>e.hash),duplicateIds:[...document.querySelectorAll('[id]')].map(e=>e.id).filter((v,i,a)=>a.indexOf(v)!==i),smallText:[...document.querySelectorAll('p,a,button,small')].filter(e=>e.textContent?.trim()&&e.getBoundingClientRect().height>0&&parseFloat(getComputedStyle(e).fontSize)<12).map(e=>e.textContent?.slice(0,90)),activeAnimations:document.getAnimations().filter(e=>e.playState==='running').length}))
+      const metrics=await page.evaluate(()=>({height:document.documentElement.scrollHeight,overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),h1:document.querySelectorAll('h1').length,robots:document.querySelector('meta[name="robots"]')?.getAttribute('content'),links:[...document.querySelectorAll<HTMLAnchorElement>('a[href]')].map(e=>e.getAttribute('href')||''),quotes:[...document.querySelectorAll('blockquote')].map(e=>e.textContent?.trim()),images:[...document.images].map(e=>({src:e.currentSrc,loaded:e.complete&&e.naturalWidth>0,renderedWidth:e.getBoundingClientRect().width,alt:e.alt})),emptySections:[...document.querySelectorAll('section')].filter(e=>!e.textContent?.trim()&&!e.querySelector('svg,img,iframe')).length,brokenAnchors:[...document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')].filter(e=>e.hash.length>1&&!document.getElementById(decodeURIComponent(e.hash.slice(1)))).map(e=>e.hash),duplicateIds:[...document.querySelectorAll('[id]')].map(e=>e.id).filter((v,i,a)=>a.indexOf(v)!==i),smallText:[...document.querySelectorAll('p,a,button,small')].filter(e=>e.textContent?.trim()&&e.getBoundingClientRect().height>0&&parseFloat(getComputedStyle(e).fontSize)<12).map(e=>e.textContent?.slice(0,90)),activeAnimations:document.getAnimations().filter(e=>e.playState==='running').length}))
       await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}))
       const quality=await page.evaluate(visualMetrics,telephoneLinks)
       const composition=await page.evaluate(measureComposition,hints)
@@ -122,6 +160,10 @@ export async function qaFactory(directory:string,label='initial',configurePage?:
         if(state.commercialStrategyVersion&&/^mailto:/i.test(href)&&!channels.some(c=>c?.channel==='email'&&c.url===href))
           errors.push('Email destination differs from sourced resolver')
         if(!/wa\.me|whatsapp\.com/i.test(href))continue
+        if(individual&&resolved?.verification!=='confirmed'){
+          errors.push('WhatsApp ativo sem confirmação')
+          continue
+        }
         if(resolved){
           if(!channels.some(c=>c?.channel==='whatsapp'&&(state.commercialStrategyVersion?sourcedWhatsappLink(href,c.url):c.url===whatsappDestination(href))))
             errors.push('WhatsApp differs from explicit sourced resolver or neutral message')
@@ -135,8 +177,9 @@ export async function qaFactory(directory:string,label='initial',configurePage?:
       if(state.mapPolicyVersion){
         if(!state.product&&await page.locator('iframe').count())errors.push('Unexpected iframe in initial location state')
         const result=await inspectBusinessMap(page,read(join(directory,'site/src/business-location.json')),directory,
-          `qa/${label}/${width}-map.png`,state.pipelineVersion===3)
+          `qa/${label}/${width}-map.png`,state.pipelineVersion===3,7000,lite&&!configurePage)
         map=result.status;mapEvidence=result.evidence;mapProbe=result.probe;errors.push(...result.errors)
+        if(mapProbe)mapProbe.providerEvidence=configurePage?'configured-test':!mapEvidence?'unproven':lite?'decoded-and-painted':'decoded'
         if(state.product&&resolveBusinessMap(read(join(directory,'site/src/business-location.json')))&&mapInitiallyMounted!==1)
           errors.push('V6: localização deve montar o iframe antes do scroll.')
       }else{
@@ -209,6 +252,18 @@ export async function qaFactory(directory:string,label='initial',configurePage?:
       await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await page.waitForFunction(()=>window.scrollY===0)
       const fullCapture=state.visualQualityVersion>=4?await captureFullPage(page,join(output,`${width}-full.png`),!!mapEvidence&&(!state.mapPolicyVersion||!!state.product)):null
       if(!fullCapture)await page.screenshot({path:join(output,`${width}-full.png`),fullPage:true,animations:'disabled'})
+      if(lite&&mapEvidence&&state.mapPolicyVersion&&!configurePage){
+        const box=await page.locator('[data-location-map] iframe').boundingBox()
+        const file=join(output,`${width}-full.png`)
+        if(box){
+          for(let attempt=0;attempt<3;attempt++){
+            mapProbe.fullCapture=await mapPixels(page,readFileSync(file),box)
+            if(mapProbe.fullCapture.painted)break
+            if(attempt<2)await captureFullPage(page,file,true)
+          }
+        }
+        if(!mapProbe.fullCapture?.painted)errors.push('Mapa sem pintura comprovada na captura integral.')
+      }
       if(failedResources.length)errors.push('Resource HTTP failure')
       for(const kind of ['opening','full']){const path=`qa/${label}/${width}-${kind}.png`,bytes=readFileSync(join(directory,path));report.captures.push({path,sha256:digest(bytes),...pngSize(bytes)})}
       const backgroundAssets=await page.evaluate(()=>[...document.querySelectorAll('*')].filter(e=>e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0).flatMap(e=>[getComputedStyle(e).backgroundImage,getComputedStyle(e).maskImage]).filter(v=>v&&v!=='none'))
@@ -220,7 +275,11 @@ export async function qaFactory(directory:string,label='initial',configurePage?:
         experienceContext.contactRequired=commercial.matrix.functions.some(row=>row.role==='contact'&&row.applicability==='required')
         experienceContext.contactSelector=commercial.plan?.regions.find(region=>region.id===binding?.region)?.selector
       }
-      if(lite&&experienceContext)experienceContext.contactSelector='[data-product-wa="final"]'
+      if(lite&&experienceContext)experienceContext.contactSelector=individual?'[data-product-contact]':'[data-product-wa="final"]'
+      if(individual&&experienceContext&&resolved?.verification!=='confirmed'){
+        experienceContext.contacts={...experienceContext.contacts,primary:null,secondary:[]}
+        experienceContext.contactRequired=false
+      }
       if(state.visualQualityVersion===5&&!lite)experienceContext.secondaryMomentSelector=read(join(directory,'ART-DIRECTION.json')).composition.secondaryMoment.selector
       const experience=experienceContext?await inspectExperience(page,experienceContext,width,output):null
       if(experience)errors.push(...experience.errors)
@@ -242,9 +301,14 @@ export async function qaFactory(directory:string,label='initial',configurePage?:
         structuralCaptures.push({region,path,sha256:digest(bytes)})
       }
       const commercialView=commercial?.plan ? await reconcileCommercialCoverage(page,commercial.matrix,commercial.plan) : undefined
+      if(lite&&state.liteContractVersion===2&&!report.editorial){
+        report.liteContractVersion=2
+        report.editorial=await page.locator('main h1,main h2,main h3,main p,main summary').filter({visible:true}).allInnerTexts()
+      }
       const directContent=lite?await page.locator('[data-product-proposed], [data-product-proposal] [data-product-offer]').evaluateAll(
         elements=>elements.filter(element=>element.checkVisibility({visibilityProperty:true,opacityProperty:true})).map(element=>({
           text:(element as HTMLElement).innerText.trim(),
+          regionId:element.closest('[data-product-region]')?.id,
           role:element.hasAttribute('data-product-offer')?'service-offer':'editorial',
           status:'proposed',requiresClientApproval:true,
         })).filter(item=>item.text)):undefined
@@ -257,16 +321,16 @@ export async function qaFactory(directory:string,label='initial',configurePage?:
       }:undefined
       const surface=directSurface??commercial?.plan
       const product=state.product&&commercial&&surface?await inspectProductPage(page,commercial.matrix,surface,{
-        direct:lite,
+        direct:lite,free:lite&&state.liteContractVersion===2,
         contactStructure:state.contactStructure===true,
-        contactVerification:[2,3].includes(state.contactPolicyVersion)?read(join(directory,'site/src/whatsapp-contact.json')).status:undefined,contactPolicyVersion:state.contactPolicyVersion,
+        contactVerification:[2,3,4].includes(state.contactPolicyVersion)?read(join(directory,'site/src/whatsapp-contact.json')).status:undefined,contactPolicyVersion:state.contactPolicyVersion,
         portfolioDemo:state.portfolioDemo===true,
         photos:existsSync(join(directory,'VISUAL-ASSETS.json'))?read(join(directory,'VISUAL-ASSETS.json')).assets:[],
         minimumImages:minimumImages(state.product,commercial.matrix.businessId),
         address:resolveBusinessMap(read(join(directory,'site/src/business-location.json')))?.address,
         proposedTexts:proposed.map((item:any)=>item.text),
         singleDemoNotice:!!read(join(directory,'VISUAL-CONTEXT.json')).visualContext?.directionContext,
-        proposedOffers:lite?(proposed.some((item:any)=>item.role==='service-offer')||!commercial.matrix.functions.find(row=>row.role==='service')?.evidence.some(item=>item.state==='confirmed')
+        proposedOffers:lite?(proposed.some((item:any)=>item.role==='service-offer')||!commercial.matrix.functions.find(row=>row.role==='service')?.evidence.some(item=>item.state==='confirmed'||item.state==='source-declared')
           ?proposed.filter((item:any)=>item.role==='service-offer').map((item:any)=>item.text):undefined):read(join(directory,'CONTENT-PROPOSAL.json')).commercialEditorial?
          proposed.filter((item:any)=>['practice-area','service-offer'].includes(item.role)).map((item:any)=>item.text):undefined,
       }):undefined
@@ -285,6 +349,11 @@ export async function qaFactory(directory:string,label='initial',configurePage?:
     }
     if(lite){
       const entries=report.views.flatMap((view:any)=>view.directContent??[])
+      if(commercial&&state.liteContractVersion===2&&report.liteCommercialPlan==='recorded'){
+        report.offerReview={status:'pending-human-review',plan:read(join(directory,LITE_COMMERCIAL_PLAN)).offer,
+          evidence:commercial.matrix.functions.find(row=>row.role==='service')?.evidence,
+          rendered:entries.filter((item:any)=>item.role==='service-offer').map((item:any)=>item.regionId).filter((id:any,i:number,list:any[])=>id&&list.indexOf(id)===i)}
+      }
       report.contentEvidence={status:'pending-human-review',items:[...new Map(entries.map((item:any)=>[item.role+':'+item.text,item])).values()]}
     }
     if(state.visualQualityVersion===5&&!lite){const seen=new Set(report.views.flatMap((v:any)=>v.renderedEditorialIds)),missing=read(join(directory,REGISTER_FILE)).items.filter((i:any)=>i.status==='proposed'&&!seen.has(i.id)).map((i:any)=>i.id);report.editorialCoverage={scope:'Visible rendered states across viewports, including keyboard-operated responsive menu and local checkboxes; not hidden DOM text',missing};if(missing.length)report.errors.push('Proposed editorial content absent across rendered states: '+missing.join(', '))}
@@ -300,11 +369,19 @@ export async function qaFactory(directory:string,label='initial',configurePage?:
   finally{clearTimeout(timer);await browser?.close();await server.close();if(timedOut){report.result='FAIL';report.errors.push('QA time budget reached; partial captures preserved.')}browserPerf.finish(report.result==='PASS'?'completed':'failed');perf.finish(report.result==='PASS'?'completed':'failed');if(state.product)report.productFindings=[
     ...report.views.flatMap((view:any)=>view.errors.map((message:string)=>productFailure(message,view.width,`qa/${label}/report.json`))),
     ...report.errors.map((message:string)=>productFailure(message,1440,`qa/${label}/report.json`)),
-  ];state.qa={status:report.result,hash:fingerprint,report:`qa/${label}/report.json`}
-  state.status=report.result==='PASS'?(!lite&&state.artDirectionRequired?'awaiting-art-review':'awaiting-human-review'):'qa-failed'
+  ];const simulated=lite&&configurePage&&report.result==='PASS'
+  state.qa={status:simulated?'SIMULATED':report.result,hash:fingerprint,report:`qa/${label}/report.json`}
+  state.status=simulated?'qa-simulated':report.result==='PASS'?(!lite&&state.artDirectionRequired?'awaiting-art-review':'awaiting-human-review'):'qa-failed'
   if(lite)state.demo.status=state.status
   writeFileSync(join(output,'report.json'),JSON.stringify(report,null,2)+'\n')
   writeFileSync(join(directory,'factory.json'),JSON.stringify(state,null,2)+'\n')}
+  if(lite&&state.liteContractVersion===2&&state.qa.status==='PASS'){
+    try{recordVisualHistory(state.factoryRoot,directory,fingerprint)}
+    catch(error){
+      report.limitations.push('Índice visual indisponível: '+String(error))
+      writeFileSync(join(output,'report.json'),JSON.stringify(report,null,2)+'\n')
+    }
+  }
   if(report.result==='PASS'&&state.pipelineVersion>=2&&!lite){
     if(state.pipelineVersion===3){
       const assets=existsSync(join(directory,'VISUAL-ASSETS.json'))?read(join(directory,'VISUAL-ASSETS.json')).assets:[]

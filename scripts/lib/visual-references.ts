@@ -15,7 +15,7 @@ export type VisualReference={
  captures:ReferenceCapture[];observation:{status:'pending'|'visual';observer?:string;at?:string;notes:string[];limitations:string[]};
  updatedAt:string;history:{at:string;event:string}[]
 }
-export type ReferenceQuery={area?:string;areas?:string[];techniques?:string[];categories?:string[];limit?:number;contextSeed?:string}
+export type ReferenceQuery={studio?:boolean;area?:string;areas?:string[];techniques?:string[];categories?:string[];limit?:number;contextSeed?:string}
 export type ReferencePacket={version:1;query:ReferenceQuery;retrievedAt:string;catalogHash:string;references:VisualReference[]}
 export type GenerationTrace={version:1;packetHash:string;consultedIds:string[];selectedIds:string[];decisions:{id?:string;referenceId:string;technique:string;region:string;decision:string;fit:string;notCopied:string;spatialApplication?:string;transformation?:string;verification?:string}[];structure:{hero:string;services:string;images:string;professional:string;contact:string;sequence:string[];cta:string};method:string}
 const read=(p:string)=>JSON.parse(readFileSync(p,'utf8').replace(/^\uFEFF/,''))
@@ -52,10 +52,21 @@ export class ReferenceRepository {
  retrieve(query:ReferenceQuery):ReferencePacket {
   if(query.contextSeed){
    if(!/^[a-f0-9]{64}$/.test(query.contextSeed)||!Array.isArray(query.areas)||query.areas.some(a=>typeof a!=='string')||!query.techniques?.length||!Number.isInteger(query.limit)||query.limit!<2||query.limit!>8)throw Error('Consulta contextual inválida.')
-   const candidates=this.all().filter(r=>this.eligible(r)&&(!query.areas!.length||r.areas.includes('all')||query.areas!.some(a=>r.areas.includes(a))))
+   // Studio borrows transferable techniques across industries, never unlicensed assets.
+   const candidates=this.all().filter(r=>this.eligible(r)&&(query.studio
+    ?r.techniques.some(t=>query.techniques!.includes(t))
+    :!query.areas!.length||r.areas.includes('all')||query.areas!.some(a=>r.areas.includes(a))))
    const chosen:VisualReference[]=[],domains=new Set<string>(),covered=new Set<string>()
    while(chosen.length<(query.limit||3)){
-    const ranked=candidates.filter(r=>!chosen.includes(r)&&!domains.has(new URL(r.url).hostname)).map(r=>({r,score:query.areas!.reduce((v,a,i)=>v+(r.areas.includes(a)?8/(i+1):0),0)+query.techniques!.filter(t=>r.techniques.includes(t)).length*4+r.techniques.filter(t=>!covered.has(t)).length,tie:sha256(query.contextSeed+'|'+r.id)})).sort((a,b)=>b.score-a.score||a.tie.localeCompare(b.tie))
+    const ranked=candidates.flatMap(r=>{
+     const matched=r.techniques.filter(t=>query.techniques!.includes(t))
+     const complementary=matched.filter(t=>!covered.has(t)).length
+     if(chosen.includes(r)||domains.has(new URL(r.url).hostname)&&!(query.studio&&complementary))return []
+     const affinity=query.areas!.reduce((v,a,i)=>v+(r.areas.includes(a)?8/(i+1):0),0)
+     const score=affinity+matched.length*4+r.techniques.filter(t=>!covered.has(t)).length+
+      (query.studio?12*complementary:0)
+     return [{r,score,tie:sha256(query.contextSeed+'|'+r.id)}]
+    }).sort((a,b)=>b.score-a.score||a.tie.localeCompare(b.tie))
     if(!ranked.length)break;const next=ranked[0].r;chosen.push(next);domains.add(new URL(next.url).hostname);next.techniques.forEach(t=>covered.add(t))
    }
    if(chosen.length<2||!chosen.some(r=>query.techniques!.some(t=>r.techniques.includes(t))))throw Error('Recuperação contextual insuficiente; não usar fallback alfabético silencioso.')
@@ -122,7 +133,20 @@ export function recentVisualMedia(root:string):string[]{
   }catch{return []}
  })
 }
-export function recordVisualHistory(root:string,directory:string,hash:string){const state=read(join(directory,'factory.json'));if(!state.referenceRequired)return;const trace=read(join(directory,TRACE_FILE)),folder=join(root,'clients','_visual-history');mkdirSync(folder,{recursive:true});const file=join(folder,hash+'.json');if(!existsSync(file))writeFileSync(file,JSON.stringify({hash,at:new Date().toISOString(),run:directory,selectedIds:trace.selectedIds,structure:trace.structure,qa:'not-implied-by-build',visualApproval:'pending-human-review'},null,2)+'\n',{flag:'wx'})}
+export function recordVisualHistory(root:string,directory:string,hash:string){
+ const state=read(join(directory,'factory.json'))
+ if(!state.referenceRequired)return
+ const lite=state.mode==='factory-lite'
+ if(lite&&(state.qa?.status!=='PASS'||state.qa.hash!==hash))return
+ const trace=lite?null:read(join(directory,TRACE_FILE))
+ const folder=join(root,'clients','_visual-history')
+ mkdirSync(folder,{recursive:true})
+ const file=join(folder,hash+'.json')
+ const observation=lite?{mode:state.mode,qa:state.qa.report}:
+  {selectedIds:trace.selectedIds,structure:trace.structure,qa:'not-implied-by-build'}
+ if(!existsSync(file))writeFileSync(file,JSON.stringify({hash,at:new Date().toISOString(),run:directory,
+  ...observation,visualApproval:'pending-human-review'},null,2)+'\n',{flag:'wx'})
+}
 export const VISUAL_REGIONS=['header','hero','services','professional','institutional','contact','map','footer'] as const
 export function validateReferenceCritique(directory:string,record:any,currentHash:string){
  const state=read(join(directory,'factory.json'))

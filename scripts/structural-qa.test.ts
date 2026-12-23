@@ -1,3 +1,4 @@
+import {recordVisualHistory,visualHistory} from './lib/visual-references.ts'
 ﻿import assert from 'node:assert/strict'
 import {mkdirSync,mkdtempSync,writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
@@ -108,6 +109,20 @@ try{
  writeFileSync(join(other,'factory.json'),JSON.stringify({qa:{status:'PASS',hash:peerHash,report}}))
  writeFileSync(join(other,report),JSON.stringify({...same,hash:peerHash,result:'PASS',captures:[]}))
  assert.equal(structuralPeerReview(root,run,base).peers[0].comparison.score,100)
+
+ const litePeer=join(root,'clients','third','runs','one')
+ const liteHash='c'.repeat(64)
+ mkdirSync(join(litePeer,'qa/initial'),{recursive:true})
+ const state={mode:'factory-lite',referenceRequired:true,qa:{status:'SIMULATED',hash:liteHash,report}}
+ writeFileSync(join(litePeer,'factory.json'),JSON.stringify(state))
+ writeFileSync(join(litePeer,report),JSON.stringify({...same,hash:liteHash,result:'PASS'}))
+ recordVisualHistory(root,litePeer,liteHash)
+ assert(!visualHistory(root).some(row=>row.hash===liteHash))
+ state.qa.status='PASS'
+ writeFileSync(join(litePeer,'factory.json'),JSON.stringify(state))
+ recordVisualHistory(root,litePeer,liteHash)
+ assert(visualHistory(root).some(row=>row.hash===liteHash))
+ assert.equal(structuralPeerReview(root,run,base).peers.length,2)
 
  const matrixBytes=JSON.stringify(matrix),matrixHash=commercialDigest(matrixBytes)
  writeFileSync(join(run,COMMERCIAL_MATRIX),matrixBytes);writeFileSync(join(run,COMMERCIAL_PLAN),JSON.stringify(plan))

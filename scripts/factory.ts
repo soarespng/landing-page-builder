@@ -1,3 +1,6 @@
+import {randomUUID} from 'node:crypto'
+import {selectClient} from '../src/studio/data/select-client.ts'
+import {normalizeBusiness} from '../src/studio/data/normalize-business.ts'
 import {readFileSync,existsSync,writeFileSync} from 'node:fs'
 import {resolve,join,basename} from 'node:path'
 import {freeDirectory,generateFactory,buildFactory,factoryPrompt,read,siteHash,inspectCreationPlans} from './lib/factory.ts'
@@ -15,20 +18,20 @@ import {diversityPlan} from './lib/diversity-plan.ts'
 import {recordDraftExport,runDiagnostics} from './lib/run-evidence.ts'
 import {prepareDemoFactory} from './lib/demo-preparation.ts'
 import {runLite} from './lib/factory-lite.ts'
-import {runLiteBatch} from './lib/factory-lite-batch.ts'
+import {liteClientSlug,runLiteBatch} from './lib/factory-lite-batch.ts'
 import {auditLiteBatch} from './lib/factory-batch-audit.ts'
 import {PRODUCT} from './lib/factory-product.ts'
-const [command,...args]=process.argv.slice(2),options:Record<string,string>={}
+const [command,...args]=process.argv.slice(process.argv[2]==='--'?3:2),options:Record<string,string>={}
 for(let i=0;i<args.length;i+=2){if(!args[i].startsWith('--')||!args[i+1]||args[i+1].startsWith('--'))throw Error('Use --opção valor');options[args[i].slice(2)]=args[i+1]}
-const allowed=['client','run','input','business-id','references','motion-version','minutes','max-tools','label','port','review','professional-brief','visual-assets','reference-repository','reference-query','build-ms','qa-ms','review-ms','max-refinements','max-patch-files','max-site-files','from','authorize-ai','research','install','asset-catalog','max-agent-calls','max-reported-tokens','agent-max-tools','agent-timeout-ms','visual-quality','map-integration','output','pricing','media-exception','draft-zip']
+const allowed=['client','run','input','business-id','references','motion-version','minutes','max-tools','label','port','review','professional-brief','visual-assets','reference-repository','reference-query','build-ms','qa-ms','review-ms','max-refinements','max-patch-files','max-site-files','from','authorize-ai','research','install','asset-catalog','max-agent-calls','max-reported-tokens','agent-max-tools','agent-timeout-ms','visual-quality','map-integration','output','pricing','media-exception','draft-zip','confirm-whatsapp','recover-response','lite-strategy','authorize-direction']
 if(command==='audit'){
  for(const name of Object.keys(options))if(!['batch-id','zip'].includes(name))throw Error('Opção desconhecida para audit: '+name)
  if(options.zip!==undefined&&!['yes','no'].includes(options.zip))throw Error('Use yes ou no em --zip')
  console.log(JSON.stringify(await auditLiteBatch(process.cwd(),options['batch-id'],options.zip==='yes'),null,2))
 }else if(command==='batch'){
- const fields=['batch-id','input','visual-assets','business-ids','only-clients','max-new-generations','limit','concurrency','agent-timeout-ms','max-reported-tokens','max-batch-reported-tokens','dry-run','resume','authorize-ai','install','status']
+ const fields=['batch-id','input','visual-assets','business-ids','only-clients','max-new-generations','limit','concurrency','agent-timeout-ms','max-reported-tokens','max-batch-reported-tokens','dry-run','resume','authorize-ai','authorize-direction','install','status']
  for(const name of Object.keys(options))if(!fields.includes(name))throw Error('Opção desconhecida para batch: '+name)
- for(const name of ['dry-run','resume','authorize-ai','install','status'])
+ for(const name of ['dry-run','resume','authorize-ai','authorize-direction','install','status'])
   if(options[name]!==undefined&&!['yes','no'].includes(options[name]))throw Error('Use yes ou no em --'+name)
  const number=(name:string)=>options[name]===undefined?undefined:Number(options[name])
  const result=await runLiteBatch(process.cwd(),{
@@ -37,16 +40,28 @@ if(command==='audit'){
   onlyClients:options['only-clients']?.split(',').map(id=>id.trim()),maxNewGenerations:number('max-new-generations'),
   limit:number('limit'),concurrency:number('concurrency'),timeoutMs:number('agent-timeout-ms'),
   jobTokens:number('max-reported-tokens'),batchTokens:number('max-batch-reported-tokens'),
-  dryRun:options['dry-run']==='yes',resume:options.resume==='yes',authorizeAI:options['authorize-ai']==='yes',
+  authorizeDirection:options['authorize-direction']==='yes',dryRun:options['dry-run']==='yes',resume:options.resume==='yes',authorizeAI:options['authorize-ai']==='yes',
   install:options.install==='yes',status:options.status==='yes',
  })
  console.log(JSON.stringify(result,null,2))
  if(options.status!=='yes'&&result.pause&&result.pause!=='authorization-required')process.exitCode=1
 }else{
 for(const name of Object.keys(options))if(!allowed.includes(name))throw Error('Opção desconhecida: '+name)
+if(options['lite-strategy']!==undefined||options['authorize-direction']!==undefined){
+ if(command!=='lite'||(options['lite-strategy']??'studio')!=='studio'||!['yes','no'].includes(options['authorize-direction']??'no'))throw Error('Novas runs Lite usam Studio. Use --authorize-direction yes|no')
+}
+if(command!=='lite'&&(options['confirm-whatsapp']||options['recover-response']))throw Error('As opções de contato e recuperação de resposta são exclusivas de lite.')
+if(options['recover-response']!==undefined&&!['yes','no'].includes(options['recover-response']))throw Error('Use yes ou no em --recover-response.')
+if(options['recover-response']==='yes'&&(options.input||options['authorize-ai']==='yes'))throw Error('A recuperação de resposta usa apenas a run existente e é local.')
 const cwd=process.cwd()
 const fromRun=command==='plan-check'&&basename(cwd)===options.run&&basename(resolve(cwd,'..'))==='runs'
 const root=fromRun?resolve(cwd,'../../../..'):cwd
+const liteInput=command==='lite'&&options.input?selectClient(read(resolve(options.input)),options['business-id']):undefined
+if(liteInput){
+ const source=normalizeBusiness(liteInput)
+ options.client??=liteClientSlug(source.identity.name,source.id)
+ options.run??='lite-'+randomUUID()
+}
 const directory=freeDirectory(root,options.client,options.run)
 if(command==='plan-check'){
  const issues=inspectCreationPlans(directory)
@@ -59,8 +74,8 @@ if(command==='demo'||command==='lite'){
  if(!options.input&&!existsSync(join(directory,'factory.json')))throw Error('--input obrigatório para nova demonstração')
  const stageLimits=Object.fromEntries([['build-ms','buildMs'],['qa-ms','qaMs'],['review-ms','reviewMs'],['max-refinements','maxRefinements'],['max-patch-files','maxPatchFiles'],['max-site-files','maxSiteFiles']].filter(([flag])=>options[flag]!==undefined).map(([flag,key])=>[key,Number(options[flag])]))
  const agentBudget=Object.fromEntries([['max-agent-calls','maxCalls'],['max-reported-tokens','maxReportedTokens'],['agent-max-tools','maxTools'],['agent-timeout-ms','timeoutMs']].filter(([flag])=>options[flag]!==undefined).map(([flag,key])=>[key,Number(options[flag])]))
- const result=await (command==='lite'?runLite:runDemo)(root,directory,options.input?read(resolve(options.input)):undefined,{product:{version:PRODUCT.version,mediaException:options['media-exception']?read(resolve(options['media-exception'])):undefined},draftZip:command==='lite'&&options['draft-zip']==='yes',visualQualityVersion:options['visual-quality']?Number(options['visual-quality']) as 3|4|5:5,performance:read(resolve(options.pricing||'config/performance-pricing.json')),mapIntegration:options['map-integration']?read(resolve(options['map-integration'])):undefined,businessId:options['business-id'],authorizeAI:options['authorize-ai']==='yes',install:options.install==='yes',research:{authorized:options.research==='yes'},stageLimits,agentBudget,minutes:options.minutes?Number(options.minutes):undefined,maxTools:options['max-tools']?Number(options['max-tools']):undefined,professionalBrief:options['professional-brief']?read(resolve(options['professional-brief'])):undefined,visualAssets:options['visual-assets']?read(resolve(options['visual-assets'])):undefined,assetCatalog:options['asset-catalog']?read(resolve(options['asset-catalog'])):undefined,referenceRepository:options['reference-repository']?resolve(options['reference-repository']):undefined})
- console.log(JSON.stringify(result,null,2));if(!['awaiting-client-content-approval','awaiting-human-review','prepared'].includes(result.status))process.exitCode=1
+ const result=await (command==='lite'?runLite:runDemo)(root,directory,liteInput??(options.input?read(resolve(options.input)):undefined),{studio:options['lite-strategy']===undefined?undefined:options['lite-strategy']==='studio',authorizeDirection:options['authorize-direction']==='yes',confirmWhatsapp:options['confirm-whatsapp'],recoverResponse:options['recover-response']==='yes',product:{version:PRODUCT.version,mediaException:options['media-exception']?read(resolve(options['media-exception'])):undefined},draftZip:command==='lite'&&options['draft-zip']==='yes',visualQualityVersion:options['visual-quality']?Number(options['visual-quality']) as 3|4|5:5,performance:read(resolve(options.pricing||'config/performance-pricing.json')),mapIntegration:options['map-integration']?read(resolve(options['map-integration'])):undefined,businessId:options['business-id'],authorizeAI:options['authorize-ai']==='yes',install:options.install==='yes',research:{authorized:options.research==='yes'},stageLimits,agentBudget,minutes:options.minutes?Number(options.minutes):undefined,maxTools:options['max-tools']?Number(options['max-tools']):undefined,professionalBrief:options['professional-brief']?read(resolve(options['professional-brief'])):undefined,visualAssets:options['visual-assets']?read(resolve(options['visual-assets'])):undefined,assetCatalog:options['asset-catalog']?read(resolve(options['asset-catalog'])):undefined,referenceRepository:options['reference-repository']?resolve(options['reference-repository']):undefined})
+ console.log(JSON.stringify(command==='lite'?{client:options.client,run:options.run,...result}:result,null,2));if(!['awaiting-client-content-approval','awaiting-human-review','prepared'].includes(result.status))process.exitCode=1
 }
 if(command==='prepare'||command==='run'){
  if(!options.input)throw Error('--input obrigatório')

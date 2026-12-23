@@ -42,7 +42,7 @@ export function measureComposition(hints:RegionHint[] = []) {
   }
   const media = (element:Element) => {
     const parent=element.getBoundingClientRect()
-    return all(element,'img,video,canvas,svg:not([aria-hidden="true"])').flatMap(item=>{
+    return (element.matches('img')?[element]:all(element,'img,video,canvas,svg:not([aria-hidden="true"])')).flatMap(item=>{
       const rect=item.getBoundingClientRect()
       if (rect.width<32 || rect.height<32) return []
       const x=(rect.left-parent.left + rect.width/2)/parent.width
@@ -79,9 +79,12 @@ export function measureComposition(hints:RegionHint[] = []) {
   const footer=all(document,'footer,[role="contentinfo"]').find(node=>!node.closest('main,article,section'))
   const main=all(document,'main,[role="main"]')[0]
   const title=main && all(main,'h1')[0]
-  const hero=title&&(title.closest('section,article,[role="region"]')||main)
+  const hero=title&&(title.closest('[data-product-hero],section,article,[role="region"]')||main)
   const inferred=main ? [...main.children].filter(node=>node.matches('section,article,[role="region"]')&&visible(node)) : []
-  const candidates=hints.length ? [...planned.keys()] : inferred
+  const marked=main?all(main,'[data-product-region],[data-product-contact]'):[]
+  const independentMedia=main&&marked.length?all(main,'img').filter(img=>
+    !img.closest('[data-product-hero],[data-product-region],[data-product-contact]')):[]
+  const candidates=hints.length ? [...planned.keys()] : marked.length?[...marked,...independentMedia]:inferred
   const elements=[...new Set([...(header?[header]:[]), ...(hero?[hero]:[]), ...candidates,...(footer?[footer]:[])])]
     .sort((a,b)=>a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1)
   const regions=elements.map((element,index)=>{

@@ -8,7 +8,7 @@ import {assertLegalScope} from './legal-factory.ts'
 import {indicatedAreas} from './demo-content.ts'
 import {freeDirectory} from './free-site.ts'
 import {runLite} from './factory-lite.ts'
-import {installFactoryDependencies} from './factory-demo.ts'
+import {installFactoryDependencies,siteDependenciesReady} from './factory-demo.ts'
 import {factoryPrompt, read, siteHash} from './factory.ts'
 import {catalogRasterDimensions, inspectVisualAsset, type AssetInput} from './visual-assets.ts'
 import {PRODUCT} from './factory-product.ts'
@@ -20,14 +20,19 @@ import {auditLiteBatch} from './factory-batch-audit.ts'
 
 type Status='pending'|'running'|'generation-failed'|'build-failed'|'qa-failed'|'awaiting-human-review'|'completed'|'skipped'
 type Job={businessId:string;name:string;client:string;directory:string;publication:'blocked';status:Status;attempted:boolean;generated:boolean;build:string|null;qa:string|null;qaReport:string|null;tokens:number|null;generationMs:number|null;failures:Array<{at:string;stage:string;message:string}>}
-type Options={id:string;input?:string;visualAssets?:string;businessIds?:string[];onlyClients?:string[];maxNewGenerations?:number;limit?:number;concurrency?:number;timeoutMs?:number;jobTokens?:number;batchTokens?:number;dryRun?:boolean;resume?:boolean;authorizeAI?:boolean;install?:boolean;status?:boolean}
-type Manifest={version:1;id:string;createdAt:string;updatedAt?:string;input:string;inputHash:string;visualAssets:string;visualAssetsHash:string;mediaHashes?:Record<string,string>;model:string;reasoningEffort:string;concurrency:number;timeoutMs:number;jobTokens:number;batchTokens:number;jobs:Job[];pause:string|null}
+type Options={id:string;input?:string;visualAssets?:string;businessIds?:string[];onlyClients?:string[];maxNewGenerations?:number;limit?:number;concurrency?:number;timeoutMs?:number;jobTokens?:number;batchTokens?:number;dryRun?:boolean;resume?:boolean;authorizeAI?:boolean;authorizeDirection?:boolean;install?:boolean;status?:boolean}
+type Manifest={version:1;liteStrategy?:'studio';id:string;createdAt:string;updatedAt?:string;input:string;inputHash:string;visualAssets:string;visualAssetsHash:string;mediaHashes?:Record<string,string>;model:string;reasoningEffort:string;concurrency:number;timeoutMs:number;jobTokens:number;batchTokens:number;jobs:Job[];pause:string|null}
 type Dependencies={lite?:typeof runLite;preflight?:typeof preflight;validatePrepared?:(directory:string)=>unknown;install?:typeof installFactoryDependencies;log?:(line:string)=>void}
 const sha=(value:Buffer|string)=>createHash('sha256').update(value).digest('hex')
 const now=()=>new Date().toISOString()
 const message=(error:unknown)=>error instanceof Error?error.message:String(error)
 const success=(job:Job)=>['awaiting-human-review','completed','skipped'].includes(job.status)
 const safeInteger=(value:number,min:number,max:number)=>Number.isSafeInteger(value)&&value>=min&&value<=max
+
+export function liteClientSlug(name:string,businessId:string){
+ const slug=name.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40).replace(/-$/,'')
+ return (slug||'cliente')+'-'+sha(businessId).slice(0,12)
+}
 
 export function selectLiteBatch(input:unknown,limit:number,explicit:string[]|undefined,excluded:Set<string>){
  if(!Array.isArray(input))throw Error('O dataset do lote deve ser uma lista de estabelecimentos.')
@@ -150,10 +155,10 @@ export async function runLiteBatch(root:string,options:Options,deps:Dependencies
    if(batch.id!==options.id||batch.version!==1)throw Error('Manifesto do lote incompatível.')
   }else{
    const limit=options.limit??10,concurrency=options.concurrency??1,timeoutMs=options.timeoutMs??180_000
-   const jobTokens=options.jobTokens??80_000,batchTokens=options.batchTokens??limit*jobTokens
+   const jobTokens=options.jobTokens??40_000,batchTokens=options.batchTokens??limit*jobTokens
    if(!safeInteger(limit,1,100)||!safeInteger(concurrency,1,4)||!safeInteger(batchTokens,1,1_000_000_000))
     throw Error('Limite, concorrência ou orçamento do lote inválido.')
-   demoAgentBudget({maxCalls:1,maxReportedTokens:jobTokens,timeoutMs},0)
+   demoAgentBudget({maxCalls:2,maxReportedTokens:jobTokens,timeoutMs},0)
    if(!options.input)throw Error('--input obrigatório para novo lote.')
    const input=resolve(root,options.input),visualAssets=resolve(root,options.visualAssets??'visual-assets/benchmark.json')
    const bytes=readFileSync(input),assetBytes=readFileSync(visualAssets)
@@ -163,15 +168,14 @@ export async function runLiteBatch(root:string,options:Options,deps:Dependencies
    if(!selected.length)throw Error('Nenhum estabelecimento elegível para o lote.')
    const jobs=selected.map((businessId):Job=>{
     const record=records.get(businessId),error=record?.error??(!record?'Identificador ausente no dataset.':undefined)
-    const slug=(record?.name??'cliente').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40).replace(/-$/,'')
-    const client=(slug||'cliente')+'-'+sha(businessId).slice(0,12)
+    const client=liteClientSlug(record?.name??'cliente',businessId)
     if(existsSync(freeDirectory(root,client,options.id)))throw Error('Conflito com run existente: '+client+'/'+options.id)
     return {businessId,name:record?.name??businessId,client,directory:`clients/${client}/runs/${options.id}`,publication:'blocked',
      status:error?'skipped':'pending',attempted:false,
      generated:false,build:null,qa:null,qaReport:null,tokens:null,generationMs:null,
      failures:error?[{at:now(),stage:'selection',message:error}]:[]}
    })
-   batch={version:1,id:options.id,createdAt:now(),input,inputHash:sha(bytes),visualAssets,visualAssetsHash:sha(assetBytes),
+   batch={version:1,liteStrategy:'studio',id:options.id,createdAt:now(),input,inputHash:sha(bytes),visualAssets,visualAssetsHash:sha(assetBytes),
     model:'gpt-6-astra',reasoningEffort:'low',
     concurrency,timeoutMs,jobTokens,batchTokens,jobs,pause:null}
   }
@@ -196,7 +200,10 @@ export async function runLiteBatch(root:string,options:Options,deps:Dependencies
    const state=read(manifest)
    job.generated=state.generation.status==='completed'
    job.attempted ||= state.generation.status!=='not-started'
-   job.tokens=normalizeUsage(state.generation.usage).totalTokens
+   const usageFile=join(directory(job),'PERFORMANCE-SUMMARY.json')
+   job.tokens=state.liteStrategy==='studio'
+    ?(existsSync(usageFile)?read(usageFile).tokens?.totalTokens??null:null)
+    :normalizeUsage(state.generation.usage).totalTokens
    job.generationMs=state.generation.durationMs??null
    job.build=state.build?.result??null
    job.qa=state.qa?.status??null
@@ -205,19 +212,19 @@ export async function runLiteBatch(root:string,options:Options,deps:Dependencies
   if(!existed)persist('selected')
   batch.pause=null
   const hasSources=(job:Job)=>['App.tsx','styles.css'].every(name=>existsSync(join(directory(job),'site/src',name)))
-  const hasDependencies=(job:Job)=>['react','react-dom','@types/react','@types/react-dom']
-   .every(name=>existsSync(join(directory(job),'site/node_modules',name,'package.json')))
+  const hasDependencies=(job:Job)=>siteDependenciesReady(directory(job))
   const pricing=join(root,'config/performance-pricing.json')
   if(!existsSync(pricing))return pause('preflight: Configuração de telemetria indisponível.')
-  const liteOptions={performance:read(pricing),minutes:Math.ceil(batch.timeoutMs/60_000),
-   agentBudget:{maxCalls:1,timeoutMs:batch.timeoutMs,maxReportedTokens:batch.jobTokens}}
+  const studio=batch.liteStrategy==='studio'
+  const liteOptions={studio,performance:read(pricing),minutes:Math.ceil(batch.timeoutMs/60_000),
+   agentBudget:{maxCalls:studio?2:1,timeoutMs:batch.timeoutMs,maxReportedTokens:batch.jobTokens}}
   const execute=async(job:Job,authorizeAI:boolean)=>{
    job.status='running'
    if(authorizeAI)job.attempted=true
    persist(authorizeAI?'admitted':'local-resume',job)
    let infrastructure=false
    try{
-    const result=await run(root,directory(job),undefined,{...liteOptions,authorizeAI})
+    const result=await run(root,directory(job),undefined,{...liteOptions,authorizeAI,authorizeDirection:studio&&authorizeAI&&options.authorizeDirection===true})
     if(result.status!=='awaiting-human-review'&&result.status!=='qa-failed')throw Error('Estado inesperado da Lite: '+result.status)
     job.status=result.status
     if(result.status==='qa-failed'){
@@ -230,7 +237,7 @@ export async function runLiteBatch(root:string,options:Options,deps:Dependencies
     const stage=job.build==='FAIL'?'build':job.build==='PASS'?'qa':job.generated?'build':'generation'
     job.status=stage==='build'?'build-failed':stage==='qa'?'qa-failed':'generation-failed'
     fail(job,stage,error)
-    infrastructure=/autentica|codex login|usage limit|rate limit|insufficient.quota|credits.{0,20}(?:exhausted|remaining)|subscription limit|corepack não encontrado|ENOSPC|EACCES|EPERM|browserType\.launch|\.generation\.lock|não foi possível iniciar/i.test(message(error))
+    infrastructure=/autentica|codex login|modelo .+ foi rejeitado pela conta|usage limit|rate limit|insufficient.quota|credits.{0,20}(?:exhausted|remaining)|subscription limit|corepack não encontrado|ENOSPC|EACCES|EPERM|browserType\.launch|\.generation\.lock|não foi possível iniciar/i.test(message(error))
    }
    refresh(job)
    persist('result',job)
@@ -327,6 +334,7 @@ export async function runLiteBatch(root:string,options:Options,deps:Dependencies
   const pending=batch.jobs.filter(job=>included(job)&&job.status==='pending'&&!job.attempted).slice(0,options.maxNewGenerations)
   if(summary(batch).usageUnknown)return pause('unknown-usage')
   if(pending.length&&!options.authorizeAI)return pause('authorization-required')
+  if(pending.length&&studio&&!options.authorizeDirection)return pause('direction-authorization-required')
   while(pending.length){
    if(interrupted)return pause('interrupted')
    const totals=summary(batch)

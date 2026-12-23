@@ -1,5 +1,6 @@
+import {runDirection} from './lite-studio.ts'
 import {litePrompt} from './lite-prompt.ts'
-import {LITE_OUTPUT_SCHEMA,persistLiteOutput} from './lite-output.ts'
+import {LITE_OUTPUT_SCHEMA,LITE_PLANNED_OUTPUT_SCHEMA,persistLiteOutput} from './lite-output.ts'
 import {buildCommercialMatrix, commercialDigest, commercialFiles, commercialPlanningPrompt, COMMERCIAL_MATRIX, COMMERCIAL_PLAN, normalizeCommercialPlan, commercialPlanIssues, readCommercialMatrix, readCommercialContract, validateCommercialPlan,type CommercialPlan} from './commercial-plan.ts'
 import {businessMapData,resolveProductContact,NEUTRAL_WHATSAPP_MESSAGE,type MapIntegration} from './contact-location.ts'
 import {existsSync,readFileSync,writeFileSync,mkdirSync,readdirSync,realpathSync,cpSync,openSync,closeSync,unlinkSync,renameSync,statSync} from 'node:fs'
@@ -39,7 +40,7 @@ export const mapScaffoldHash=(directory:string)=>hash(['BusinessMap.tsx','busine
   .map(file=>hash(readFileSync(join(directory,'site/src',file)))).join(':'))
 const scaffoldHash=(directory:string,editableEntrypoint=false)=>hash(scaffoldFiles.map(f=>f+'\0'+hash(editableEntrypoint&&f==='src/main.tsx'?FREE_MAIN_SOURCE:readFileSync(join(directory,'site',f)))).join('\n'))
 function verifyContactScaffold(directory:string,state:any){
- if(![2,3].includes(state.contactPolicyVersion))return
+ if(![2,3,4].includes(state.contactPolicyVersion))return
  const src=join(directory,'site/src')
  if(hash(['WhatsAppAction.tsx','whatsapp-contact.json'].map(f=>hash(readFileSync(join(src,f)))).join('\n'))!==state.contactScaffoldHash)throw Error('Componente de contato protegido alterado.')
  const staged=read(join(src,'whatsapp-contact.json')),source=read(join(directory,'VISUAL-CONTEXT.json')).contacts
@@ -91,7 +92,7 @@ export function prepareFactory(root:string,directory:string,input:unknown,option
   writeFileSync(join(directory,'REFERENCES.md'),options.references||'# Referências\nNenhuma referência externa fornecida. Defina direção original a partir do cliente; não alegue consulta de referências inexistente.\n')
   writeFileSync(join(directory,'CREATIVE-BRIEF.md'),`# Briefing criativo aberto\n\nCliente: ${briefing.name.suggested}\nObjetivo: apresentar este negócio com qualidade de estúdio profissional e facilitar contato factual. Inferir público e necessidades apenas como hipótese criativa, registrando-a. Definir narrativa, composição, hierarquia, tipografia, densidade, mídia e movimento em conjunto. Não existe catálogo, receita ou número obrigatório de seções. Evitar minimalismo genérico e aparência de documento formatado. Preservar clareza e especificidade da copy.\n`)
   if(options.product&&!options.demoPreparation)throw Error('V6 exige preparação demonstrativa.')
-  const matrix=buildCommercialMatrix(briefing,legalBrief,commercialContext,options.product?options.demoPreparation?.['CONTENT-PROPOSAL.json']?.commercialEditorial:undefined)
+  const matrix=buildCommercialMatrix(briefing,legalBrief,commercialContext,options.product?options.demoPreparation?.['CONTENT-PROPOSAL.json']?.commercialEditorial:undefined,options.demoPreparation?.['CONTENT-PROPOSAL.json']?.facts)
   if(options.product){matrix.productVersion=options.product.version;matrix.productRules=options.product}
   save(join(directory,COMMERCIAL_MATRIX),matrix)
   const commercialMatrixHash=commercialDigest(readFileSync(join(directory,COMMERCIAL_MATRIX)))
@@ -121,7 +122,7 @@ export function factoryPrompt(directory:string) {
   verifyProductPreparation(directory,state,matrix)
   if(state.mode==='factory-lite'){
     verifyDemoPromptInputs(directory,state)
-    return litePrompt(directory,workspaceReferences(directory,state))
+    return litePrompt(directory,state.liteContractVersion!==2&&state.liteBriefVariant==='individual-direction-v3'?[]:workspaceReferences(directory,state))
   }
   const instructions=matrix?commercialPlanningPrompt(matrix):''
   if(state.pipelineVersion===3&&state.product&&matrix){
@@ -160,7 +161,7 @@ function verifyProductPreparation(directory:string,state:any,matrix:ReturnType<t
   const record=read(source),brief=buildBusinessBriefing(normalizeBusiness(record))
   const proposal=read(join(directory,'CONTENT-PROPOSAL.json'))
   const visual=read(join(directory,'VISUAL-CONTEXT.json'))
-  const contacts=resolveProductContact(brief,proposal.facts)
+  const contacts=resolveProductContact(brief,proposal.facts,state.litePlanRequired===true)
   const map=read(join(directory,'site/src/business-location.json'))
   if(!matrix.strategy?.identity?.trim()||!matrix.strategy.value?.trim()||!matrix.strategy.visitorIntent?.trim()||
      !matrix.strategy.approval?.length||proposal.editorial?.status!=='proposed'||proposal.editorial?.requiresClientApproval!==true||
@@ -173,7 +174,10 @@ function verifyProductPreparation(directory:string,state:any,matrix:ReturnType<t
   if(map.automatic!==true||map.address!==normalized.address||map.placeId!==normalized.placeId)
     throw Error('V6: localização deve ser automática e derivada da entrada.')
   const plan=proposal.productPlanning
-  if(!plan||plan.version!==PRODUCT.version||digestContent(plan.roles)!==digestContent(PRODUCT.roles)||
+  if(state.mode==='factory-lite'&&state.liteContractVersion===2){
+    if(plan?.liteContractVersion!==2||plan.minimumContentBlocks!==3||plan.images!==expected||
+       plan.map!==(visual.location?.reliable?PRODUCT.map:null))throw Error('Lite: contrato comercial inconsistente.')
+  }else if(!plan||plan.version!==PRODUCT.version||digestContent(plan.roles)!==digestContent(PRODUCT.roles)||
      plan.navbarDestinations!==PRODUCT.minimum.navigation||plan.faq!==PRODUCT.minimum.faq||
      plan.footer!=='institutional'||plan.images!==expected||plan.map!==(visual.location?.reliable?PRODUCT.map:'pending-address'))
     throw Error('V6: preparação não prevê a estrutura obrigatória de navegação, conteúdo, FAQ, footer e mapa.')
@@ -225,7 +229,12 @@ function verifyDemoPromptInputs(directory:string,state:any){
 }
 
 function workspaceReferences(directory:string,state:any){
-  return compactReferences(state.referenceRepository,read(join(directory,REFERENCE_PACKET)) as ReferencePacket)
+  const refs=compactReferences(state.referenceRepository,read(join(directory,REFERENCE_PACKET)) as ReferencePacket)
+  if(state.liteContractVersion!==2)return refs
+  // Keep the strongest contextual match and the most complementary study.
+  const [first,...others]=refs
+  const novelty=(ref:typeof first)=>ref.techniques.filter(t=>!first.techniques.includes(t)).length
+  return [first,others.sort((a,b)=>novelty(b)-novelty(a))[0]]
 }
 
 function compactWorkspacePrompt(directory:string,state:any,matrix:NonNullable<ReturnType<typeof readCommercialMatrix>>,planning:string){
@@ -364,11 +373,17 @@ export async function generateFactory(root:string,directory:string,dependencies:
   if(state.generation.status!=='not-started'||existsSync(join(directory,'site/src/App.tsx')))throw Error('Criação já tentada/edição existente; resume nunca cria novamente.')
   if(!state.referenceRequired)throw Error('Toda nova criação exige acervo: prepare nova execução com referências. A execução histórica permanece preservada para build/QA.')
   const lite=state.mode==='factory-lite'
+  const studio=lite&&state.liteStrategy==='studio'
   let cli,prompt:string,toolResultLimit:number|undefined,packageLimit:number|undefined
   let liteOptions:ReturnType<typeof liteCodexOptions>|undefined
   let modelArgs:string[]
+  let modelRejection:string|undefined
   try{
     if(lite){
+      if(studio&&(dependencies.directionAuthorized!==true||state.demo.agentBudget.maxCalls!==2||
+       ![state.studioBudget?.direction,state.studioBudget?.implementation].every(x=>Number.isSafeInteger(x)&&x>0)||
+       state.studioBudget.direction+state.studioBudget.implementation!==state.demo.agentBudget.maxReportedTokens))
+       throw Error('Studio requer autorização e orçamento das duas etapas.')
       if(dependencies.liteAuthorized!==true)throw Error('Lite requer autorização explícita.')
       if(existsSync(join(directory,'site/src/styles.css')))throw Error('Lite preservou o CSS existente. Complete o App localmente para validar.')
       liteOptions=liteCodexOptions()
@@ -384,15 +399,16 @@ export async function generateFactory(root:string,directory:string,dependencies:
   }catch(error){state.preflight={status:'FAIL',error:String(error),at:new Date().toISOString()};save(join(directory,'factory.json'),state);throw error}
   const lock=join(directory,'.generation.lock');const fd=openSync(lock,'wx');closeSync(fd)
   if(read(join(directory,'factory.json')).generation.status!=='not-started'){unlinkSync(lock);throw Error('Criação já iniciada por outro processo.')}
-  const before=siteHash(directory);writeFileSync(join(directory,'creation-prompt.md'),prompt)
+  const before=siteHash(directory)
+  writeFileSync(join(directory,studio?'direction-prompt.md':'creation-prompt.md'),prompt)
   state.generation={status:'running',startedAt:new Date().toISOString(),cliVersion:cli.version,toolCalls:0,promptHash:hash(prompt),scaffoldHash:before};save(join(directory,'factory.json'),state)
-  const perf=agentPerformance(directory,'generation','creation',lite)
+  let perf=studio?undefined:agentPerformance(directory,'generation','creation',lite)
   const checkpointRequired=!lite&&state.pipelineVersion===3&&!!state.product
   let workspace:ReturnType<typeof prepareCompactWorkspace>|undefined
   let cwd=state.pipelineVersion>=2?directory:join(directory,'site')
   let outputsImported=false
   let checkpointError:string|undefined
-  const maxObservedTokens=state.demo?.agentBudget?.maxReportedTokens
+  const maxObservedTokens=studio?state.studioBudget.implementation:state.demo?.agentBudget?.maxReportedTokens
   const liteResponse=lite?{bytes:0,parsing:'not-attempted'}:undefined
   const responsePath=join(resolve(directory),'creation-result.json')
   let responseReserved=false
@@ -409,14 +425,34 @@ export async function generateFactory(root:string,directory:string,dependencies:
   const planHash=()=>hash([COMMERCIAL_PLAN,ART_FILE].map(f=>hash(readFileSync(join(cwd,f)))).join('\n'))
   try {
     if(checkpointRequired||lite){
-      const references=lite&&process.env.FACTORY_LITE_BRIEF_VARIANT==='creative-contracts-v2'?[]:workspaceReferences(directory,state)
+      const references=lite&&state.liteContractVersion!==2&&['creative-contracts-v2','individual-direction-v3'].includes(state.liteBriefVariant??process.env.FACTORY_LITE_BRIEF_VARIANT)?[]:workspaceReferences(directory,state)
       workspace=prepareCompactWorkspace(directory,state,files,references,!lite&&!inspectCreationPlans(directory).length,lite)
       cwd=workspace.directory
       visualImages=await (dependencies.prepareVisuals||prepareCreationVisuals)(cwd,creationVisualGroups(lite?directory:cwd,references))
       const sizes=workspace.sizes()
       if(packageLimit!==undefined&&sizes.bytes+Buffer.byteLength(prompt)>packageLimit)throw Error('Pacote inicial excede o limite local em bytes.')
-      if(existsSync(join(cwd,'visual-context')))cpSync(join(cwd,'visual-context'),join(directory,'creation-visual'),{recursive:true,force:false,errorOnExist:true})
-      state.generation.workspace={...sizes,promptBytes:Buffer.byteLength(prompt),visualAttachments:visualImages.length,sessions:1}
+      if(existsSync(join(cwd,'visual-context')))cpSync(join(cwd,'visual-context'),join(directory,studio?'direction-visual':'creation-visual'),{recursive:true,force:false,errorOnExist:true})
+      if(studio){
+        const timeout=Math.min(state.limits.minutes*60000,state.demo.agentBudget.timeoutMs)
+        state.generation.direction={promptHash:hash(prompt),attachments:visualImages.length,status:'running'}
+        save(join(directory,'factory.json'),state)
+        const {direction,total}=await runDirection(resolve(directory),cwd,cli,prompt,visualImages,timeout,state.studioBudget.direction,dependencies.run)
+        state.generation.direction={...state.generation.direction,status:'validated',total,hash:hash(JSON.stringify(direction))}
+        if(siteHash(directory)!==before)throw Error('Scaffold alterado durante a direção. Implementação cancelada.')
+        prompt=litePrompt(directory,references,direction)
+        const groups=creationVisualGroups(directory,references)
+        for(const group of groups)if(group.name==='photos')group.cards=group.cards.filter(card=>direction.photos.includes('/assets/'+card.label))
+        visualImages=await (dependencies.prepareVisuals||prepareCreationVisuals)(cwd,groups,'implementation-visual')
+        if(existsSync(join(cwd,'implementation-visual')))cpSync(join(cwd,'implementation-visual'),join(directory,'creation-visual'),{recursive:true,force:false,errorOnExist:true})
+        const limit=optionalCreationLimit('FACTORY_MAX_CREATION_PROMPT_BYTES')
+        if(limit!==undefined&&Buffer.byteLength(prompt)>limit||packageLimit!==undefined&&workspace.sizes().bytes+Buffer.byteLength(prompt)>packageLimit)
+          throw Error('Implementação excede o limite local em bytes.')
+        writeFileSync(join(directory,'creation-prompt.md'),prompt,{flag:'wx'})
+        state.generation.promptHash=hash(prompt)
+        Object.assign(sizes,workspace.sizes())
+        perf=agentPerformance(directory,'generation','creation',true)
+      }
+      state.generation.workspace={...sizes,promptBytes:Buffer.byteLength(prompt),visualAttachments:visualImages.length,sessions:studio?2:1}
     }
     const initialImplementation=checkpointRequired?implementationHash(cwd):undefined
     const observeCheckpoint=()=>{
@@ -440,15 +476,20 @@ export async function generateFactory(root:string,directory:string,dependencies:
       if(!workspace||realpathSync(cwd)!==workspace.directory||existsSync(join(cwd,'.git')))
         throw Error('Workspace Lite isolado inválido.')
       const schema=join(cwd,'output-schema.json')
-      writeFileSync(schema,JSON.stringify(LITE_OUTPUT_SCHEMA),{flag:'wx'})
+      writeFileSync(schema,JSON.stringify(state.litePlanRequired?LITE_PLANNED_OUTPUT_SCHEMA:LITE_OUTPUT_SCHEMA),{flag:'wx'})
       writeFileSync(responsePath,'',{flag:'wx'})
       responseReserved=true
       outputArgs=['--output-schema',schema,'--output-last-message',responsePath]
       executorEnv=Object.fromEntries(Object.entries(process.env).filter(([key])=>!/^(?:CODEX|OPENAI)_API_KEY$/i.test(key)))
     }
-    await(dependencies.run||runProcess)(cli.command[0],[...cli.command.slice(1),'exec',...modelArgs,...(workspace?['--skip-git-repo-check']:[]),'--disable','multi_agent','--cd',cwd,'--sandbox',lite?'read-only':'workspace-write','--json','--color','never',...outputArgs,...visualImages.flatMap(path=>['--image',path]),'-'],{cwd,stdin:prompt,timeoutMs,env:executorEnv,log:join(directory,'creation'),onProcess:processPerformance(directory,perf.id,'model-executor'),onLine:(line:string)=>{
+    await(dependencies.run||runProcess)(cli.command[0],[...cli.command.slice(1),'exec',...modelArgs,...(workspace?['--skip-git-repo-check']:[]),'--disable','multi_agent','--cd',cwd,'--sandbox',lite?'read-only':'workspace-write','--json','--color','never',...outputArgs,...visualImages.flatMap(path=>['--image',path]),'-'],{cwd,stdin:prompt,timeoutMs,env:executorEnv,log:join(directory,'creation'),onProcess:processPerformance(directory,perf!.id,'model-executor'),onLine:(line:string)=>{
       let e;try{e=JSON.parse(line)}catch{return}
-      try{perf.observe(e)}catch{}
+      try{perf!.observe(e)}catch{}
+      if(lite&&['error','turn.failed'].includes(e.type)){
+        const message=String(e.error?.message??e.message??'')
+        if(/model_not_found|model_not_in_accessible_catalog|model is not supported|unsupported_model/i.test(message))
+          modelRejection='O modelo '+liteOptions?.model+' foi rejeitado pela conta ChatGPT do Codex. Configure um modelo habilitado e use um novo ID de run. A tentativa e os logs foram preservados.'
+      }
       if(e.type==='thread.started')state.generation.threadId=e.thread_id
       if(e.type==='turn.completed')state.generation.usage=e.usage
       if(lite&&['item.started','item.completed'].includes(e.type)&&['command_execution','file_change','mcp_tool_call','collab_tool_call','image_generation_call','web_search'].includes(e.item?.type)){
@@ -478,6 +519,7 @@ export async function generateFactory(root:string,directory:string,dependencies:
       if(checkpointError)return false
     }})
     if(checkpointError)throw Error(checkpointError)
+    if(studio&&![state.generation.usage?.input_tokens,state.generation.usage?.output_tokens].every(x=>Number.isSafeInteger(x)&&x>=0))throw Error('Implementação sem consumo verificável.')
     if(lite&&exceedsObservedTokens())throw Error('Limiar de tokens observáveis atingido; resposta Lite preservada.')
     if(checkpointRequired&&(!state.generation.planCheckpoint||
       ![COMMERCIAL_PLAN,ART_FILE].every(f=>existsSync(join(cwd,f)))||state.generation.planCheckpoint.hash!==planHash()))
@@ -485,7 +527,7 @@ export async function generateFactory(root:string,directory:string,dependencies:
     if(workspace&&!lite){workspace.importOutputs();outputsImported=true}
     if(liteResponse){
       if(files(join(directory,'site')).length+2>state.stageLimits.maxSiteFiles)throw Error('Limite de arquivos excedido.')
-      persistLiteOutput(directory,responsePath,liteResponse)
+      persistLiteOutput(directory,responsePath,liteResponse,state.litePlanRequired)
     }
     if(!lite&&state.pipelineVersion>=2&&files(join(directory,'site')).length>state.stageLimits.maxSiteFiles)throw Error('Limite de arquivos excedido; criação parcial preservada, sem nova tentativa automática.')
     state.generation.status='completed';state.status=state.pipelineVersion===3?'demo-generated':'awaiting-build'
@@ -494,14 +536,15 @@ export async function generateFactory(root:string,directory:string,dependencies:
       try{workspace.importOutputs()}
       catch(error){state.generation.workspaceImportError=String(error)}
     }
-    const error=checkpointError?Error(checkpointError,{cause}):cause;state.generation.status='interrupted-or-failed';state.status='needs-inspection';state.generation.error=String(error);throw error}
+    const explanation=checkpointError??modelRejection;const error=explanation?Error(explanation,{cause}):cause;state.generation.status='interrupted-or-failed';state.status='needs-inspection';state.generation.error=String(error);throw error}
   finally{
     if(liteResponse){
       if(responseReserved)liteResponse.bytes=statSync(responsePath,{throwIfNoEntry:false})?.size??0
       state.generation.response=liteResponse
     }
     const metadata=codexSessionMetadata(state.generation.threadId,state.generation.startedAt)
-    perf.finish(state.generation.status==='completed'?'completed':'failed',{...metadata,executor:state.generation.executor,billingMode:cli.billingMode,usage:state.generation.usage,error:state.generation.error})
+    if(state.generation.direction?.status==='running')state.generation.direction.status='failed'
+    perf?.finish(state.generation.status==='completed'?'completed':'failed',{...metadata,executor:state.generation.executor,billingMode:cli.billingMode,usage:state.generation.usage,error:state.generation.error})
     state.generation.responseUsage=metadata.responseUsage
     state.generation.model=metadata.model
     if(lite)state.generation.reasoningEffort=metadata.reasoningEffort

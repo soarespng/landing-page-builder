@@ -15,6 +15,11 @@ import {initPerformance,startPerformance,writePerformanceReport,measurePerforman
 const save=(d:string,s:any)=>writeFileSync(join(d,'factory.json'),JSON.stringify(s,null,2)+'\n')
 export type DemoOptions=DemoPrepareOptions&{agentBudget?:Partial<DemoAgentBudget>;authorizeAI?:boolean;install?:boolean}
 
+export function siteDependenciesReady(directory:string){
+ return ['react','react-dom','@types/react','@types/react-dom']
+  .every(name=>existsSync(join(directory,'site/node_modules',name,'package.json')))
+}
+
 export async function installFactoryDependencies(directory:string){const installPerf=startPerformance(directory,'dependency-install');try{const {spawnSync}=await import('node:child_process');const probe=spawnSync('where.exe',['corepack'],{encoding:'utf8',windowsHide:true});const shim=probe.stdout?.split(/\r?\n/).find((p:string)=>p.endsWith('.cmd'));if(!shim)throw Error('Corepack não encontrado para instalação.');const {resolve,dirname}=await import('node:path');const js=resolve(dirname(shim),'node_modules/corepack/dist/pnpm.js');await runProcess(process.execPath,[js,'install','--ignore-workspace'],{cwd:join(directory,'site'),timeoutMs:120000,log:join(directory,'dependency-install'),onProcess:processPerformance(directory,installPerf.id,'dependency-process')});installPerf.finish()}catch(error){installPerf.finish('failed',{error});throw error}}
 
 export async function resumeFactoryLocally(root:string,directory:string,options:{label?:string;commercialPlan?:unknown}={},

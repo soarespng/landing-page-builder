@@ -32,7 +32,7 @@ export function compactCreationEvidence(directory:string){
  return {
   facts,confirmedProfessionalFacts,practiceAreas,proposedTopics,conflicts,commercialEditorial,
   direction:visual.visualContext?.directionContext??visual.visualContext,
-  contacts:visual.contacts,
+  contacts:visual.contacts,location:visual.location,
   recentComposition:state.visualQualityVersion===5?proposal.history:read(join(directory,'GENERATION-HISTORY.json')),
   media:assets.map(({target,author,license,alt,kind,fit})=>({target,author,license,alt,kind,fit}))
  }

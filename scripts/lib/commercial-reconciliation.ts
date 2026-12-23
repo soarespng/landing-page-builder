@@ -177,24 +177,24 @@ type ProductSurface = {
 
 export async function inspectDemoNotice(page:Page,direct=false){
  const protectedNotice=page.locator('[data-product-demo-notice]')
- const notices=page.getByText(/^demonstração(?:\s+n[aã]o\s+(?:oficial|publicada)|\s+privada)?[.!]?$/iu)
+ const notices=page.getByText(/^demonstração(?:\s+n[aã]o\s+(?:oficial|publicada)|\s+privada)?(?:[.!]?|\s*[·|—–:-]\s*.+)$/iu)
  const visibleNotices=(await Promise.all((await notices.all()).map(notice=>visible(notice)))).filter(Boolean)
  const valid=await protectedNotice.count()===1&&await visible(protectedNotice,direct)&&visibleNotices.length===1&&
   (!direct||await protectedNotice.evaluate(node=>node.parentElement===document.body&&node.textContent?.trim()==='Demonstração não oficial'))
  return valid?[]:['demonstração: preserve um único aviso geral visível do scaffold']
 }
 
-export async function inspectContactStructure(page:Page,address?:string,portfolioDemo=false,contactVerification?:string){
+export async function inspectContactStructure(page:Page,address?:string,portfolioDemo=false,contactVerification?:string,confirmedOnly=false,free=false){
  await page.evaluate('globalThis.__name = globalThis.__name || ((value) => value)')
  const errors:string[]=[]
- const contact=page.locator('main section[data-product-contact]')
+ const contact=page.locator(free?'main [data-product-contact]':'main section[data-product-contact]')
  const footer=page.locator('footer')
  const map=page.locator('[data-location-map]')
  const heading=contact.locator('h2').first()
  const cta=contact.locator('[data-product-wa="final"]')
- const absentAuthorized=portfolioDemo&&contactVerification==='unavailable'
- if(await contact.count()!==1||!await visible(contact)||!await visible(heading)||
-   !await contact.locator('p:not(:empty)').count()||(!absentAuthorized&&(await cta.count()!==1||!await visible(cta)))||
+ const absentAuthorized=confirmedOnly?contactVerification!=='confirmed':portfolioDemo&&contactVerification==='unavailable'
+ if(await contact.count()!==1||!await visible(contact)||(free?(await contact.innerText()).trim().length<20:!await visible(heading)||
+   !await contact.locator('p:not(:empty)').count())||(!absentAuthorized&&(await cta.count()!==1||!await visible(cta)))||
    (absentAuthorized&&await contact.locator('[data-product-wa],a[href^="https://wa.me/"]').count()!==0))
   errors.push('contato: seção própria com título, texto e WhatsApp final obrigatória')
  if(await footer.count()!==1||!await footer.evaluate(node=>{
@@ -228,39 +228,39 @@ export async function inspectContactStructure(page:Page,address?:string,portfoli
       !permitted(element))
   }))
   errors.push('footer: deve encerrar o conteúdo estrutural da página')
- if(await contact.count()===1&&!await contact.evaluate(node=>{
+ if(await contact.count()===1&&!await contact.evaluate((node,free)=>{
    const main=node.closest('main')
    const footer=document.querySelector('footer')
    const faq=main?.querySelector('[data-product-region="faq"]')
-   return !!(main&&footer&&faq&&(faq.compareDocumentPosition(node)&Node.DOCUMENT_POSITION_FOLLOWING)&&
+   return !!(main&&footer&&(free||faq&&(faq.compareDocumentPosition(node)&Node.DOCUMENT_POSITION_FOLLOWING))&&
     (main.compareDocumentPosition(footer)&Node.DOCUMENT_POSITION_FOLLOWING)&&
     ![...main.querySelectorAll('section,article,[role="region"]')].some(element=>
      !node.contains(element)&&(node.compareDocumentPosition(element)&Node.DOCUMENT_POSITION_FOLLOWING)))
-  }))
-  errors.push('contato: deve vir após a FAQ e encerrar o main antes do footer')
+  },free))
+  errors.push(free?'contato: deve encerrar o main': 'contato: deve vir após a FAQ e encerrar o main antes do footer')
  if(address&&await contact.count()===1){
   const iframe=contact.locator('[data-location-map][data-map-mode="automatic"] iframe')
   if(await map.count()!==1||await iframe.count()!==1||!await visible(iframe)||!await visibleText(page.locator('body'),address)||
     await contact.locator('[data-location-map] a[href], [data-location-map] button').count()!==0||
-    !await iframe.evaluate(frame=>{
-     const section=frame.closest('section[data-product-contact]')!
+    !await iframe.evaluate((frame,free)=>{
+     const section=frame.closest('[data-product-contact]')!
      const area=section.getBoundingClientRect()
      const box=frame.getBoundingClientRect()
-     const cta=section.querySelector('[data-product-wa="final"]')!.getBoundingClientRect()
+     const cta=section.querySelector('[data-product-wa="final"]')?.getBoundingClientRect()
      return box.width>=Math.min(320,area.width*.75)&&box.height>=220&&box.left>=-1&&box.right<=innerWidth+1&&
-      (innerWidth>390||box.top>=cta.bottom)
-    }).catch(()=>false))
+      (free?!cta||box.top>=cta.bottom||box.bottom<=cta.top||box.right<=cta.left||box.left>=cta.right:innerWidth>390||!cta||box.top>=cta.bottom)
+    },free).catch(()=>false))
    errors.push('mapa: use o BusinessMap aberto e responsivo dentro da seção de contato')
  }
  return errors
 }
 
 export async function inspectProductPage(page:Page,matrix:CommercialMatrix,plan:ProductSurface,
- options:{photos:Array<{target:string;sha256:string;kind:string}>;minimumImages:number;address?:string;proposedTexts:string[];proposedOffers?:string[];singleDemoNotice?:boolean;direct?:boolean;contactStructure?:boolean;contactVerification?:string;contactPolicyVersion?:number;portfolioDemo?:boolean}){
+ options:{free?:boolean;photos:Array<{target:string;sha256:string;kind:string}>;minimumImages:number;address?:string;proposedTexts:string[];proposedOffers?:string[];singleDemoNotice?:boolean;direct?:boolean;contactStructure?:boolean;contactVerification?:string;contactPolicyVersion?:number;portfolioDemo?:boolean}){
  await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}))
  const errors:string[]=[]
  if(options.singleDemoNotice||options.direct)errors.push(...await inspectDemoNotice(page,options.direct))
- if(options.contactStructure)errors.push(...await inspectContactStructure(page,options.address,options.portfolioDemo,options.contactVerification))
+ if(options.contactStructure)errors.push(...await inspectContactStructure(page,options.address,options.portfolioDemo,options.contactVerification,options.contactPolicyVersion===4,options.free))
  const locate=(id:string|undefined)=>page.locator(plan.regions.find(region=>region.id===id)?.selector??':not(*)')
  const hero=locate(plan.opening.region),navbar=locate(plan.navbar.region),footer=locate(plan.footer.region)
  if(options.direct){
@@ -283,10 +283,19 @@ export async function inspectProductPage(page:Page,matrix:CommercialMatrix,plan:
     const destinations=new Set<string>()
     for(const link of await navbar.locator('a[href^="#"]').all()){
      if(!await visible(link))continue
+     if(options.free){
+      const id=await link.evaluate(e=>{
+       const node=document.getElementById(e.getAttribute('href')!.slice(1))
+       return node?.matches('main [data-product-region],main [data-product-contact]')&&node.checkVisibility({opacityProperty:true,visibilityProperty:true})?node.id:null
+      })
+      if(id)destinations.add(id)
+      continue
+     }
      const target=await link.evaluate(e=>document.getElementById(e.getAttribute('href')!.slice(1))?.getAttribute('data-product-region'))
      if(PRODUCT.roles.some(role=>role===target))destinations.add(target!)
     }
-    if(destinations.size<PRODUCT.minimum.navigation)errors.push('navbar: quatro destinos substantivos visíveis obrigatórios')
+    if(options.free){if(destinations.size<2)errors.push('navbar: dois destinos úteis obrigatórios')}
+    else if(destinations.size<PRODUCT.minimum.navigation)errors.push('navbar: quatro destinos substantivos visíveis obrigatórios')
    }finally{if(closed&&await toggle.getAttribute('aria-expanded')==='true')await toggle.press('Enter')}
   }
  }
@@ -295,27 +304,72 @@ export async function inspectProductPage(page:Page,matrix:CommercialMatrix,plan:
   errors.push('hero: segmento jurídico visível obrigatório')
  const bodies=new Set<string>()
  const contentSelectors:string[]=[]
- for(const role of PRODUCT.roles){
-  const region=locate(plan.substantive?.[role])
-  const regionName='região '+role
-  if(await region.count()!==1||!await visible(region)||await region.getAttribute('data-product-region')!==role||
-    !await region.evaluate(e=>!!e.closest('main')&&!e.parentElement?.closest('[data-product-region]')&&!e.querySelector('[data-location-map],[data-product-wa="final"]'))){
+ const uniqueCopy=new Set<string>()
+ const blocks=options.free
+  ?await Promise.all((await page.locator('main [data-product-region]').all()).map(async region=>{
+    const functions=(await region.getAttribute('data-product-region')??'').trim().split(/\s+/)
+    return {region,role:functions.includes('atuacao')?'atuacao':'conteúdo',selector:null,functions}
+  }))
+  :PRODUCT.roles.map(role=>{
+    const id=plan.substantive?.[role]
+    return {role,region:locate(id),selector:plan.regions.find(item=>item.id===id)?.selector,functions:[role]}
+  })
+ const unconfirmedOffer=!matrix.functions.find(row=>row.role==='service')?.evidence.some(e=>e.state==='confirmed'||options.direct&&e.state==='source-declared')
+ if(options.free){
+  if(blocks.length<3)errors.push('cobertura: mínimo de três blocos substantivos')
+  if(!blocks.some(block=>block.role==='atuacao'))errors.push('cobertura: atuação ausente')
+  // Coverage is collective. A contextual region need not repeat another region's offers.
+  const proposals=await page.locator('main [data-product-region~="atuacao"] [data-product-proposal]').all()
+  const allOffers=await page.locator('[data-product-offer]').count()
+  if(unconfirmedOffer||options.proposedOffers?.length||allOffers||await page.locator('[data-product-proposal]').count()){
+   const rendered:string[]=[]
+   if(!proposals.length||proposals.length!==await page.locator('[data-product-proposal]').count())
+    errors.push('região atuacao: bloco de ofertas proposto ausente ou fora de atuação')
+   for(const group of proposals){
+    const offers=await group.locator('[data-product-offer]').all()
+    if(!await visible(group)||!offers.length||await group.locator('[data-product-proposal]').count())
+     errors.push('região atuacao: bloco de ofertas vazio, oculto ou aninhado')
+    for(const offer of offers){
+     const text=normalizeText(await offer.innerText())
+     if(text&&await visible(offer))rendered.push(text)
+    }
+   }
+   const registered=(options.proposedOffers??[]).map(normalizeText)
+   if(!rendered.length||rendered.length!==allOffers||JSON.stringify(rendered.sort())!==JSON.stringify(registered.sort()))
+    errors.push('região atuacao: áreas ou serviços propostos precisam constar no bloco identificado e no registro editorial')
+   if(unconfirmedOffer){
+    const bodies=await Promise.all(proposals.map(async group=>normalizeText(await group.innerText())))
+    if(!options.proposedTexts.some(text=>normalizeText(text).length>=48&&bodies.some(body=>body.includes(normalizeText(text)))))
+     errors.push('região atuacao: registre a proposta exibida com aprovação pendente')
+   }
+  }
+ }
+ for(const {region,role,selector,functions} of blocks){
+  const regionName='região '+functions.join(' ')
+  if(await region.count()!==1||!await visible(region)||(options.free?
+    !functions[0]||!await region.evaluate(e=>!!e.id&&!e.parentElement?.closest('[data-product-region]')):await region.getAttribute('data-product-region')!==role||
+    !await region.evaluate(e=>!!e.closest('main')&&!e.parentElement?.closest('[data-product-region]')&&!e.querySelector('[data-location-map],[data-product-wa="final"]')))){
    errors.push(regionName+': região substantiva independente ausente');continue
   }
-  contentSelectors.push(plan.regions.find(item=>item.id===plan.substantive?.[role])!.selector)
-  const headings=region.locator('h2,h3'),body=normalizeText(await region.innerText())
+  if(selector)contentSelectors.push(selector)
+  const headings=region.locator(options.free?'h1,h2,h3':'h2,h3'),body=normalizeText(await region.innerText())
   const content=await region.locator('p,li,dd').all()
   const paragraphs=[]
   for(const item of content)if(await visible(item))paragraphs.push(normalizeText(await item.innerText()))
   if(!await headings.count()||!await visible(headings.first())||bodies.has(body)||
     (role!=='faq'&&!paragraphs.some(text=>text.length>=48)))errors.push(regionName+': título, conteúdo próprio e texto substantivo obrigatórios')
+  if(options.free){
+   const own=paragraphs.filter(text=>text.length>=48&&!uniqueCopy.has(text))
+   if(!own.length)errors.push(regionName+': texto substantivo distinto obrigatório')
+   own.forEach(text=>uniqueCopy.add(text))
+  }
   bodies.add(body)
-  const unconfirmedOffer=!matrix.functions.find(row=>row.role==='service')?.evidence.some(e=>e.state==='confirmed')
-  if(role==='atuacao'&&(unconfirmedOffer||options.proposedOffers?.length)){
+  if(!options.free&&role==='atuacao'&&(unconfirmedOffer||options.proposedOffers?.length)){
    const disclosure=region.locator('[data-product-proposal]')
    if(await disclosure.count()!==1||!await visible(disclosure))
     errors.push(regionName+': bloco de ofertas proposto ausente')
-   if(unconfirmedOffer&&!options.proposedTexts.some(text=>text.length>=48&&body.includes(normalizeText(text))))
+   const proposalBody=body
+   if(unconfirmedOffer&&!options.proposedTexts.some(text=>text.length>=48&&proposalBody.includes(normalizeText(text))))
     errors.push(regionName+': registre a proposta exibida com aprovação pendente')
    if(options.proposedOffers){
     const singleBlock=await disclosure.count()===1
@@ -367,22 +421,33 @@ export async function inspectProductPage(page:Page,matrix:CommercialMatrix,plan:
    try{
    const action=parents[slot].locator('[data-product-wa="'+slot+'"]')
    const where='WhatsApp '+slot
+   if(options.contactPolicyVersion===4&&options.contactVerification!=='confirmed'){
+    if(await action.count())errors.push(where+': controle de WhatsApp sem confirmação')
+    continue
+   }
+   if(options.free&&!['final','flutuante'].includes(slot)&&!await action.count())continue
+   if(options.contactPolicyVersion===4&&slot==='contextual'&&!await action.count())continue
    if(options.contactPolicyVersion===3&&!matrix.principalAction){if(await action.count())errors.push(where+': controle deve ser omitido sem destino');continue}
    if(await action.count()!==1||!await visible(action,slot==='hero'||slot==='flutuante')){
     errors.push(where+': ação visível ausente');continue
    }
+   if(options.contactPolicyVersion===4&&slot==='flutuante'&&!await action.evaluate(element=>{
+    const {width,height}=element.getBoundingClientRect()
+    return width>=52&&width<=60&&height>=52&&height<=60&&!!element.getAttribute('aria-label')?.trim()&&!element.textContent?.trim()
+   }))errors.push(where+': use controle discreto de 52–60 px, só ícone e nome acessível')
    const href=await action.getAttribute('href')
-   const structure=await action.evaluate((e,{slot,contactStructure})=>{
+   const structure=await action.evaluate((e,{slot,contactStructure,free})=>{
     if(slot==='flutuante')return getComputedStyle(e).position==='fixed'||!!e.parentElement&&getComputedStyle(e.parentElement).position==='fixed'
     if(slot==='contextual')return !!e.closest('[data-product-region]')
     if(slot==='final'){
+     if(free)return !!e.closest('[data-product-contact]')
      const region=e.closest('section, [role="region"]')
      return !!region&&!region.matches('[data-product-region]')&&!region.querySelector('h1')&&
        (contactStructure?region.matches('[data-product-contact]'):!region.querySelector('[data-location-map]'))&&
        [...document.querySelectorAll('[data-product-region]')].every(item=>!!(item.compareDocumentPosition(region)&Node.DOCUMENT_POSITION_FOLLOWING))
     }
     return true
-   },{slot,contactStructure:options.contactStructure})
+   },{slot,free:options.free,contactStructure:options.contactStructure})
    if(!structure)errors.push(where+': posição comercial incorreta')
    if(matrix.principalAction&&(options.contactPolicyVersion===3||!options.contactVerification||options.contactVerification==='confirmed')){
     if(!href||!await action.evaluate(element=>element instanceof HTMLAnchorElement&&element.getAttribute('aria-disabled')!=='true'&&getComputedStyle(element).pointerEvents!=='none')||
@@ -413,12 +478,16 @@ export async function inspectProductPage(page:Page,matrix:CommercialMatrix,plan:
  const photos=new Set<string>(),byMoment=new Map<number,Set<string>>()
  for(const item of imageEvidence){
   const photo=options.photos.find(media=>media.kind!=='font'&&item.path.endsWith('/assets/'+media.target))
-  if(photo&&item.region>=0){
+  if(photo&&(options.free||item.region>=0)){
    photos.add(photo.sha256)
    const available=byMoment.get(item.region)??new Set<string>()
    available.add(photo.sha256)
    byMoment.set(item.region,available)
   }
+ }
+ if(options.contactPolicyVersion===4){
+  const placed=[...byMoment.values()].flatMap(images=>[...images])
+  if(placed.length>photos.size)errors.push('mídia: a mesma imagem foi repetida em regiões distintas')
  }
  const selected=new Map<string,number>()
  function place(moment:number,visited:Set<string>):boolean{
@@ -434,8 +503,8 @@ export async function inspectProductPage(page:Page,matrix:CommercialMatrix,plan:
   return false
  }
  for(const moment of byMoment.keys())place(moment,new Set())
- if(selected.size<options.minimumImages)errors.push('mídia: mínimo de imagens licenciadas distintas em regiões distintas não alcançado')
- return {status:errors.length?'failed':'passed',errors,photos:photos.size,moments:selected.size}
+ if((options.free?photos.size:selected.size)<options.minimumImages)errors.push(options.free?'mídia: mínimo de fotos licenciadas distintas não alcançado':'mídia: mínimo de imagens licenciadas distintas em regiões distintas não alcançado')
+ return {status:errors.length?'failed':'passed',errors,photos:photos.size,moments:selected.size,...(options.free?{functions:blocks.map(b=>b.functions)}:{})}
 }
 
 /** Raw observations also work on historical pages that precede V6 authoring markers. */

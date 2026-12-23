@@ -2,7 +2,21 @@
 
 A Factory cria landing pages comerciais premium, originalmente para advocacia, para apresentar um futuro site personalizado a um potencial comprador. A página apresenta a pessoa ou a marca, a proposta de valor, a atuação e um percurso até o contato. Conteúdo educativo complementa esse percurso.
 
-## Conteúdo e composição
+## Lite com contrato 2
+
+Novas gerações Lite usam Studio por padrão. A direção define a arquitetura com base no conceito individual e nas necessidades do cliente. A implementação recebe a direção validada. Cada chamada exige autorização, com orçamento agregado e sem repetição automática. Runs existentes preservam a estratégia do manifesto.
+
+O scaffold fornece o único aviso geral de demonstração. As propostas podem estar distribuídas entre regiões de atuação. A reconciliação compara o conjunto de ofertas visíveis com o registro editorial e mantém a revisão do plano e das fontes pendente. Uma região de contexto não precisa repetir uma oferta.
+
+Em novas runs Lite, `liteContractVersion: 2` em `factory.json` e no planejamento protegido substitui as regras de composição, canal e quantidade de regiões abaixo. A base factual V6 permanece. Runs sem esse campo preservam o contrato original.
+
+A página apresenta identidade profissional, atuação em contexto e orientação para contato. Navbar com dois ou mais destinos úteis, abertura e footer mantêm a identidade. O QA verifica ao menos três blocos visíveis com título e texto próprio de 48 caracteres ou mais. Um bloco pode cumprir várias funções, inclusive na abertura e no contato. Marque cada bloco com id e `data-product-region` com funções separadas por espaço, incluindo `atuacao` em pelo menos um deles. Não há ordem entre os temas. FAQ, jornada, abordagem e identificação de necessidades são opcionais.
+
+O contato encerra o main com composição livre. Com WhatsApp confirmado, use a ação final e o flutuante discreto. Outras posições são opcionais. Sem confirmação, omita as ações. Preserve endereço, rota e mapa quando aplicáveis. A curadoria automática seleciona até seis candidatas elegíveis. O mínimo padrão de três fotos distintas vale para a página inteira, inclusive fora dos blocos marcados.
+
+As duas referências contextualizadas são estudos privados de composição. O relatório de QA compara até três outros clientes com evidência válida, incluindo runs Lite anteriores sem registro visual. Semelhanças observadas geram alertas privados para revisão humana. A medição técnica não aprova a pertinência comercial, a originalidade ou a veracidade integral da copy.
+
+## Conteúdo e composição V6
 
 O padrão exige navbar, hero, seis regiões substantivas independentes, localização quando aplicável, CTA final próprio e footer. Para advocacia, as seis regiões cobrem atuação ou propostas de serviço, apresentação institucional, abordagem, jornada de atendimento, necessidades do público e FAQ. Cada uma tem conteúdo visível e função distinta. A FAQ oferece pelo menos quatro perguntas com respostas próprias.
 
@@ -14,13 +28,15 @@ Posicionamento, atuação sugerida, abordagem, jornada e FAQs podem ser proposta
 
 Use um único destino WhatsApp em navbar, hero, contexto, CTA final, footer e ação flutuante. O resolvedor registra WhatsApp confirmado, candidato ou indisponível. Telefone válido do scraper pode compor candidato com origem preservada, mas candidato e contato inexistente ficam desabilitados. Somente destino confirmado pode ser link ativo. A mensagem opcional é neutra e definida pelo contrato. Ligação e `tel:` são proibidos. A política de contato versão 2 materializa esses estados no componente protegido, sem impor estilo visual. Execuções anteriores preservam seu contrato até recuperação explícita.
 
+Nas runs Lite com política de contato 4 anteriores ao contrato 2, somente um destino confirmado pelo responsável fica ativo. Hero e contato final são os CTAs principais. Navbar, footer e botão flutuante oferecem acesso utilitário. O CTA contextual é opcional. Destinos divergentes ou pendentes ficam no relatório privado e o WhatsApp fica inativo até confirmação.
+
 Antes da entrega comercial, o responsável registra `confirmedWhatsApp` com a URL exata da versão no processo de aprovação de conteúdo.
 
 ## Localização
 
-Na Factory Lite, a FAQ antecede a seção final de contato e localização. Essa seção reúne título, texto, WhatsApp e, quando houver endereço suficiente, o BusinessMap responsivo com endereço e rota. O footer encerra o fluxo da página e resume a identidade, navegação, contato, endereço e informações legais aplicáveis. O botão flutuante pode ficar fora desse fluxo.
+Na Lite anterior ao contrato 2 com `contactStructure`, a FAQ antecede a seção final de contato e localização. Essa seção reúne título, texto, WhatsApp e, quando houver endereço suficiente, o BusinessMap responsivo com endereço e rota. O footer encerra o fluxo da página e resume a identidade, navegação, contato, endereço e informações legais aplicáveis. O botão flutuante pode ficar fora desse fluxo.
 
-Com endereço suficiente, o componente protegido monta automaticamente o iframe. O embed oficial configurado tem precedência sobre a consulta por endereço normalizado. Endereço e link externo com placeId, quando disponível, complementam o mapa. Falha detectada deixa endereço, link e nova tentativa. O QA exige evidência do mapa aberto e pintado para considerar o requisito cumprido. A confirmação profissional da localização continua humana. A publicação autorizada com mapa exige registro da revisão de privacidade do embed.
+Com endereço suficiente, o componente protegido monta automaticamente o iframe. O embed oficial configurado tem precedência sobre a consulta por endereço normalizado. Endereço e link externo com placeId, quando disponível, complementam o mapa. Falha detectada deixa endereço, link e nova tentativa. Em novas runs Lite, o endereço e o link de rota ficam visíveis mesmo se o embed falhar. A navegação interna usa rolagem suave com redução de movimento respeitada. O QA exige evidência do mapa aberto e pintado para considerar o requisito cumprido. A confirmação profissional da localização continua humana. A publicação autorizada com mapa exige registro da revisão de privacidade do embed.
 
 ## Mídia
 

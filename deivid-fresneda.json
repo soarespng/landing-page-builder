@@ -1,0 +1,400 @@
+[
+    {
+        "title":  "Deivid Fresneda Araujo - Advogado",
+        "subTitle":  null,
+        "description":  null,
+        "ownerDescription":  "Atendimento presencial somente mediante agendamento.\nAtendimento telepresencial via Zoom ou WhatsApp.\n\nAgende sua consulta! 😉\n\nDeivid Fresneda Araujo, Advogado.\nInscrito na OAB/SP 447.152",
+        "price":  null,
+        "categoryName":  "Advogado trabalhista",
+        "address":  "R. Martim Soares, 219 - Tatuapé, São Paulo - SP, 03065-050, Brasil",
+        "neighborhood":  "Tatuapé",
+        "street":  "R. Martim Soares, 219",
+        "city":  "São Paulo",
+        "postalCode":  "03065-050",
+        "state":  "São Paulo",
+        "countryCode":  "BR",
+        "website":  "https://bio.site/deividadv",
+        "phone":  "+55 11 93260-8121",
+        "phoneUnformatted":  "+5511932608121",
+        "claimThisBusiness":  false,
+        "location":  {
+                         "lat":  -23.5381917,
+                         "lng":  -46.5776962
+                     },
+        "locatedIn":  "Anacenter - Espaço para Negócios \u0026 Treinamentos",
+        "floor":  null,
+        "plusCode":  "FC6C+PW Tatuapé, São Paulo - SP, Brasil",
+        "menu":  null,
+        "servicesLink":  null,
+        "totalScore":  5,
+        "permanentlyClosed":  false,
+        "temporarilyClosed":  false,
+        "placeId":  "ChIJUcX9DDBXzpQRZoTbQk_cpX0",
+        "categories":  [
+                           "Advogado trabalhista",
+                           "Advogado(a) civil"
+                       ],
+        "fid":  "0x94ce57300cfdc551:0x7da5dc4f42db8466",
+        "cid":  "9053884858880459878",
+        "reviewsCount":  49,
+        "reviewsDistribution":  {
+                                    "oneStar":  0,
+                                    "twoStar":  0,
+                                    "threeStar":  0,
+                                    "fourStar":  0,
+                                    "fiveStar":  49
+                                },
+        "imagesCount":  5,
+        "imageCategories":  [
+                                "Tudo",
+                                "Interior",
+                                "Do proprietário",
+                                "Street View e 360°"
+                            ],
+        "scrapedAt":  "2026-12-23T01:12:56.356Z",
+        "reserveTableUrl":  null,
+        "googleFoodUrl":  null,
+        "hotelStars":  null,
+        "hotelDescription":  null,
+        "checkInDate":  null,
+        "checkOutDate":  null,
+        "hotelAds":  [
+
+                     ],
+        "popularTimesLiveText":  null,
+        "popularTimesLivePercent":  null,
+        "popularTimesHistogram":  {
+
+                                  },
+        "openingHours":  [
+                             {
+                                 "day":  "terça-feira",
+                                 "hours":  "09:00 to 17:00"
+                             },
+                             {
+                                 "day":  "quarta-feira",
+                                 "hours":  "09:00 to 17:00"
+                             },
+                             {
+                                 "day":  "quinta-feira",
+                                 "hours":  "09:00 to 17:00"
+                             },
+                             {
+                                 "day":  "sexta-feira",
+                                 "hours":  "09:00 to 17:00"
+                             },
+                             {
+                                 "day":  "sábado",
+                                 "hours":  "Fechado"
+                             },
+                             {
+                                 "day":  "domingo",
+                                 "hours":  "Fechado"
+                             },
+                             {
+                                 "day":  "segunda-feira",
+                                 "hours":  "09:00 to 17:00"
+                             }
+                         ],
+        "wasOpenAtScrapeTime":  false,
+        "peopleAlsoSearch":  [
+                                 {
+                                     "category":  "Outras pessoas pesquisaram",
+                                     "title":  "Edivaldo T. dos Santos - Advogado Trabalhista no Tatuapé SP",
+                                     "reviewsCount":  19,
+                                     "totalScore":  5
+                                 },
+                                 {
+                                     "category":  "Outras pessoas pesquisaram",
+                                     "title":  "Anderson de Araujo da Silva",
+                                     "reviewsCount":  0,
+                                     "totalScore":  0
+                                 },
+                                 {
+                                     "category":  "Outras pessoas pesquisaram",
+                                     "title":  "Dr. Raphael Araujo l Advogado",
+                                     "reviewsCount":  217,
+                                     "totalScore":  5
+                                 },
+                                 {
+                                     "category":  "Outras pessoas pesquisaram",
+                                     "title":  "Araujo, Montenegro Sociedade Advogados",
+                                     "reviewsCount":  161,
+                                     "totalScore":  4.9
+                                 },
+                                 {
+                                     "category":  "Outras pessoas pesquisaram",
+                                     "title":  "Druda Deveikis Advogados",
+                                     "reviewsCount":  2,
+                                     "totalScore":  5
+                                 }
+                             ],
+        "placesTags":  [
+
+                       ],
+        "reviewsTags":  [
+                            {
+                                "title":  "Eficiência",
+                                "count":  2
+                            },
+                            {
+                                "title":  "Rapidez",
+                                "count":  4
+                            },
+                            {
+                                "title":  "honestidade",
+                                "count":  3
+                            },
+                            {
+                                "title":  "atencioso",
+                                "count":  2
+                            },
+                            {
+                                "title":  "Confiança",
+                                "count":  2
+                            },
+                            {
+                                "title":  "Educação",
+                                "count":  2
+                            },
+                            {
+                                "title":  "ágil",
+                                "count":  2
+                            },
+                            {
+                                "title":  "resolução de problemas",
+                                "count":  3
+                            },
+                            {
+                                "title":  "Comprometimento",
+                                "count":  3
+                            },
+                            {
+                                "title":  "trabalho",
+                                "count":  5
+                            }
+                        ],
+        "additionalInfo":  {
+                               "Opções de serviço":  [
+                                                         {
+                                                             "Agendamento on-line":  true
+                                                         },
+                                                         {
+                                                             "Serviços no local":  true
+                                                         }
+                                                     ],
+                               "Acessibilidade":  [
+                                                      {
+                                                          "Banheiro com acessibilidade para pessoas em cadeira de rodas":  true
+                                                      }
+                                                  ],
+                               "Comodidades":  [
+                                                   {
+                                                       "Banheiro":  true
+                                                   }
+                                               ],
+                               "Planejamento":  [
+                                                    {
+                                                        "Necessário fazer agendamento":  true
+                                                    },
+                                                    {
+                                                        "É recomendado marcar hora":  true
+                                                    }
+                                                ],
+                               "Estacionamento":  [
+                                                      {
+                                                          "Estacionamento gratuito na rua":  true
+                                                      }
+                                                  ]
+                           },
+        "gasPrices":  [
+
+                      ],
+        "url":  "https://www.google.com/maps/search/?api=1\u0026query=Deivid%20Fresneda%20Araujo%20-%20Advogado\u0026query_place_id=ChIJUcX9DDBXzpQRZoTbQk_cpX0",
+        "searchPageUrl":  "https://www.google.com/maps/search/Advogado/@-23.49336510084717,-46.526595358529136,13z?hl=pt-BR",
+        "searchString":  "Advogado",
+        "language":  "pt-BR",
+        "rank":  70,
+        "isAdvertisement":  false,
+        "imageUrl":  "https://gz0.googleusercontent.com/grass-cs/AL4_8WiYI0xV8n7K3LsFYs9bmdhBcifY4wir3OfuM0lu1JSit8RvLqIxg5xcEWiMFJbvGOki0Won1YNxUJmGfEdr5boxBJHzgNWe-H3QS974_y2tcBta9T0TiRmJJ_W5riMPIQsf-KhlmzQCUUs=w411-h443-k-no",
+        "kgmid":  "/g/11qmn4_77w",
+        "businessProfileId":  "17768834477834654009",
+        "questionsAndAnswers":  [
+
+                                ],
+        "webResults":  [
+                           {
+                               "title":  "Deivid Fresneda Araujo - Sociedade Individual de Advocacia",
+                               "displayedUrl":  "https://www.datastone.com.br › ...",
+                               "url":  "https://www.datastone.com.br/consulta/empresa/62197692000167-deivid-fresneda-araujo-sociedade-individual-de-advocacia",
+                               "description":  "Deivid Fresneda Araujo - Sociedade Individual de Advocacia é uma empresa de serviços advocatícios, com sede em São Paulo/SP, inscrita no CNPJ ..."
+                           },
+                           {
+                               "title":  "Deivid Fresneda Araujo - CNPJ 62.197.692/0001-67",
+                               "displayedUrl":  "https://contador.one › 6219...",
+                               "url":  "https://contador.one/empresas/62197692000167-deivid-fresneda-araujo-sociedade-individual-de-advocacia",
+                               "description":  "A Deivid Fresneda Araujo - Sociedade Individual de Advocacia é uma sociedade unipessoal de advogados com sede em São Paulo/SP, na Rua Martim ..."
+                           },
+                           {
+                               "title":  "Deivid Fresneda Araujo - Sociedade Indiv... - 62197692000167",
+                               "displayedUrl":  "https://cnpj.biz › ...",
+                               "url":  "https://cnpj.biz/62197692000167",
+                               "description":  "Deivid Fresneda Araujo - Sociedade Individual de Advocacia Rua Martim Soares 219. Tatuape São Paulo SP 03065-050. Procurar no Google Maps. Atividades - CNAES."
+                           }
+                       ],
+        "tableReservationLinks":  [
+
+                                  ],
+        "tableReservationProviders":  [
+
+                                      ],
+        "bookingLinks":  [
+                             {
+                                 "name":  "wa.me",
+                                 "url":  "http://wa.me/message/EA4MK4EQJQGDC1"
+                             }
+                         ],
+        "restaurantData":  {
+                               "tableReservationProvider":  null
+                           },
+        "ownerUpdates":  [
+
+                         ],
+        "imageUrls":  [
+
+                      ],
+        "reviews":  [
+                        {
+                            "textTranslated":  null,
+                            "translatedLanguage":  "pt-BR",
+                            "text":  "Ótimo trabalho recomendo a todos. Advogado de confiança e muito bom no que faz.",
+                            "originalLanguage":  "pt",
+                            "publishAt":  "um mês atrás",
+                            "publishedAtDate":  "2026-10-27T13:29:01.145Z",
+                            "likesCount":  0,
+                            "reviewId":  "Ci9DQUlRQUNvZENodHljRjlvT25KQmRHOHhNV3RWY3pKblRreGpYMFYwYVhOM1ozYxAB",
+                            "reviewUrl":  "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT25KQmRHOHhNV3RWY3pKblRreGpYMFYwYVhOM1ozYxAB!2m1!1s0x0:0x7da5dc4f42db8466!3m1!1s2@1:CAIQACodChtycF9oOnJBdG8xMWtVczJnTkxjX0V0aXN3Z3c%7C%7C?hl=pt-BR",
+                            "reviewOrigin":  "Google",
+                            "stars":  5,
+                            "rating":  null,
+                            "responseFromOwnerDate":  null,
+                            "responseFromOwnerText":  null,
+                            "reviewImageUrls":  [
+
+                                                ],
+                            "reviewContext":  {
+
+                                              },
+                            "reviewDetailedRating":  {
+
+                                                     },
+                            "visitedIn":  null,
+                            "reviewerNumberOfReviews":  1,
+                            "isLocalGuide":  false,
+                            "reviewerId":  "109504229428845734857",
+                            "reviewerPhotoUrl":  "https://lh3.googleusercontent.com/a/ACg8ocLRBzL8rZbcLI38HNSLxr3pXBNTRz26oM7C2Dntwle35KkeBA=s64-c-rp-mo-br100",
+                            "reviewerUrl":  "https://www.google.com/maps/contrib/109504229428845734857/reviews?hl=pt-BR",
+                            "name":  "Heloa santana dos santos Santana"
+                        },
+                        {
+                            "textTranslated":  null,
+                            "translatedLanguage":  "pt-BR",
+                            "text":  "Excelente atendimento! Profissional atencioso, educado e comprometido. Recomendo os serviços!",
+                            "originalLanguage":  "pt",
+                            "publishAt":  "um mês atrás",
+                            "publishedAtDate":  "2026-10-23T19:05:13.326Z",
+                            "likesCount":  0,
+                            "reviewId":  "Ci9DQUlRQUNvZENodHljRjlvT2tWWFdUaENhVUpCVjNSRmVEVlRhbVJvY2xGa1JuYxAB",
+                            "reviewUrl":  "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2tWWFdUaENhVUpCVjNSRmVEVlRhbVJvY2xGa1JuYxAB!2m1!1s0x0:0x7da5dc4f42db8466!3m1!1s2@1:CAIQACodChtycF9oOkVXWThCaUJBV3RFeDVTamRoclFkRnc%7C%7C?hl=pt-BR",
+                            "reviewOrigin":  "Google",
+                            "stars":  5,
+                            "rating":  null,
+                            "responseFromOwnerDate":  null,
+                            "responseFromOwnerText":  null,
+                            "reviewImageUrls":  [
+
+                                                ],
+                            "reviewContext":  {
+
+                                              },
+                            "reviewDetailedRating":  {
+
+                                                     },
+                            "visitedIn":  null,
+                            "reviewerNumberOfReviews":  1,
+                            "isLocalGuide":  false,
+                            "reviewerId":  "110974247977969293345",
+                            "reviewerPhotoUrl":  "https://lh3.googleusercontent.com/a/ACg8ocJdHuyUxXQpO4BNb8dy62dq3NIUjUcAhfAEp47PIftz5pivcA=s64-c-rp-mo-br100",
+                            "reviewerUrl":  "https://www.google.com/maps/contrib/110974247977969293345/reviews?hl=pt-BR",
+                            "name":  "Priscila Teixeira"
+                        },
+                        {
+                            "textTranslated":  null,
+                            "translatedLanguage":  "pt-BR",
+                            "text":  "Profissional extremamente ágil e comprometido. Desde o primeiro atendimento demonstrou responsabilidade, clareza e dedicação total ao meu caso. Sempre manteve contato, explicou cada etapa do processo e resolveu tudo com rapidez. Recomendo de olhos fechados!",
+                            "originalLanguage":  "pt",
+                            "publishAt":  "um ano atrás",
+                            "publishedAtDate":  "2025-11-20T04:32:10.266Z",
+                            "likesCount":  0,
+                            "reviewId":  "Ci9DQUlRQUNvZENodHljRjlvT25SVlJtNUpRMkpwYkZsNWNrYzVjSGRJVUcwMFNGRRAB",
+                            "reviewUrl":  "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT25SVlJtNUpRMkpwYkZsNWNrYzVjSGRJVUcwMFNGRRAB!2m1!1s0x0:0x7da5dc4f42db8466!3m1!1s2@1:CAIQACodChtycF9oOnRVRm5JQ2JpbFl5ckc5cHdIUG00SFE%7C%7C?hl=pt-BR",
+                            "reviewOrigin":  "Google",
+                            "stars":  5,
+                            "rating":  null,
+                            "responseFromOwnerDate":  null,
+                            "responseFromOwnerText":  null,
+                            "reviewImageUrls":  [
+
+                                                ],
+                            "reviewContext":  {
+
+                                              },
+                            "reviewDetailedRating":  {
+
+                                                     },
+                            "visitedIn":  null,
+                            "reviewerNumberOfReviews":  1,
+                            "isLocalGuide":  false,
+                            "reviewerId":  "105766335894841012099",
+                            "reviewerPhotoUrl":  "https://lh3.googleusercontent.com/a/ACg8ocIGDzVJW4I1NgzN84tt3SJMNSm2r0xKGGoqyLLYN46gVaq27w=s64-c-rp-mo-br100",
+                            "reviewerUrl":  "https://www.google.com/maps/contrib/105766335894841012099/reviews?hl=pt-BR",
+                            "name":  "Thais A."
+                        },
+                        {
+                            "textTranslated":  null,
+                            "translatedLanguage":  "pt-BR",
+                            "text":  "Maravilhoso o trabalho prestado pelo dr. Deivid. Foi prestativo e ágil, em poucos dias conseguiu resolver minha questão. Estou muito grata.",
+                            "originalLanguage":  "pt",
+                            "publishAt":  "um ano atrás",
+                            "publishedAtDate":  "2025-08-17T12:12:11.262Z",
+                            "likesCount":  0,
+                            "reviewId":  "Ci9DQUlRQUNvZENodHljRjlvT2s1a1duUjJjbFJvV0Y5WFowaGFjVTVuWWpZelVrRRAB",
+                            "reviewUrl":  "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2s1a1duUjJjbFJvV0Y5WFowaGFjVTVuWWpZelVrRRAB!2m1!1s0x0:0x7da5dc4f42db8466!3m1!1s2@1:CAIQACodChtycF9oOk5kWnR2clRoWF9XZ0hacU5nYjYzUkE%7C%7C?hl=pt-BR",
+                            "reviewOrigin":  "Google",
+                            "stars":  5,
+                            "rating":  null,
+                            "responseFromOwnerDate":  null,
+                            "responseFromOwnerText":  "Agradecemos a confiança e preferência! Precisando, estamos a disposição 🙏🏻",
+                            "reviewImageUrls":  [
+
+                                                ],
+                            "reviewContext":  {
+
+                                              },
+                            "reviewDetailedRating":  {
+
+                                                     },
+                            "visitedIn":  null,
+                            "reviewerNumberOfReviews":  3,
+                            "isLocalGuide":  false,
+                            "reviewerId":  "103419331477060427676",
+                            "reviewerPhotoUrl":  "https://lh3.googleusercontent.com/a-/ALV-UjXWpVl0FJeZxSuxYgjjVdB7oyoKMIwOfUC-tz-lb1tTPbEnF1vreA=s64-c-rp-mo-br100",
+                            "reviewerUrl":  "https://www.google.com/maps/contrib/103419331477060427676/reviews?hl=pt-BR",
+                            "name":  "Landy Oliver"
+                        }
+                    ],
+        "leadsEnrichment":  [
+
+                            ]
+    }
+]

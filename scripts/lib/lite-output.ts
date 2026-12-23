@@ -11,17 +11,35 @@ export const LITE_OUTPUT_SCHEMA={
  additionalProperties:false,
 }
 
-export function persistLiteOutput(directory:string,response:string,telemetry:{bytes:number;parsing:string}){
+export const LITE_COMMERCIAL_PLAN='LITE-COMMERCIAL-PLAN.json'
+const planFields=['audience','offer','opening','nextStep'] as const
+export const LITE_PLANNED_OUTPUT_SCHEMA={
+ ...LITE_OUTPUT_SCHEMA,
+ properties:{...LITE_OUTPUT_SCHEMA.properties,commercialPlan:{type:'object',
+  properties:Object.fromEntries(planFields.map(field=>[field,{type:'string'}])),
+  required:planFields,additionalProperties:false}},
+ required:[...LITE_OUTPUT_SCHEMA.required,'commercialPlan'],
+}
+
+export function validLiteCommercialPlan(value:unknown){
+ return !!value&&typeof value==='object'&&Object.keys(value).length===planFields.length&&
+  planFields.every(field=>typeof (value as Record<string,unknown>)[field]==='string'&&
+   ((value as Record<string,string>)[field]).trim().length>=12)
+}
+
+export function persistLiteOutput(directory:string,response:string,telemetry:{bytes:number;parsing:string},requirePlan=false){
  const raw=readFileSync(response)
  telemetry.bytes=raw.length
  let value:unknown
  try{value=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(raw))}
  catch{telemetry.parsing='invalid-json';throw Error('Resposta Lite JSON inválida ou truncada.')}
  telemetry.parsing='invalid-output'
- if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).length!==2||
+ if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).length!==(requirePlan?3:2)||
    !('appTsx' in value)||typeof value.appTsx!=='string'||!value.appTsx.trim()||
    !('stylesCss' in value)||typeof value.stylesCss!=='string'||!value.stylesCss.trim())
-  throw Error('Resposta Lite deve conter somente appTsx e stylesCss completos.')
+  throw Error('Resposta Lite deve conter App, CSS e o plano comercial quando exigido.')
+ const plan='commercialPlan' in value?value.commercialPlan:undefined
+ if(requirePlan&&!validLiteCommercialPlan(plan))throw Error('Resposta Lite sem plano comercial completo.')
  const {appTsx,stylesCss}=value
  const app=ts.createSourceFile('App.tsx',appTsx,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX)
  const hasDefault=app.statements.some(node=>ts.isExportAssignment(node)&&!node.isExportEquals||
@@ -42,25 +60,29 @@ export function persistLiteOutput(directory:string,response:string,telemetry:{by
   throw Error('Resposta Lite contém styles.css sem estilos.')
  telemetry.parsing='valid'
 
+ const planPath=join(directory,LITE_COMMERCIAL_PLAN)
  const src=join(realpathSync(directory),'site','src')
  if(realpathSync(src)!==src)throw Error('Diretório Lite de saída fora do caminho esperado.')
- const outputs=[['App.tsx',appTsx],['styles.css',stylesCss]]
+ const outputs:[string,string,string][]=[
+  ['App.tsx',join(src,'App.tsx'),appTsx],
+  ['styles.css',join(src,'styles.css'),stylesCss],
+ ]
+ if(requirePlan)outputs.push([LITE_COMMERCIAL_PLAN,planPath,JSON.stringify(plan,null,2)+'\n'])
  const staging=mkdtempSync(join(src,'.lite-output-'))
- const staged:string[]=[],committed:string[]=[]
+ const staged:string[]=[],committed:Array<[string,string]>=[]
  try{
-  for(const [name,content] of outputs){
+  for(const [name,,content] of outputs){
    const path=join(staging,name)
    staged.push(name)
    writeFileSync(path,content,{flag:'wx'})
   }
-  for(const name of staged){
+  for(const [name,target] of outputs){
    // Creating a hard link publishes the complete file and fails if an edit arrived meanwhile.
-   linkSync(join(staging,name),join(src,name))
-   committed.push(name)
+   linkSync(join(staging,name),target)
+   committed.push([name,target])
   }
  }catch(error){
-  for(const name of committed){
-   const target=join(src,name)
+  for(const [name,target] of committed){
    const published=lstatSync(target,{throwIfNoEntry:false,bigint:true})
    const original=statSync(join(staging,name),{bigint:true})
    if(published?.dev===original.dev&&published.ino===original.ino)unlinkSync(target)

@@ -1,6 +1,4 @@
-﻿import {useState} from 'react'
-
-import {useEffect,useId} from 'react'
+﻿import {useEffect,useId,useState} from 'react'
 
 export type MapBusiness = {
   address?: string | null
@@ -34,6 +32,10 @@ export function resolveBusinessMap(business: MapBusiness) {
     resolution:configured?'configured-official-embed':'normalized-address-query',
     external: `https://www.google.com/maps/search/?api=1&query=${query}${placeId ? '&query_place_id=' + encodeURIComponent(placeId) : ''}`,
   }
+}
+
+export function businessMapRoute(business: MapBusiness): string | null {
+  return resolveBusinessMap(business)?.external ?? null
 }
 
 export default function BusinessMap({business,timeoutMs=6000}: {business: MapBusiness;timeoutMs?:number}) {

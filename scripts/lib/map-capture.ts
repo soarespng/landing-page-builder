@@ -3,14 +3,39 @@ import {createHash} from 'node:crypto'
 import {join} from 'node:path'
 import {resolveBusinessMap,type MapBusiness} from '../fixtures/BusinessMap.tsx'
 
+// Check the raster actually delivered, including offscreen compositor omissions.
+export async function mapPixels(page:Page,bytes:Buffer,box?:{x:number;y:number;width:number;height:number}){
+ return page.evaluate(async({data,box})=>{
+  const image=new Image()
+  image.src='data:image/png;base64,'+data
+  await image.decode()
+  const rect=box??{x:0,y:0,width:image.width,height:image.height}
+  const canvas=document.createElement('canvas')
+  canvas.width=120;canvas.height=60
+  const ctx=canvas.getContext('2d')!
+  ctx.drawImage(image,rect.x,rect.y,rect.width,rect.height,0,0,120,60)
+  const pixels=ctx.getImageData(0,0,120,60).data
+  const cells=Array.from({length:6},()=>new Set<number>())
+  for(let i=0;i<pixels.length;i+=4){
+   const x=i/4%120,y=Math.floor(i/480)
+   cells[Math.floor(x/40)+3*Math.floor(y/30)].add((pixels[i]<<16)+(pixels[i+1]<<8)+pixels[i+2])
+  }
+  const varied=cells.filter(c=>c.size>=24).length
+  return {varied,painted:varied>=4}
+ },{data:bytes.toString('base64'),box})
+}
+
 /** Browser automation inspects the provider's own frame context. Client code never reads it. */
-export async function inspectBusinessMap(page:Page,business:MapBusiness,directory:string,path:string,required=true,waitMs=7000){
+export async function inspectBusinessMap(page:Page,business:MapBusiness,directory:string,path:string,required=true,waitMs=7000,verifyPixels=false){
  const expected=resolveBusinessMap(business),widget=page.locator('[data-location-map]')
  const errors:string[]=[]
  const count=await widget.count()
  if(!expected||count!==1){
   if(count!==0||expected&&required)errors.push('Location must match one normalized map widget')
   return {status:'absent',errors,evidence:null,probe:null}
+ }
+ if(!await widget.isVisible()||!await widget.evaluate(element=>element.checkVisibility({opacityProperty:true,visibilityProperty:true}))){
+  return {status:'hidden',errors:['O mapa preparado precisa estar visível.'],evidence:null,probe:null}
  }
  await widget.scrollIntoViewIfNeeded()
  const toggle=widget.locator('[data-map-toggle]'),iframe=widget.locator('iframe')
@@ -32,7 +57,9 @@ export async function inspectBusinessMap(page:Page,business:MapBusiness,director
   if(!automatic)await toggle.press('Enter')
   framePresent=await iframe.count()===1
   loadingStarted=await widget.getAttribute('data-map-state')==='loading'
-  frameMatches=framePresent&&await iframe.isVisible()&&await iframe.getAttribute('src')===expected.src&&await iframe.getAttribute('loading')===(automatic?'eager':'lazy')&&!!await iframe.getAttribute('title')
+  frameMatches=framePresent&&await iframe.isVisible()&&
+   await iframe.evaluate(element=>element.checkVisibility({opacityProperty:true,visibilityProperty:true}))&&
+   await iframe.getAttribute('src')===expected.src&&await iframe.getAttribute('loading')===(automatic?'eager':'lazy')&&!!await iframe.getAttribute('title')
   if(!frameMatches)errors.push('Google Maps iframe differs from normalized data or lazy/accessible contract')
   else{
    await iframe.scrollIntoViewIfNeeded({timeout:waitMs}).catch(()=>{})
@@ -41,16 +68,23 @@ export async function inspectBusinessMap(page:Page,business:MapBusiness,director
     const tiles=[...document.images].filter(img=>{
      const box=img.getBoundingClientRect()
      return /^(?:https:\/\/[^/]+\.google(?:apis)?\.com\/|https:\/\/www\.google\.com\/)maps\/vt\?/.test(img.currentSrc||img.src)&&
+      img.checkVisibility({opacityProperty:true,visibilityProperty:true})&&
       box.width>0&&box.height>0&&box.right>0&&box.bottom>0&&box.left<innerWidth&&box.top<innerHeight
     })
-    return tiles.filter(img=>img.complete&&img.naturalWidth>0).length>=2
+    return new Set(tiles.filter(img=>img.complete&&img.naturalWidth>0).map(img=>img.currentSrc||img.src)).size>=2
    },null,{timeout:waitMs}).then(()=>true,()=>false)??false
   }
   frameState=await widget.getAttribute('data-map-state')
   if(decoded&&await iframe.isVisible()){
-   const bytes=await iframe.screenshot({path:join(directory,path),timeout:2000,animations:'disabled'}).catch(()=>null)
-   if(bytes)evidence={path,sha256:createHash('sha256').update(bytes).digest('hex'),
-    method:'Decoded visible Google tile images and native screenshot; marker/location require visual review.'}
+   for(let attempt=0;attempt<(verifyPixels?4:1);attempt++){
+    const bytes=await iframe.screenshot({path:join(directory,path),timeout:2000,animations:'disabled'}).catch(()=>null)
+    if(bytes&&(!verifyPixels||(await mapPixels(page,bytes)).painted)){
+     evidence={path,sha256:createHash('sha256').update(bytes).digest('hex'),
+      method:verifyPixels?'Decoded Google tiles and spatial pixel variation in native capture. Location unconfirmed.':'Decoded visible Google tile images and native screenshot; marker/location require visual review.'}
+     break
+    }
+    if(verifyPixels)await page.waitForTimeout(400)
+   }
   }
  }finally{
   if(!automatic&&await toggle.getAttribute('aria-expanded')==='true')await toggle.press('Enter')

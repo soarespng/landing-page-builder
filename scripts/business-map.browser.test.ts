@@ -4,7 +4,7 @@ import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {chromium} from 'playwright'
 import {build,preview} from 'vite'
-import {inspectBusinessMap} from './lib/map-capture.ts'
+import {inspectBusinessMap,mapPixels} from './lib/map-capture.ts'
 import {unlabeledContextualMedia} from './lib/visual-assets.ts'
 import {resolveBusinessMap,validGoogleEmbed} from './fixtures/BusinessMap.tsx'
 
@@ -69,9 +69,16 @@ try{
   const evidence=await inspectBusinessMap(automatic,business,directory,'automatic-'+decoded+'.png',true,850)
   assert.equal(!!evidence.evidence,decoded)
   assert.equal(evidence.errors.length,decoded?0:1)
+  if(decoded){
+   const probe=await inspectBusinessMap(automatic,business,directory,'synthetic-flat.png',true,850,true)
+   assert(!probe.evidence&&probe.errors.length)
+  }
   await automatic.close()
  }
  const page=await browser.newPage()
+ assert.equal((await mapPixels(page,await page.screenshot())).painted,false)
+ await page.setContent('<body style="background:linear-gradient(45deg,red,blue,green)">')
+ assert.equal((await mapPixels(page,await page.screenshot())).painted,true)
  await page.goto(origin+'/?9')
  assert.equal((await inspectBusinessMap(page,{},directory,'absent.png')).status,'absent')
  await page.route('**/assets/sample.png',route=>route.fulfill({contentType:'image/png',body:png}))

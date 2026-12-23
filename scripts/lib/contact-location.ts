@@ -68,7 +68,7 @@ export function resolveContacts(brief:BusinessBriefing,facts:SourceFact[]){
  return {version:1,primary,secondary:unique.slice(1),pending:whatsapp.length?[]:['Confirme o WhatsApp com o responsável.'],
   conflict:whatsapp.length>1,phoneIsNotWhatsapp:true,availability:'requires-validation'}
 }
-export function resolveProductContact(brief:BusinessBriefing,facts:SourceFact[]){
+export function resolveProductContact(brief:BusinessBriefing,facts:SourceFact[],confirmedOnly=false){
  const contacts=resolveContacts(brief,facts)
  const channels=[contacts.primary,...contacts.secondary]
  const explicit=channels.find(channel=>channel?.channel==='whatsapp')
@@ -76,7 +76,9 @@ export function resolveProductContact(brief:BusinessBriefing,facts:SourceFact[])
  const fallback=phone&&/^tel:\+55\d{2}9\d{8}$/.test(phone.url)&&whatsappDestination(phone.url.replace(/^tel:/,''))
  const primary=explicit??(fallback&&phone?{...phone,channel:'whatsapp',url:fallback,label:CONTACT_LABELS.whatsapp}:null)
  const verification=explicit?.status==='responsible-confirmed'?'confirmed':primary?'candidate':'unavailable'
- return {...contacts,primary,secondary:[],verification,
+ if(confirmedOnly&&contacts.conflict)return {...contacts,primary:null,secondary:[],verification:'unavailable',
+  provenance:'conflicting-whatsapp',pending:['Destinos de WhatsApp divergentes nas fontes. Confirmar o número correto com o responsável.']}
+ return {...contacts,primary:confirmedOnly&&verification!=='confirmed'?null:primary,secondary:[],verification,
   provenance:explicit?'explicit-whatsapp':primary?'scraper-phone':'none',
   pending:verification==='confirmed'?[]:['Cliente deve confirmar o canal de WhatsApp antes da publicação.']}
 }

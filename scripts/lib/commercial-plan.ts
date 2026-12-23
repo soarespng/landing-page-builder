@@ -6,7 +6,7 @@ import type {professionalBrief} from './legal-factory.ts'
 import {whatsappDestination} from './contact-location.ts'
 import {resolveBusinessMap} from '../fixtures/BusinessMap.tsx'
 import {PRODUCT,productNavigationRequirement,type ProductRules} from './factory-product.ts'
-import type {planCommercialEditorial} from './demo-content.ts'
+import {isDeclaredPublicOffer,type SourceFact,type planCommercialEditorial} from './demo-content.ts'
 
 export const COMMERCIAL_MATRIX = 'COMMERCIAL-MATRIX.json'
 export const COMMERCIAL_PLAN = 'COMMERCIAL-PLAN.json'
@@ -35,7 +35,8 @@ export type CommercialMatrix = {version: 1; productVersion?:6; productRules?:Pro
     trust:string;contact:SupportedContact|null;approval:string[]}}
 
 export function buildCommercialMatrix(brief: BusinessBriefing, legal: ReturnType<typeof professionalBrief>,
-    primary?: SupportedContact|null, editorial?: ReturnType<typeof planCommercialEditorial>): CommercialMatrix {
+    primary?: SupportedContact|null, editorial?: ReturnType<typeof planCommercialEditorial>,
+    facts: SourceFact[]=[]): CommercialMatrix {
   const demonstrative=primary!==undefined
   const declared = (value: string, source: string): Evidence => ({value,source,state:'source-declared'})
   const confirmed = (item: {value: string; source: string}): Evidence => ({...item,state:'confirmed'})
@@ -45,6 +46,8 @@ export function buildCommercialMatrix(brief: BusinessBriefing, legal: ReturnType
   }
   const identity = declared(brief.name.original,'entrada.json#title')
   const services = [...legal.confirmed.services,...legal.confirmed.areas].map(({value,source}) => confirmed({value,source}))
+  const publicOffer=facts.filter(isDeclaredPublicOffer)
+    .map(f=>declared(f.value,'entrada.json#'+f.sourcePath))
   const signals = brief.serviceSignals.map(signal => ({value:signal.text,source:signal.source,state:'source-indicated' as const}))
   const whatsapp = brief.contact.whatsapp && whatsappDestination(brief.contact.whatsapp)
   const rawContact = whatsapp ? {url:whatsapp,source:'briefing.contact.whatsapp'}
@@ -72,7 +75,7 @@ export function buildCommercialMatrix(brief: BusinessBriefing, legal: ReturnType
     contact:primary,approval:[editorial?'Copy institucional, posicionamento, oferta proposta e abordagem':'Copy institucional, posicionamento e jornada ilustrativa','Afirmações profissionais e canais','Revisão profissional, visual e autorização da versão para publicação']}:undefined
   return {version:1,businessId:brief.businessId,principalAction:action?.url ?? null,...(strategy?{strategy}:{}),functions:[
     row('value',field('positioning'),demonstrative?'Apresentar identidade e proposta de valor profissional na abertura, ligada à necessidade e ao contato.':'Dizer na abertura o que a página oferece e por que isso ajuda.'),
-    row('service',services.length ? services : signals,editorial?.direction??(demonstrative?'Expor serviços e áreas confirmados. Com cadastro escasso, contextualizar a advocacia e propor apresentação institucional sem atribuir área ou serviço.':'Expor serviços e áreas confirmados. Sem confirmação, descrever o tema ou contexto jurídico sem afirmar oferta.'),services.map(item=>item.value)),
+    row('service',services.length||publicOffer.length ? [...services,...publicOffer] : signals,editorial?.direction??(demonstrative?'Expor serviços e áreas confirmados. Com cadastro escasso, contextualizar a advocacia e propor apresentação institucional sem atribuir área ou serviço.':'Expor serviços e áreas confirmados. Sem confirmação, descrever o tema ou contexto jurídico sem afirmar oferta.'),services.map(item=>item.value)),
     row('audience',field('audience'),'Identificar situações concretas na abertura. Marcar público inferido como proposta editorial.'),
     row('differentiation',differentiation,'Apresentar o diferencial comprovado, sem comparação ou promessa.',[],differentiation.length ? undefined : 'Sem posicionamento diferencial confirmado.'),
     row('professional',[...field('professionalName'),...field('bio'),identity],'Apresentar identidade factual, com perfil verificado quando disponível.',field('professionalName').map(item=>item.value)),

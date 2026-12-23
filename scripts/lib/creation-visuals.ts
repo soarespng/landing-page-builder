@@ -4,8 +4,8 @@ import {chromium} from 'playwright'
 
 export type VisualCard={label:string;original:string;sha256:string;source:string;license?:string}
 
-export async function prepareCreationVisuals(workspace:string,groups:{name:string;cards:VisualCard[]}[]){
- const output=join(workspace,'visual-context')
+export async function prepareCreationVisuals(workspace:string,groups:{name:string;cards:VisualCard[]}[],folder='visual-context'){
+ const output=join(workspace,folder)
  mkdirSync(output)
  const browser=await chromium.launch({headless:true,...(process.platform==='win32'?{channel:'msedge'}:{})})
  const images:string[]=[]
